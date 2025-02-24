@@ -8419,11 +8419,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\GitHub\\HotelAPI\\HotelAPI\\HotelAPI.csproj",
+      "projectUniqueName": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\HotelAPI.csproj",
       "projectName": "HotelAPI",
-      "projectPath": "D:\\GitHub\\HotelAPI\\HotelAPI\\HotelAPI.csproj",
+      "projectPath": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\HotelAPI.csproj",
       "packagesPath": "C:\\Users\\HP\\.nuget\\packages\\",
-      "outputPath": "D:\\GitHub\\HotelAPI\\HotelAPI\\obj\\",
+      "outputPath": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
