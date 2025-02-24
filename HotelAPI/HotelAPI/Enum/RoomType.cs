@@ -2,7 +2,7 @@
 {
     public enum RoomType
     {
-        Single,
+        Single ,
         Double,
         Suite
     }

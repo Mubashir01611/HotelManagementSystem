@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using HotelAPI.Enum;
 
 public class Employees
 {
@@ -15,7 +16,7 @@ public class Employees
     public string PhoneNumber { get; set; }
 
     [Required, MaxLength(50)]
-    public string Role { get; set; } // Example: Manager, Receptionist, Housekeeping
+    public EmployeeRole Role { get; set; } // Example: Manager, Receptionist, Housekeeping
 
     [Required]
     public decimal Salary { get; set; }

@@ -81,6 +81,19 @@ namespace HotelAPI.DBC
                     v => (int)v,// Convert enum to string for storage/while saving
                    v => (PayMethod)System.Enum.ToObject(typeof(PayMethod), v) // Convert string back to enum while reading from database
                 );
+            modelBuilder.Entity<Employees>()
+                .Property(p => p.Role)
+                .HasConversion(
+                    v => (int)v,// Convert enum to int for storage/while saving
+                   v => (EmployeeRole)System.Enum.ToObject(typeof(EmployeeRole), v) // Convert int back to enum while reading from database
+                );
+
+            modelBuilder.Entity<Users>()
+            .Property(u => u.Role)
+            .HasConversion(
+                v => (int)v,// converts the enum to an integer when saving to the database
+                v => (UserRole)System.Enum.ToObject(typeof(UserRole), v));//converts the integer back to the enum when reading from the database.
+
         }
     }
 }

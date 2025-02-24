@@ -42,10 +42,9 @@ namespace HotelAPI.Migrations
                     b.Property<int>("RoomID")
                         .HasColumnType("int");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
+                    b.Property<int>("Status")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("int");
 
                     b.Property<decimal?>("TotalAmount")
                         .HasColumnType("decimal(18,2)");
@@ -88,10 +87,9 @@ namespace HotelAPI.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
-                    b.Property<string>("Role")
-                        .IsRequired()
+                    b.Property<int>("Role")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("int");
 
                     b.Property<decimal>("Salary")
                         .HasColumnType("decimal(18,2)");
@@ -119,9 +117,8 @@ namespace HotelAPI.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<int>("UserID")
                         .HasColumnType("int");
@@ -138,10 +135,7 @@ namespace HotelAPI.Migrations
             modelBuilder.Entity("Payments", b =>
                 {
                     b.Property<int>("PaymentID")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PaymentID"));
 
                     b.Property<decimal>("AmountPaid")
                         .HasColumnType("decimal(18,2)");
@@ -152,20 +146,15 @@ namespace HotelAPI.Migrations
                     b.Property<DateTime>("PaymentDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("PaymentMethod")
-                        .IsRequired()
+                    b.Property<int>("PaymentMethod")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("int");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
+                    b.Property<int>("Status")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("int");
 
                     b.HasKey("PaymentID");
-
-                    b.HasIndex("BookingID")
-                        .IsUnique();
 
                     b.ToTable("Payments");
                 });
@@ -173,10 +162,7 @@ namespace HotelAPI.Migrations
             modelBuilder.Entity("Reviews", b =>
                 {
                     b.Property<int>("ReviewID")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewID"));
 
                     b.Property<string>("Comment")
                         .IsRequired()
@@ -199,8 +185,6 @@ namespace HotelAPI.Migrations
 
                     b.HasIndex("RoomID");
 
-                    b.HasIndex("UserID");
-
                     b.ToTable("Reviews");
                 });
 
@@ -218,20 +202,22 @@ namespace HotelAPI.Migrations
                     b.Property<decimal>("PricePerNight")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("RoomDetails")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("RoomNumber")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
-                    b.Property<string>("RoomType")
-                        .IsRequired()
+                    b.Property<int>("RoomType")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("int");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
+                    b.Property<int>("Status")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("int");
 
                     b.HasKey("RoomID");
 
@@ -268,10 +254,9 @@ namespace HotelAPI.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
-                    b.Property<string>("Role")
-                        .IsRequired()
+                    b.Property<int>("Role")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("int");
 
                     b.HasKey("UserID");
 
@@ -283,13 +268,13 @@ namespace HotelAPI.Migrations
                     b.HasOne("Rooms", "Room")
                         .WithMany("Bookings")
                         .HasForeignKey("RoomID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Users", "User")
                         .WithMany("Bookings")
                         .HasForeignKey("UserID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Room");
@@ -304,9 +289,9 @@ namespace HotelAPI.Migrations
                         .HasForeignKey("BookingID");
 
                     b.HasOne("Users", "User")
-                        .WithMany()
+                        .WithMany("Complaints")
                         .HasForeignKey("UserID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Booking");
@@ -318,8 +303,8 @@ namespace HotelAPI.Migrations
                 {
                     b.HasOne("Bookings", "Booking")
                         .WithOne("Payment")
-                        .HasForeignKey("Payments", "BookingID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("Payments", "PaymentID")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Booking");
@@ -327,15 +312,15 @@ namespace HotelAPI.Migrations
 
             modelBuilder.Entity("Reviews", b =>
                 {
+                    b.HasOne("Users", "User")
+                        .WithOne("Reviews")
+                        .HasForeignKey("Reviews", "ReviewID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Rooms", "Room")
                         .WithMany()
                         .HasForeignKey("RoomID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Users", "User")
-                        .WithMany()
-                        .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -358,6 +343,11 @@ namespace HotelAPI.Migrations
             modelBuilder.Entity("Users", b =>
                 {
                     b.Navigation("Bookings");
+
+                    b.Navigation("Complaints");
+
+                    b.Navigation("Reviews")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

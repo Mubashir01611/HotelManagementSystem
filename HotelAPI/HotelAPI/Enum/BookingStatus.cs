@@ -2,7 +2,7 @@
 {
     public enum BookingStatus
     {
-        Pending ,
+        Pending,
         CheckedIn,
         CheckedOut,
         Cancelled
