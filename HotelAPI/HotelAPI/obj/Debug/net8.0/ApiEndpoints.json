@@ -1,6 +1,22 @@
 [
   {
     "ContainingType": "HotelAPI.Controllers.UserController",
+    "Method": "Delete",
+    "RelativePath": "api/User/DeleteUser",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HotelAPI.Controllers.UserController",
     "Method": "Get",
     "RelativePath": "api/User/GetUsers",
     "HttpMethod": "GET",
@@ -34,6 +50,53 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HotelAPI.Controllers.UserController",
+    "Method": "Update",
+    "RelativePath": "api/User/UpdateUser",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "userDto",
+        "Type": "UpdateUserDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HotelAPI.Controllers.UserController",
+    "Method": "GetById",
+    "RelativePath": "api/User/UserDetail",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "HotelAPI.DTOs.User.DetailUserDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "HotelAPI.Controllers.WeatherForecastController",

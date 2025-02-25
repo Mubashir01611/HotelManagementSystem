@@ -48,28 +48,28 @@ namespace HotelAPI.DBC
                 );
 
             modelBuilder.Entity<Bookings>()
-                .Property(p => p.Status)
+                .Property(s => s.Status)
                 .HasConversion(
                     v => (int)v,
                     v => (BookingStatus)System.Enum.ToObject(typeof(BookingStatus), v)
                 );
 
             modelBuilder.Entity<Rooms>()
-                .Property(p => p.Status)
+                .Property(r => r.Status)
                 .HasConversion(
                     v => (int)v,
                     v => (RoomStatus)System.Enum.ToObject(typeof(RoomStatus), v)
                 );
 
             modelBuilder.Entity<Rooms>()
-                .Property(p => p.RoomType)
+                .Property(r => r.RoomType)
                 .HasConversion(
                     v => (int)v,
                     v => (RoomType)System.Enum.ToObject(typeof(RoomType), v)
                 );
 
             modelBuilder.Entity<Complaints>()
-                .Property(p => p.Status)
+                .Property(s => s.Status)
                 .HasConversion(
                     v => (int)v,
                     v => (ComplaintStatus)System.Enum.ToObject(typeof(ComplaintStatus), v)
@@ -82,17 +82,18 @@ namespace HotelAPI.DBC
                    v => (PayMethod)System.Enum.ToObject(typeof(PayMethod), v) // Convert string back to enum while reading from database
                 );
             modelBuilder.Entity<Employees>()
-                .Property(p => p.Role)
+                .Property(e => e.Role)
                 .HasConversion(
                     v => (int)v,// Convert enum to int for storage/while saving
                    v => (EmployeeRole)System.Enum.ToObject(typeof(EmployeeRole), v) // Convert int back to enum while reading from database
                 );
 
             modelBuilder.Entity<Users>()
-            .Property(u => u.Role)
-            .HasConversion(
-                v => (int)v,// converts the enum to an integer when saving to the database
-                v => (UserRole)System.Enum.ToObject(typeof(UserRole), v));//converts the integer back to the enum when reading from the database.
+                    .Property(u => u.Role)
+                    .HasConversion(
+                        v => (int)v,// converts the enum to an integer when saving to the database
+                        v => (UserRole)System.Enum.ToObject(typeof(UserRole), v)
+                 );//converts the integer back to the enum when reading from the database.
 
         }
     }
