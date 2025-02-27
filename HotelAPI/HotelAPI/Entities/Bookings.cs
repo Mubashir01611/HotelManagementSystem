@@ -21,7 +21,7 @@ public class Bookings
     [Required]
     public DateTime CheckOutDate { get; set; }
 
-    [Required, MaxLength(20)]
+    [Required ]
     public BookingStatus Status { get; set; } = BookingStatus.Pending; // Pending, Checked In, Checked Out, Cancelled
 
     public decimal? TotalAmount { get; set; }

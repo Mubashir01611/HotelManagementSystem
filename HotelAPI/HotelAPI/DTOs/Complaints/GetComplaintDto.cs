@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
+using HotelAPI.Enum;
 
 namespace HotelAPI.DTOs.Complaints
 {
@@ -7,7 +8,7 @@ namespace HotelAPI.DTOs.Complaints
         public int UserID { get; set; }  
         public int? BookingID { get; set; } 
         public string ComplaintText { get; set; } 
-        public string Status { get; set; } 
+        public ComplaintStatus Status { get; set; } 
 
         public DateTime CreatedAt { get; set; }
     }

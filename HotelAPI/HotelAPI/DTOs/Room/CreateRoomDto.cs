@@ -10,7 +10,7 @@ namespace HotelAPI.DTOs.Room
         [Required, MaxLength(10)]
         public string RoomNumber { get; set; }
 
-        [Required, MaxLength(50)]
+        [Required]
         [EnumDataType(typeof(RoomType), ErrorMessage = "Invalid Type. Allowed values: Single, Double, Suite")]
 
         public RoomType RoomType { get; set; } // Example: Single, Double, Suite

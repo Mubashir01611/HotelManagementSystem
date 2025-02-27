@@ -13,7 +13,7 @@ namespace HotelAPI.DTOs.Booking
         public DateTime CheckInDate { get; set; }
         public DateTime CheckOutDate { get; set; }
 
-        [Required, MaxLength(20)]
+        [Required ]
         [EnumDataType(typeof(BookingStatus) , ErrorMessage = "Invalid BookingStatus. Pending, Checked In, Checked Out, Cancelled ") ]
         public BookingStatus Status { get; set; } = BookingStatus.Pending; // Pending, Checked In, Checked Out, Cancelled
 

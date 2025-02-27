@@ -16,7 +16,7 @@ namespace HotelAPI.DTOs.Employee
         [MaxLength(15)]
         public string PhoneNumber { get; set; }
 
-        [Required, MaxLength(50)]
+        [Required ]
         public EmployeeRole Role { get; set; } = EmployeeRole.Housekeeping;// Example: Manager, Receptionist, Housekeeping
 
         [Required]

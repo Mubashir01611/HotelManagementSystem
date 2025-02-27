@@ -40,13 +40,22 @@ namespace HotelAPI.DBC
 
 
             // Enum configurations
+
+            //Payment
             modelBuilder.Entity<Payments>()
                 .Property(p => p.Status)
                 .HasConversion(
                     v => (int)v,
                     v => (PaymentStatus)System.Enum.ToObject(typeof(PaymentStatus), v)
                 );
-
+            //PaymentMethod
+            modelBuilder.Entity<Payments>()
+                .Property(p => p.PaymentMethod)
+                .HasConversion(
+                    v => (int)v,// Convert enum to string for storage/while saving
+                   v => (PayMethod)System.Enum.ToObject(typeof(PayMethod), v) // Convert string back to enum while reading from database
+                );
+            //Booking
             modelBuilder.Entity<Bookings>()
                 .Property(s => s.Status)
                 .HasConversion(
@@ -54,6 +63,7 @@ namespace HotelAPI.DBC
                     v => (BookingStatus)System.Enum.ToObject(typeof(BookingStatus), v)
                 );
 
+            //RoomsStatus
             modelBuilder.Entity<Rooms>()
                 .Property(r => r.Status)
                 .HasConversion(
@@ -61,6 +71,7 @@ namespace HotelAPI.DBC
                     v => (RoomStatus)System.Enum.ToObject(typeof(RoomStatus), v)
                 );
 
+            //RoomType
             modelBuilder.Entity<Rooms>()
                 .Property(r => r.RoomType)
                 .HasConversion(
@@ -68,6 +79,7 @@ namespace HotelAPI.DBC
                     v => (RoomType)System.Enum.ToObject(typeof(RoomType), v)
                 );
 
+            //ComplaintStatus
             modelBuilder.Entity<Complaints>()
                 .Property(s => s.Status)
                 .HasConversion(
@@ -75,12 +87,7 @@ namespace HotelAPI.DBC
                     v => (ComplaintStatus)System.Enum.ToObject(typeof(ComplaintStatus), v)
                 );
 
-            modelBuilder.Entity<Payments>()
-                .Property(p => p.PaymentMethod)
-                .HasConversion(
-                    v => (int)v,// Convert enum to string for storage/while saving
-                   v => (PayMethod)System.Enum.ToObject(typeof(PayMethod), v) // Convert string back to enum while reading from database
-                );
+          //EmployeeRole
             modelBuilder.Entity<Employees>()
                 .Property(e => e.Role)
                 .HasConversion(
@@ -88,6 +95,7 @@ namespace HotelAPI.DBC
                    v => (EmployeeRole)System.Enum.ToObject(typeof(EmployeeRole), v) // Convert int back to enum while reading from database
                 );
 
+            //UserRole
             modelBuilder.Entity<Users>()
                     .Property(u => u.Role)
                     .HasConversion(

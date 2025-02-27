@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
+using HotelAPI.Enum;
 
 namespace HotelAPI.DTOs.Booking
 {
@@ -10,7 +11,7 @@ namespace HotelAPI.DTOs.Booking
         public int RoomID { get; set; } 
         public DateTime CheckInDate { get; set; }
         public DateTime CheckOutDate { get; set; }
-        public string Status { get; set; }
+        public BookingStatus Status { get; set; }
         public decimal? TotalAmount { get; set; }
         public DateTime CreatedAt { get; set; } 
     }

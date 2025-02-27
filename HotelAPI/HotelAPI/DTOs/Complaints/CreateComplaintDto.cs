@@ -17,6 +17,6 @@ namespace HotelAPI.DTOs.Complaints
 
         [Required]
         [EnumDataType(typeof(ComplaintStatus) )]
-        public string Status { get; set; } 
+        public ComplaintStatus Status { get; set; } 
     }
 }

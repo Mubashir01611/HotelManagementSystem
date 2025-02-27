@@ -19,7 +19,7 @@ public class Users
     [Required]
     public string Password { get; set; }
 
-    [Required, MaxLength(20)]
+    [Required ]
     public UserRole Role { get; set; } = UserRole.Customer; // Admin, Customer
 
     [MaxLength(15)]

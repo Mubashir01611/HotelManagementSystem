@@ -33,14 +33,14 @@ namespace HotelAPI.Controllers
         }
         
         [HttpGet("GetUsers")]
-        public async Task<ActionResult<IEnumerable<GetUserDto>>> Get ()
+        public async Task<IActionResult> Get ()
         {
             var users = await _userRepository.GetAllAsync();
             return Ok(users);
         }
 
         [HttpPost("UserDetail")]
-        public async Task<ActionResult<DetailUserDto>> GetById(int id)
+        public async Task<IActionResult> GetById(int id)
         {
             var user = await _userRepository.GetByIdAsync(id);
             if (user == null)
@@ -51,7 +51,7 @@ namespace HotelAPI.Controllers
         }
 
         [HttpPut("UpdateUser")]
-        public async Task<ActionResult> Update(int id, UpdateUserDto userDto)
+        public async Task<IActionResult> Update(int id, UpdateUserDto userDto)
         {
             var user = await _userRepository.GetByIdAsync(id);
             if (user == null)
@@ -68,7 +68,7 @@ namespace HotelAPI.Controllers
         }
 
         [HttpDelete("DeleteUser")]
-        public async Task<ActionResult> Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
             var user = await _userRepository.GetByIdAsync(id);
             if (user == null)

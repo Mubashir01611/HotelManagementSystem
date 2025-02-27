@@ -16,9 +16,9 @@ public class Payments
     [Required]
     public decimal AmountPaid { get; set; }
 
-    [Required, MaxLength(50)]
+    [Required]
     public PayMethod PaymentMethod { get; set; } // Cash, Credit Card, Online
 
-    [Required, MaxLength(20)]
+    [Required]
     public PaymentStatus Status { get; set; } = PaymentStatus.Pending; // Pending, Completed, Failed
 }
