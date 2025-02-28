@@ -1,5 +1,6 @@
 using HotelAPI.Controllers;
 using HotelAPI.DBC;
+using HotelAPI.Extensions;
 using HotelAPI.IRepository.Base;
 using HotelAPI.IRepository.Booking;
 using HotelAPI.IRepository.Complaint;
@@ -8,6 +9,7 @@ using HotelAPI.IRepository.Payment;
 using HotelAPI.IRepository.Review;
 using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
+using HotelAPI.Mapper;
 using HotelAPI.Repository.Base;
 using HotelAPI.Repository.Booking;
 using HotelAPI.Repository.Complaint;
@@ -23,15 +25,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
-builder.Services.AddScoped<IBookingRepository, BookingRepository>();
-builder.Services.AddScoped<IComplaintRepository, ComplaintRepository>();
-builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
-builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
-builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
-builder.Services.AddScoped<IRoomRepository, RoomRepository>();
-builder.Services.AddScoped<IUserRepository, UserRepository>();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddApplicationServices(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

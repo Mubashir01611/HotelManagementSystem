@@ -1,4 +1,5 @@
-﻿using HotelAPI.DTOs.Payment;
+﻿using AutoMapper;
+using HotelAPI.DTOs.Payment;
 using HotelAPI.IRepository.Base;
 using HotelAPI.Repository.Base;
 using Microsoft.AspNetCore.Http;
@@ -10,25 +11,18 @@ namespace HotelAPI.Controllers
     public class PaymentController : BaseController
     {
         private readonly IBaseRepository<Payments> _paymentRepository;
+        private readonly IMapper _mapper;
 
-        public PaymentController(IBaseRepository<Payments> paymentRepository)
+        public PaymentController(IBaseRepository<Payments> paymentRepository,IMapper mapper)
         {
             _paymentRepository = paymentRepository;
+            _mapper = mapper;
         }
 
         [HttpPost("AddPayment")]
         public async Task<IActionResult> Add(CreatePaymentDto paymentDto)
         {
-            var payment = new Payments
-            {
-
-                PaymentID = paymentDto.ID,
-                BookingID = paymentDto.BookingID,
-                AmountPaid = paymentDto.AmountPaid,
-                PaymentMethod = paymentDto.PaymentMethod,
-                Status = paymentDto.Status,
-
-            };
+            var payment =_mapper.Map<Payments>(paymentDto);
             await _paymentRepository.AddAsync(payment);
             return Ok(payment);
         }
@@ -37,7 +31,8 @@ namespace HotelAPI.Controllers
         public async Task<IActionResult> Get()
         {
             var payments = await _paymentRepository.GetAllAsync();
-            return Ok(payments);
+            var paymentDto = _mapper.Map<IEnumerable<GetPaymentDto>>(payments);
+            return Ok(paymentDto);
         }
 
         [HttpPost("PaymentDetail")]
@@ -48,7 +43,8 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("Payment with this id is not Found");
             }
-            return Ok(payment);
+            var paymentDetail = _mapper.Map<GetPaymentDto>(payment);
+            return Ok(paymentDetail);
         }
 
         [HttpPut("UpdatePayment")]
@@ -59,9 +55,7 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("Payment with this id is not Found");
             }
-            payment.AmountPaid = paymentDto.AmountPaid;
-            payment.PaymentMethod = paymentDto.PaymentMethod;
-            payment.Status = paymentDto.Status;
+            _mapper.Map(paymentDto, payment);
             await _paymentRepository.UpdateAsync(payment);
             return Ok(payment);
         }

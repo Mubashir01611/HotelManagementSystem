@@ -1,4 +1,5 @@
-﻿using HotelAPI.DTOs.User;
+﻿using AutoMapper;
+using HotelAPI.DTOs.User;
 using HotelAPI.IRepository.Base;
 using HotelAPI.Repository.Base;
 using Microsoft.AspNetCore.Http;
@@ -9,24 +10,18 @@ namespace HotelAPI.Controllers
     public class UserController : BaseController
     {
         private readonly IBaseRepository<Users> _userRepository;
+        private readonly IMapper _mapper;
 
-        public UserController(IBaseRepository<Users> userRepository)
+        public UserController(IBaseRepository<Users> userRepository,IMapper mapper)
         {
             _userRepository = userRepository;
+            _mapper = mapper;
         }
 
         [HttpPost("RegisterUser")]
         public async Task<IActionResult>Add (CreateUserDto userDto)
         {
-            var user = new Users
-            {
-                FullName = userDto.FullName,
-                Email = userDto.Email,
-                PhoneNumber = userDto.PhoneNumber,
-                Password = userDto.Password,
-                Role = userDto.Role,
-                CreatedAt = DateTime.Now
-            };
+            var user = _mapper.Map<Users>(userDto);
 
             await _userRepository.AddAsync(user);
             return Ok(user);
@@ -36,7 +31,8 @@ namespace HotelAPI.Controllers
         public async Task<IActionResult> Get ()
         {
             var users = await _userRepository.GetAllAsync();
-            return Ok(users);
+            var userDto = _mapper.Map<IEnumerable<GetUserDto>>(users);
+            return Ok(userDto);
         }
 
         [HttpPost("UserDetail")]
@@ -47,7 +43,8 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("User with this id is not Found");
             }
-            return Ok(user);
+            var userDetail = _mapper.Map<GetUserDto>(user);
+            return Ok(userDetail);
         }
 
         [HttpPut("UpdateUser")]
@@ -58,11 +55,7 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("User with this id is not Found");
             }
-            user.FullName = userDto.FullName;
-            user.Email = userDto.Email;
-            user.PhoneNumber = userDto.PhoneNumber;
-            user.Password = userDto.Password;
-            user.Role = userDto.Role;
+            _mapper.Map(userDto, user); 
             await _userRepository.UpdateAsync(user);
             return Ok(user);
         }

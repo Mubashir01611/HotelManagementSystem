@@ -1,4 +1,5 @@
-﻿using HotelAPI.DTOs.Complaints;
+﻿using AutoMapper;
+using HotelAPI.DTOs.Complaints;
 using HotelAPI.Entities;
 using HotelAPI.IRepository.Base;
 using Microsoft.AspNetCore.Http;
@@ -10,23 +11,18 @@ namespace HotelAPI.Controllers
     public class ComplaintController : BaseController
     {
         private readonly IBaseRepository<Complaints> _complaintRepository;
+        private readonly IMapper _mapper;
 
-        public ComplaintController(IBaseRepository<Complaints> complaintRepository)
+        public ComplaintController(IBaseRepository<Complaints> complaintRepository,IMapper mapper)
         {
             _complaintRepository = complaintRepository;
+            _mapper = mapper;
         }
 
         [HttpPost("AddComplaint")]
         public async Task<IActionResult> Add(CreateComplaintDto complaintDto)
         {
-            var complaint = new Complaints
-            {
-                ComplaintID = complaintDto.ID,
-                BookingID = complaintDto.BookingID,
-                UserID = complaintDto.UserID,
-                ComplaintText = complaintDto.ComplaintText,
-                Status = complaintDto.Status,
-            };
+            var complaint = _mapper.Map<Complaints>(complaintDto);  
             await _complaintRepository.AddAsync(complaint);
             return Ok(complaint);
         }
@@ -35,7 +31,8 @@ namespace HotelAPI.Controllers
         public async Task<IActionResult> Get()
         {
             var complaints = await _complaintRepository.GetAllAsync();
-            return Ok(complaints);
+            var complaintDto = _mapper.Map<IEnumerable<GetComplaintDto>>(complaints);
+            return Ok(complaintDto);
         }
 
         [HttpPost("ComplaintDetail")]
@@ -46,7 +43,8 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("Complaint with this id is not Found");
             }
-            return Ok(complaint);
+            var complaintDetail = _mapper.Map<GetComplaintDto>(complaint);
+            return Ok(complaintDetail);
         }
 
         [HttpPut("UpdateComplaint")]
@@ -57,11 +55,7 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("Complaint with this id is not Found");
             }
-            complaint.ComplaintID = complaintDto.ComplaintID;
-            complaint.ComplaintText = complaintDto.ComplaintText;
-            complaint.UserID = complaintDto.UserID;
-            complaint.BookingID = complaintDto.BookingID;
-            complaint.Status = complaintDto.Status;
+            _mapper.Map(complaintDto, complaint);
             await _complaintRepository.UpdateAsync(complaint);
             return Ok(complaint);
         }

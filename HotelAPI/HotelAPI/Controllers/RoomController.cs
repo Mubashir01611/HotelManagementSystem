@@ -1,4 +1,5 @@
-﻿using HotelAPI.DTOs.Room;
+﻿using AutoMapper;
+using HotelAPI.DTOs.Room;
 using HotelAPI.IRepository.Base;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,25 +10,18 @@ namespace HotelAPI.Controllers
     public class RoomController : BaseController
     {
         private readonly IBaseRepository<Rooms> _roomRepository;
+        private readonly IMapper _mapper;
 
-        public RoomController(IBaseRepository<Rooms> roomRepository)
+        public RoomController(IBaseRepository<Rooms> roomRepository, IMapper mapper)
         {
             _roomRepository = roomRepository; 
+            _mapper = mapper;
         }
 
         [HttpPost("AddRoom")]
         public async Task<IActionResult> Add(CreateRoomDto createRoomDto)
         {
-            var room = new Rooms
-            {
-                RoomDetails = createRoomDto.RoomDetails,
-                RoomID = createRoomDto.ID,
-                RoomNumber = createRoomDto.RoomNumber,
-                RoomType = createRoomDto.RoomType,
-                PricePerNight = createRoomDto.PricePerNight,
-                Status = createRoomDto.Status,
-
-            };
+            var room = _mapper.Map<Rooms>(createRoomDto);
             await _roomRepository.AddAsync(room);
             return Ok(room);
         }
@@ -35,9 +29,25 @@ namespace HotelAPI.Controllers
         [HttpGet("GetRooms")]
         public async Task<IActionResult> Get()
         {
+
             var rooms = await _roomRepository.GetAllAsync();
-            return Ok(rooms);
+            var roomDto = _mapper.Map<IEnumerable<GetRoomDto>>(rooms);
+            return Ok(roomDto);
         }
+
+
+        [HttpPost("RoomDetail")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var room = await _roomRepository.GetByIdAsync(id);
+            if (room == null)
+            {
+                return NotFound("Room with this id is not Found");
+            }
+            var bookingDto = _mapper.Map<GetRoomDto>(room);
+            return Ok(bookingDto);
+        }
+
 
         [HttpPost("UpdateRoom")]
         public async Task<IActionResult> Update(int id, UpdateRoomDto updateRoomDto)
@@ -47,11 +57,7 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("Room with this id is not Found");
             }
-            room.RoomDetails = updateRoomDto.RoomDetails;
-            room.RoomNumber = updateRoomDto.RoomNumber;
-            room.RoomType = updateRoomDto.RoomType;
-            room.PricePerNight = updateRoomDto.PricePerNight;
-            room.Status = updateRoomDto.Status;
+            _mapper.Map(updateRoomDto, room);
 
             await _roomRepository.UpdateAsync(room);
             return Ok("User updated Successfully");

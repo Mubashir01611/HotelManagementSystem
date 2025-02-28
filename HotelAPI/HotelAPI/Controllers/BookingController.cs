@@ -1,4 +1,5 @@
-﻿using HotelAPI.DTOs.Booking;
+﻿using AutoMapper;
+using HotelAPI.DTOs.Booking;
 using HotelAPI.IRepository.Base;
 using HotelAPI.Repository.Base;
 using Microsoft.AspNetCore.Http;
@@ -11,26 +12,18 @@ namespace HotelAPI.Controllers
     public class BookingController : BaseController
     {
         private readonly IBaseRepository<Bookings> _bookingRepository;
+        private readonly IMapper _mapper;
 
-        public BookingController(IBaseRepository<Bookings> bookingRepository)
+        public BookingController(IBaseRepository<Bookings> bookingRepository,IMapper mapper)
         {
             _bookingRepository = bookingRepository;
+            _mapper = mapper;
         }
 
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
         {
-            var booking = new Bookings
-            {
-                BookingID = bookingDto.ID,
-                CheckInDate = bookingDto.CheckInDate,
-                CheckOutDate = bookingDto.CheckOutDate,
-                RoomID = bookingDto.RoomID,
-                UserID = bookingDto.UserID,
-                Status = bookingDto.Status,
-                TotalAmount = bookingDto.TotalAmount, 
-                
-            };
+            var booking = _mapper.Map<Bookings>(bookingDto);
             await _bookingRepository.AddAsync(booking);
             return Ok(booking);
         }
@@ -39,7 +32,8 @@ namespace HotelAPI.Controllers
         public async Task<IActionResult> Get()
         {
             var bookings = await _bookingRepository.GetAllAsync();
-            return Ok(bookings);
+            var bookingdto = _mapper.Map<IEnumerable<GetBookingDto>>(bookings);
+            return Ok(bookingdto);
         }
 
         [HttpPost("BookingDetail")]
@@ -50,7 +44,8 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("Booking with this id is not Found");
             }
-            return Ok(booking);
+            var detailbooking= _mapper.Map<GetBookingDto>(booking);
+            return Ok(detailbooking);
         }
 
         [HttpPut("UpdateBooking")]
@@ -61,12 +56,7 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("Booking with this id is not Found");
             }
-            booking.CheckInDate = bookingDto.CheckInDate;
-            booking.CheckOutDate = bookingDto.CheckOutDate;
-            booking.RoomID = bookingDto.RoomID;
-            booking.UserID = bookingDto.UserID;
-            booking.Status = bookingDto.Status;
-            booking.TotalAmount = bookingDto.TotalAmount;
+            _mapper.Map(bookingDto,booking);
             await _bookingRepository.UpdateAsync(booking);
             return Ok(booking);
         }

@@ -1,4 +1,5 @@
-﻿using HotelAPI.DTOs.Employee;
+﻿using AutoMapper;
+using HotelAPI.DTOs.Employee;
 using HotelAPI.IRepository.Base;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,24 +10,18 @@ namespace HotelAPI.Controllers
     public class EmployeeController : BaseController
     {
         private readonly IBaseRepository<Employees> _employeeRepository;
+        private readonly IMapper _mapper;
 
-        public EmployeeController(IBaseRepository<Employees> employeeRepository)
+        public EmployeeController(IBaseRepository<Employees> employeeRepository,IMapper mapper)
         {
             _employeeRepository = employeeRepository;
+            _mapper = mapper;
         }
 
         [HttpPost("AddEmployee")]
         public async Task<IActionResult> Add(CreateEmployeeDto createEmployeeDto)
         {
-            var employee = new Employees
-            {
-                EmployeeID = createEmployeeDto.ID,
-                FullName = createEmployeeDto.FullName,
-                Email = createEmployeeDto.Email,
-                PhoneNumber = createEmployeeDto.PhoneNumber, 
-                Salary = createEmployeeDto.Salary, 
-                Role = createEmployeeDto.Role,
-            };
+            var employee = _mapper.Map<Employees>(createEmployeeDto);
             await _employeeRepository.AddAsync(employee);
             return Ok(employee);
         }
@@ -35,28 +30,32 @@ namespace HotelAPI.Controllers
         public async Task<IActionResult> GetAll()
         {
             var employees = await _employeeRepository.GetAllAsync();
-            return Ok(employees);
+            var employeeDto = _mapper.Map<IEnumerable<GetEmployeesDto>>(employees);
+            return Ok(employeeDto);
         }
 
         [HttpPost("GetEmployeeById")]
         public async Task<IActionResult> GetById(int id)
         {
             var employee = await _employeeRepository.GetByIdAsync(id);
-            return Ok(employee);
+            if (employee == null)
+            {
+                return NotFound("Employee with this id is not Found");
+            }
+            var employeeDetail = _mapper.Map<GetEmployeesDto>(employee);
+            return Ok(employeeDetail);
         }
 
         [HttpPut("UpdateEmployee")]
-        public async Task<IActionResult> Update(UpdateEmployeeDto updateEmployeeDto)
+        public async Task<IActionResult> Update(int id,UpdateEmployeeDto updateEmployeeDto)
         {
-            var employee = new Employees
+            var employee = await _employeeRepository.GetByIdAsync(id);
+            if (employee == null)
             {
-                EmployeeID = updateEmployeeDto.ID,
-                FullName = updateEmployeeDto.FullName,
-                Email = updateEmployeeDto.Email,
-                PhoneNumber = updateEmployeeDto.PhoneNumber,
-                Salary = updateEmployeeDto.Salary,
-                Role = updateEmployeeDto.Role,
-            };
+                return NotFound("Employee with this id is not Found");
+            }
+
+            _mapper.Map(updateEmployeeDto, employee);
             await _employeeRepository.UpdateAsync(employee);
             return Ok(employee);
         }
