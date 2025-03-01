@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using HotelAPI.Controllers;
 using HotelAPI.DBC;
 using HotelAPI.Extensions;
@@ -24,7 +25,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+//builder.Services.AddControllers();
+// Add services to the container.
+builder.Services.AddControllers()
+   .AddJsonOptions(options =>
+   {
+       options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.Preserve;
+   });
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddApplicationServices(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();

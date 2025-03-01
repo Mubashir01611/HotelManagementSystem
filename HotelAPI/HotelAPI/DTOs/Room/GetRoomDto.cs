@@ -5,6 +5,7 @@ namespace HotelAPI.DTOs.Room
 {
     public class GetRoomDto
     {
+        public int Id { get; set; }
         public string RoomNumber { get; set; }
         public RoomType RoomType { get; set; } // Example: Single, Double, Suite
         public decimal PricePerNight { get; set; }

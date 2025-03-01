@@ -28,10 +28,19 @@ namespace HotelAPI.Controllers
         }
         
         [HttpGet("GetUsers")]
-        public async Task<IActionResult> Get ()
+        public async Task<IActionResult> Get()
         {
             var users = await _userRepository.GetAllAsync();
-            var userDto = _mapper.Map<IEnumerable<GetUserDto>>(users);
+            //       var userDto = _mapper.Map<IEnumerable<GetUserDto>>(users);
+            var userDto = users.Select( user => new GetUserDto
+                {
+                    Id = user.UserID,
+                    FullName = user.FullName,
+                    PhoneNumber = user.PhoneNumber,
+                    Role = user.Role,
+                    Email = user.Email
+                }
+                );
             return Ok(userDto);
         }
 

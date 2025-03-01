@@ -1,6 +1,9 @@
-﻿namespace HotelAPI.IRepository.User
+﻿using HotelAPI.IRepository.Base;
+using HotelAPI.Repository.User;
+
+namespace HotelAPI.IRepository.User
 {
-    internal interface IUserRepository
+    public interface IUserRepository : IBaseRepository<Users>
     {
     }
 }

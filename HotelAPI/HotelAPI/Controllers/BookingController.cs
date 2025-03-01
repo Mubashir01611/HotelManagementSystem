@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using HotelAPI.DTOs.Booking;
 using HotelAPI.IRepository.Base;
+using HotelAPI.IRepository.User;
 using HotelAPI.Repository.Base;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -12,17 +13,25 @@ namespace HotelAPI.Controllers
     public class BookingController : BaseController
     {
         private readonly IBaseRepository<Bookings> _bookingRepository;
+        private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
 
-        public BookingController(IBaseRepository<Bookings> bookingRepository,IMapper mapper)
+        public BookingController(IBaseRepository<Bookings> bookingRepository,IUserRepository userRepository, IMapper mapper)
         {
             _bookingRepository = bookingRepository;
             _mapper = mapper;
+            _userRepository = userRepository;
         }
 
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
         {
+            // Check if the user exists
+            var user = await _userRepository.GetByIdAsync(bookingDto.UserID);
+            if (user == null)
+            {
+                return NotFound("User with this ID does not exist.");
+            }
             var booking = _mapper.Map<Bookings>(bookingDto);
             await _bookingRepository.AddAsync(booking);
             return Ok(booking);

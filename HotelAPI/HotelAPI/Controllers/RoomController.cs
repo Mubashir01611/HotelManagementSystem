@@ -1,5 +1,7 @@
-﻿using AutoMapper;
+﻿using System.Collections.Immutable;
+using AutoMapper;
 using HotelAPI.DTOs.Room;
+using HotelAPI.DTOs.User;
 using HotelAPI.IRepository.Base;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -31,8 +33,20 @@ namespace HotelAPI.Controllers
         {
 
             var rooms = await _roomRepository.GetAllAsync();
-            var roomDto = _mapper.Map<IEnumerable<GetRoomDto>>(rooms);
-            return Ok(roomDto);
+            // var roomDto = _mapper.Map<IEnumerable<GetRoomDto>>(rooms);
+            var roomDto = rooms.Select(room => new GetRoomDto
+            {
+                Id = room.RoomID,
+                RoomNumber = room.RoomNumber,
+                RoomType = room.RoomType,
+                PricePerNight = room.PricePerNight,
+                Status = room.Status,
+                RoomDetails = room.RoomDetails,
+                CreatedAt = room.CreatedAt
+
+            });
+                
+                return Ok(roomDto);
         }
 
 
@@ -60,7 +74,7 @@ namespace HotelAPI.Controllers
             _mapper.Map(updateRoomDto, room);
 
             await _roomRepository.UpdateAsync(room);
-            return Ok("User updated Successfully");
+            return Ok("Room updated Successfully");
 
 
         }
