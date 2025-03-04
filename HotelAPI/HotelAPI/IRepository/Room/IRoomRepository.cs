@@ -1,6 +1,8 @@
-﻿namespace HotelAPI.IRepository.Room
+﻿using HotelAPI.IRepository.Base;
+
+namespace HotelAPI.IRepository.Room
 {
-    internal interface IRoomRepository
+    public interface IRoomRepository : IBaseRepository<Rooms>
     {
     }
 }

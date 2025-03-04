@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using HotelAPI.DTOs.Booking;
+using HotelAPI.Enum;
 using HotelAPI.IRepository.Base;
+using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
 using HotelAPI.Repository.Base;
 using Microsoft.AspNetCore.Http;
@@ -14,13 +16,15 @@ namespace HotelAPI.Controllers
     {
         private readonly IBaseRepository<Bookings> _bookingRepository;
         private readonly IUserRepository _userRepository;
+        private readonly IRoomRepository _roomRepository;
         private readonly IMapper _mapper;
 
-        public BookingController(IBaseRepository<Bookings> bookingRepository,IUserRepository userRepository, IMapper mapper)
+        public BookingController(IBaseRepository<Bookings> bookingRepository,IUserRepository userRepository,IRoomRepository roomRepository, IMapper mapper)
         {
             _bookingRepository = bookingRepository;
             _mapper = mapper;
             _userRepository = userRepository;
+            _roomRepository = roomRepository;
         }
 
         [HttpPost("AddBooking")]
@@ -32,7 +36,21 @@ namespace HotelAPI.Controllers
             {
                 return NotFound("User with this ID does not exist.");
             }
+
+            // Check if the room exists and is available
+            var room = await _roomRepository.GetByIdAsync(bookingDto.RoomID);
+            if (room == null)
+            {
+                return NotFound("Room with this ID does not exist.");
+            }
+            if (room.Status == RoomStatus.Booked || room.Status == RoomStatus.UnderMaintenance)
+            {
+                return BadRequest("Room is already booked");
+            }
+
+            // Create the booking
             var booking = _mapper.Map<Bookings>(bookingDto);
+            room.Status = RoomStatus.Booked;
             await _bookingRepository.AddAsync(booking);
             return Ok(booking);
         }
