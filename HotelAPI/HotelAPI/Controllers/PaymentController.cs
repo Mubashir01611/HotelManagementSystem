@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using HotelAPI.DTOs.Payment;
 using HotelAPI.IRepository.Base;
+using HotelAPI.IRepository.Booking;
 using HotelAPI.Repository.Base;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -11,17 +12,25 @@ namespace HotelAPI.Controllers
     public class PaymentController : BaseController
     {
         private readonly IBaseRepository<Payments> _paymentRepository;
+        private readonly IBookingRepository _bookingRepository;
         private readonly IMapper _mapper;
 
-        public PaymentController(IBaseRepository<Payments> paymentRepository,IMapper mapper)
+        public PaymentController(IBaseRepository<Payments> paymentRepository,IBookingRepository bookingRepository, IMapper mapper)
         {
             _paymentRepository = paymentRepository;
+            _bookingRepository = bookingRepository;
             _mapper = mapper;
         }
 
         [HttpPost("AddPayment")]
         public async Task<IActionResult> Add(CreatePaymentDto paymentDto)
         {
+            var booking = await _bookingRepository.GetByIdAsync(paymentDto.BookingID);
+            if(booking == null)
+            {
+                return NotFound("Booking for this payment can't found!");
+
+            }
             var payment =_mapper.Map<Payments>(paymentDto);
             await _paymentRepository.AddAsync(payment);
             return Ok(payment);

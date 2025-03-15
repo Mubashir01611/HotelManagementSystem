@@ -19,7 +19,7 @@ namespace HotelAPI.DTOs.Booking
 
         public decimal? TotalAmount { get; set; }
 
-        public DateTime CreatedAt { get; set; }
+      //  public DateTime CreatedAt { get; set; }
     }
      
 }
