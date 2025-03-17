@@ -5,15 +5,20 @@ using HotelAPI.Enum;
 public class Bookings
 {
     [Key]
-    public int BookingID { get; set; }
+    public int BookingID { get; set; } 
+
 
     [Required, ForeignKey("User")]
     public int UserID { get; set; }
     public Users User { get; set; }
 
+
+
     [Required, ForeignKey("Room")]
     public int RoomID { get; set; }
     public Rooms Room { get; set; }
+
+
 
     [Required]
     public DateTime CheckInDate { get; set; }

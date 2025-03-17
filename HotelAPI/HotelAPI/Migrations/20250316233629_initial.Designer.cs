@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace HotelAPI.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20250225192805_AddingEntities")]
-    partial class AddingEntities
+    [Migration("20250316233629_initial")]
+    partial class initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -46,7 +46,6 @@ namespace HotelAPI.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("Status")
-                        .HasMaxLength(20)
                         .HasColumnType("int");
 
                     b.Property<decimal?>("TotalAmount")
@@ -91,7 +90,6 @@ namespace HotelAPI.Migrations
                         .HasColumnType("nvarchar(15)");
 
                     b.Property<int>("Role")
-                        .HasMaxLength(50)
                         .HasColumnType("int");
 
                     b.Property<decimal>("Salary")
@@ -138,7 +136,10 @@ namespace HotelAPI.Migrations
             modelBuilder.Entity("Payments", b =>
                 {
                     b.Property<int>("PaymentID")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PaymentID"));
 
                     b.Property<decimal>("AmountPaid")
                         .HasColumnType("decimal(18,2)");
@@ -150,14 +151,15 @@ namespace HotelAPI.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("PaymentMethod")
-                        .HasMaxLength(50)
                         .HasColumnType("int");
 
                     b.Property<int>("Status")
-                        .HasMaxLength(20)
                         .HasColumnType("int");
 
                     b.HasKey("PaymentID");
+
+                    b.HasIndex("BookingID")
+                        .IsUnique();
 
                     b.ToTable("Payments");
                 });
@@ -215,11 +217,9 @@ namespace HotelAPI.Migrations
                         .HasColumnType("nvarchar(10)");
 
                     b.Property<int>("RoomType")
-                        .HasMaxLength(50)
                         .HasColumnType("int");
 
                     b.Property<int>("Status")
-                        .HasMaxLength(20)
                         .HasColumnType("int");
 
                     b.HasKey("RoomID");
@@ -258,7 +258,6 @@ namespace HotelAPI.Migrations
                         .HasColumnType("nvarchar(15)");
 
                     b.Property<int>("Role")
-                        .HasMaxLength(20)
                         .HasColumnType("int");
 
                     b.HasKey("UserID");
@@ -306,8 +305,8 @@ namespace HotelAPI.Migrations
                 {
                     b.HasOne("Bookings", "Booking")
                         .WithOne("Payment")
-                        .HasForeignKey("Payments", "PaymentID")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasForeignKey("Payments", "BookingID")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Booking");

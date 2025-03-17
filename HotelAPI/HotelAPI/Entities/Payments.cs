@@ -7,9 +7,11 @@ public class Payments
     [Key]
     public int PaymentID { get; set; }
 
+     
     [Required, ForeignKey("Booking")]
     public int BookingID { get; set; }
     public Bookings Booking { get; set; }
+
 
     public DateTime PaymentDate { get; set; } = DateTime.Now;
 

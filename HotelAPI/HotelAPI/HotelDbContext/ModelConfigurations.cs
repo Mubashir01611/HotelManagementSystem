@@ -33,11 +33,10 @@ namespace HotelAPI.DBC
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Bookings>()
-                .HasOne(x => x.Payment)
-                .WithOne(x => x.Booking)
-                .HasForeignKey<Payments>(x => x.PaymentID)
-                .OnDelete(DeleteBehavior.Restrict);
-
+                .HasOne(b => b.Payment)
+                .WithOne(p => p.Booking)
+                .HasForeignKey<Payments>(p => p.BookingID)
+               .OnDelete(DeleteBehavior.Cascade);
 
             // Enum configurations
 
