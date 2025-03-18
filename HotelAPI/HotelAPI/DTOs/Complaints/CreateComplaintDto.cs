@@ -10,7 +10,8 @@ namespace HotelAPI.DTOs.Complaints
 
         [Required] 
         public int UserID { get; set; }  
-        public int? BookingID { get; set; } 
+        [Required] 
+        public int BookingID { get; set; } 
 
         [Required]
         public string ComplaintText { get; set; }

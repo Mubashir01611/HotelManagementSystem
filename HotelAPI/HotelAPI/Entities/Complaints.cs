@@ -14,8 +14,9 @@ namespace HotelAPI.Entities
         public int UserID { get; set; }
         public Users User { get; set; }
 
+        [Required]
         [ForeignKey("Booking")]
-        public int? BookingID { get; set; }
+        public int BookingID { get; set; }
         public Bookings Booking { get; set; }
 
         [Required]

@@ -57,7 +57,7 @@ namespace HotelAPI.Migrations
 
                     b.HasIndex("UserID");
 
-                    b.ToTable("Bookings");
+                    b.ToTable("Bookings", (string)null);
                 });
 
             modelBuilder.Entity("Employees", b =>
@@ -94,7 +94,7 @@ namespace HotelAPI.Migrations
 
                     b.HasKey("EmployeeID");
 
-                    b.ToTable("Employees");
+                    b.ToTable("Employees", (string)null);
                 });
 
             modelBuilder.Entity("HotelAPI.Entities.Complaints", b =>
@@ -105,7 +105,7 @@ namespace HotelAPI.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ComplaintID"));
 
-                    b.Property<int?>("BookingID")
+                    b.Property<int>("BookingID")
                         .HasColumnType("int");
 
                     b.Property<string>("ComplaintText")
@@ -127,7 +127,7 @@ namespace HotelAPI.Migrations
 
                     b.HasIndex("UserID");
 
-                    b.ToTable("Complaints");
+                    b.ToTable("Complaints", (string)null);
                 });
 
             modelBuilder.Entity("Payments", b =>
@@ -158,7 +158,7 @@ namespace HotelAPI.Migrations
                     b.HasIndex("BookingID")
                         .IsUnique();
 
-                    b.ToTable("Payments");
+                    b.ToTable("Payments", (string)null);
                 });
 
             modelBuilder.Entity("Reviews", b =>
@@ -187,7 +187,7 @@ namespace HotelAPI.Migrations
 
                     b.HasIndex("RoomID");
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Reviews", (string)null);
                 });
 
             modelBuilder.Entity("Rooms", b =>
@@ -221,7 +221,7 @@ namespace HotelAPI.Migrations
 
                     b.HasKey("RoomID");
 
-                    b.ToTable("Rooms");
+                    b.ToTable("Rooms", (string)null);
                 });
 
             modelBuilder.Entity("Users", b =>
@@ -259,7 +259,7 @@ namespace HotelAPI.Migrations
 
                     b.HasKey("UserID");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("Bookings", b =>
@@ -285,7 +285,9 @@ namespace HotelAPI.Migrations
                 {
                     b.HasOne("Bookings", "Booking")
                         .WithMany()
-                        .HasForeignKey("BookingID");
+                        .HasForeignKey("BookingID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Users", "User")
                         .WithMany("Complaints")

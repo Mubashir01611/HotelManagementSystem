@@ -27,9 +27,14 @@ namespace HotelAPI.Controllers
         {
             var booking = await _bookingRepository.GetByIdAsync(paymentDto.BookingID);
             if(booking == null)
-            {
+            {                
                 return NotFound("Booking for this payment can't found!");
+            }
 
+            var existingPayments = await _paymentRepository.FindAsync(p => p.BookingID == paymentDto.BookingID);
+            if (existingPayments.Any())
+            {
+                return Conflict("A payment for this booking already exists.");
             }
             var payment =_mapper.Map<Payments>(paymentDto);
             await _paymentRepository.AddAsync(payment);
