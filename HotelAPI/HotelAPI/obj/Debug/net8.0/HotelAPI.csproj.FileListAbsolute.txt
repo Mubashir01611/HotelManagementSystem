@@ -296,6 +296,7 @@ D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\HotelAPI.deps
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\HotelAPI.runtimeconfig.json
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\HotelAPI.dll
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\HotelAPI.pdb
+D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\AutoMapper.dll
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\Azure.Core.dll
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\Azure.Identity.dll
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\Humanizer.dll
@@ -579,4 +580,3 @@ D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\refint\HotelA
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\HotelAPI.pdb
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\HotelAPI.genruntimeconfig.cache
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\ref\HotelAPI.dll
-D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\bin\Debug\net8.0\AutoMapper.dll
