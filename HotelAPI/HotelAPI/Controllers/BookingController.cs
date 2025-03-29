@@ -4,11 +4,8 @@ using HotelAPI.Enum;
 using HotelAPI.IRepository.Base;
 using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
-using HotelAPI.Repository.Base;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages;
-
+ 
 namespace HotelAPI.Controllers
 {
 
