@@ -2,7 +2,7 @@
 using HotelAPI.DTOs.Booking;
 using HotelAPI.Enum;
 using HotelAPI.IRepository.Base;
-using HotelAPI.IRepository.Room;
+ using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
 using Microsoft.AspNetCore.Mvc;
  
@@ -16,7 +16,7 @@ namespace HotelAPI.Controllers
         private readonly IRoomRepository _roomRepository;
         private readonly IMapper _mapper;
 
-        public BookingController(IBaseRepository<Bookings> bookingRepository,IUserRepository userRepository,IRoomRepository roomRepository, IMapper mapper)
+        public BookingController(IBaseRepository<Bookings> bookingRepository, IUserRepository userRepository,IRoomRepository roomRepository, IMapper mapper)
         {
             _bookingRepository = bookingRepository;
             _mapper = mapper;

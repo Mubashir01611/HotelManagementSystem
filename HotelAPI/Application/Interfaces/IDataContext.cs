@@ -18,7 +18,5 @@ namespace Application.Interfaces
           DbSet<Complaints> Complaints { get; set; }
           DbSet<Reviews> Reviews { get; set; }
           DbSet<Employees> Employees { get; set; }
-         void OnConfiguring(DbContextOptionsBuilder optionsBuilder);
-        void OnModelCreating(ModelBuilder modelBuilder);
     }
 }

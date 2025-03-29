@@ -1,5 +1,4 @@
-﻿
-using Application.Interfaces;
+﻿using Application.Interfaces;
 using HotelAPI.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -22,23 +21,8 @@ namespace HotelAPI.DBC
         public virtual DbSet<Reviews> Reviews { get; set; }
         public virtual DbSet<Employees> Employees { get; set; }
 
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    if (!optionsBuilder.IsConfigured)
-        //    {
-        //        optionsBuilder.UseSqlServer("Server=DESKTOP-9IAFJEN\\MSSQLSERVER01; Database=FYP; Trusted_Connection=True;TrustServerCertificate=Yes;");
-        //    }
-        //}
-        //protected override void OnModelCreating(ModelBuilder modelBuilder)
-        //{
-        //    base.OnModelCreating(modelBuilder);
-          
-        //    modelBuilder.Configure();
-        //}
-
-       protected  override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-
             if (!optionsBuilder.IsConfigured)
             {
                 optionsBuilder.UseSqlServer("Server=DESKTOP-9IAFJEN\\MSSQLSERVER01; Database=FYP; Trusted_Connection=True;TrustServerCertificate=Yes;");
@@ -48,7 +32,10 @@ namespace HotelAPI.DBC
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-               modelBuilder.Configure();        }
+            modelBuilder.Configure();
         }
     }
+}
+
+
+

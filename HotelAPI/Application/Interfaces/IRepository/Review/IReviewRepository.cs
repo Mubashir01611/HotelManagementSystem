@@ -1,6 +1,6 @@
 ﻿namespace HotelAPI.IRepository.Review
 {
-    internal interface IReviewRepository
+    public interface IReviewRepository
     {
     }
 }

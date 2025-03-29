@@ -1,6 +1,6 @@
 ﻿namespace HotelAPI.IRepository.Complaint
 {
-    internal interface IComplaintRepository
+    public interface IComplaintRepository
     {
     }
 }

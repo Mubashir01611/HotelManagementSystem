@@ -1,6 +1,6 @@
 ﻿namespace HotelAPI.IRepository.Payment
 {
-    internal interface IPaymentRepository
+    public interface IPaymentRepository
     {
     }
 }
