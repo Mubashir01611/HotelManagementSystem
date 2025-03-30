@@ -1,83 +1,50 @@
-﻿using AutoMapper;
-using HotelAPI.DTOs.User;
-using HotelAPI.IRepository.Base;
-using HotelAPI.Repository.Base;
-using Microsoft.AspNetCore.Http;
+﻿using Application.Interfaces.IServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelAPI.Controllers
 {
     public class UserController : BaseController
     {
-        private readonly IBaseRepository<Users> _userRepository;
-        private readonly IMapper _mapper;
+         
+        private readonly IUserService _userService;
 
-        public UserController(IBaseRepository<Users> userRepository,IMapper mapper)
-        {
-            _userRepository = userRepository;
-            _mapper = mapper;
+        public UserController( IUserService userService)
+        { 
+            _userService = userService;
         }
 
         [HttpPost("RegisterUser")]
         public async Task<IActionResult>Add (CreateUserDto userDto)
         {
-            var user = _mapper.Map<Users>(userDto);
-
-            await _userRepository.AddAsync(user);
+            var user =await _userService.AddUser(userDto);
             return Ok(user);
         }
         
         [HttpGet("GetUsers")]
         public async Task<IActionResult> Get()
         {
-            var users = await _userRepository.GetAllAsync();
-            //       var userDto = _mapper.Map<IEnumerable<GetUserDto>>(users);
-            var userDto = users.Select( user => new GetUserDto
-                {
-                    Id = user.UserID,
-                    FullName = user.FullName,
-                    PhoneNumber = user.PhoneNumber,
-                    Role = user.Role,
-                    Email = user.Email
-                }
-                );
-            return Ok(userDto);
+            var users =await _userService.GetAllUsers();
+            return Ok(users);
         }
 
         [HttpPost("UserDetail")]
         public async Task<IActionResult> GetById(int id)
         {
-            var user = await _userRepository.GetByIdAsync(id);
-            if (user == null)
-            {
-                return NotFound("User with this id is not Found");
-            }
-            var userDetail = _mapper.Map<GetUserDto>(user);
-            return Ok(userDetail);
+            var user = await _userService.GetUserById(id);
+            return Ok(user);
         }
 
         [HttpPut("UpdateUser")]
         public async Task<IActionResult> Update(int id, UpdateUserDto userDto)
         {
-            var user = await _userRepository.GetByIdAsync(id);
-            if (user == null)
-            {
-                return NotFound("User with this id is not Found");
-            }
-            _mapper.Map(userDto, user); 
-            await _userRepository.UpdateAsync(user);
+            var user = await _userService.UpdateUser(id, userDto);
             return Ok(user);
         }
 
         [HttpDelete("DeleteUser")]
         public async Task<IActionResult> Delete(int id)
         {
-            var user = await _userRepository.GetByIdAsync(id);
-            if (user == null)
-            {
-                return NotFound("User with this id is not Found");
-            }
-            await _userRepository.DeleteAsync(user);
+            var user = await _userService.DeleteUser(id);
             return Ok("User Deleted Successfully");
         }
     }
