@@ -7,5 +7,6 @@ namespace HotelAPI.Controllers
     [ApiController]
     public class BaseController : ControllerBase
     {
+
     }
 }
