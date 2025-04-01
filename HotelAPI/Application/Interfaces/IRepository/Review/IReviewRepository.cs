@@ -1,6 +1,8 @@
-﻿namespace HotelAPI.IRepository.Review
+﻿using HotelAPI.IRepository.Base;
+
+namespace HotelAPI.IRepository.Review
 {
-    public interface IReviewRepository
+    public interface IReviewRepository : IBaseRepository<Reviews>
     {
     }
 }

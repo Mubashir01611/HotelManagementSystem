@@ -1,6 +1,8 @@
-﻿namespace HotelAPI.IRepository.Payment
+﻿using HotelAPI.IRepository.Base;
+
+namespace HotelAPI.IRepository.Payment
 {
-    public interface IPaymentRepository
+    public interface IPaymentRepository : IBaseRepository<Payments>
     {
     }
 }
