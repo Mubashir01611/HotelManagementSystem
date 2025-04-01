@@ -1,8 +1,5 @@
-using System.Text.Json.Serialization; 
-using HotelAPI.DBC;
 using HotelAPI.Extensions; 
-using Microsoft.EntityFrameworkCore;
-var builder = WebApplication.CreateBuilder(args);
+ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplicationServices(builder.Configuration);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

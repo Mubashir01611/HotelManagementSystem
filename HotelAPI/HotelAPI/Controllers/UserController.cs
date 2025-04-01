@@ -1,4 +1,5 @@
 ﻿using Application.Features.UserFeatures.Command;
+using Application.Features.UserFeatures.Query;
 using Application.Interfaces.IServices;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -23,20 +24,24 @@ namespace HotelAPI.Controllers
             var user =await _mediator.Send(command);
             return Ok(user);
         }
-        
         [HttpGet("GetUsers")]
         public async Task<IActionResult> Get()
         {
-            var users =await _userService.GetAllUsers();
+            var query = new GetAllUsersQuery();
+            var users = await _mediator.Send(query);
             return Ok(users);
         }
 
         [HttpPost("UserDetail")]
         public async Task<IActionResult> GetById(int id)
         {
-            var user = await _userService.GetUserById(id);
+            var query = new GetUserByIdQuery(id);
+            var user = await _mediator.Send(query);
             return Ok(user);
         }
+
+
+
 
         [HttpPut("UpdateUser")]
         public async Task<IActionResult> Update(int id, UpdateUserDto userDto)
@@ -50,7 +55,7 @@ namespace HotelAPI.Controllers
         public async Task<IActionResult> Delete(int id)
         {
 
-            var user = await _mediator.Send(id);
+             await _mediator.Send(id);
             return Ok("User Deleted Successfully");
         }
     }

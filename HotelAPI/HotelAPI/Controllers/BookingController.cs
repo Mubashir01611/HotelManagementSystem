@@ -1,9 +1,12 @@
-﻿using AutoMapper;
+﻿using Application.Features.BookingFeatures.Command;
+using Application.Features.BookingFeatures.Query;
+using AutoMapper;
 using HotelAPI.DTOs.Booking;
 using HotelAPI.Enum;
 using HotelAPI.IRepository.Base;
  using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
  
 namespace HotelAPI.Controllers
@@ -11,89 +14,52 @@ namespace HotelAPI.Controllers
 
     public class BookingController : BaseController
     {
-        private readonly IBaseRepository<Bookings> _bookingRepository;
-        private readonly IUserRepository _userRepository;
-        private readonly IRoomRepository _roomRepository;
-        private readonly IMapper _mapper;
+        private readonly IMediator _mediator;
+    
 
-        public BookingController(IBaseRepository<Bookings> bookingRepository, IUserRepository userRepository,IRoomRepository roomRepository, IMapper mapper)
+        public BookingController(IMediator mediator)
         {
-            _bookingRepository = bookingRepository;
-            _mapper = mapper;
-            _userRepository = userRepository;
-            _roomRepository = roomRepository;
+            _mediator = mediator;
+          
         }
 
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
         {
-            // Check if the user exists
-            var user = await _userRepository.GetByIdAsync(bookingDto.UserID);
-            if (user == null)
-            {
-                return NotFound("User with this ID does not exist.");
-            }
-
-            // Check if the room exists and is available
-            var room = await _roomRepository.GetByIdAsync(bookingDto.RoomID);
-            if (room == null)
-            {
-                return NotFound("Room with this ID does not exist.");
-            }
-            if (room.Status == RoomStatus.Booked || room.Status == RoomStatus.UnderMaintenance)
-            {
-                return BadRequest("Room is already booked");
-            }
-
-            // Create the booking
-            var booking = _mapper.Map<Bookings>(bookingDto);
-            room.Status = RoomStatus.Booked;
-            await _bookingRepository.AddAsync(booking);
+            var command = new CreateBookingCommand(bookingDto);
+            var booking = await _mediator.Send(command);
             return Ok(booking);
         }
 
         [HttpGet("GetBooking")]
         public async Task<IActionResult> Get()
         {
-            var bookings = await _bookingRepository.GetAllAsync();
-            var bookingdto = _mapper.Map<IEnumerable<GetBookingDto>>(bookings);
+            var query = new GetBookingQuery();
+            var bookingdto = await _mediator.Send(query);
             return Ok(bookingdto);
         }
 
         [HttpPost("BookingDetail")]
         public async Task<IActionResult> GetById(int id)
         {
-            var booking = await _bookingRepository.GetByIdAsync(id);
-            if (booking == null)
-            {
-                return NotFound("Booking with this id is not Found");
-            }
-            var detailbooking= _mapper.Map<GetBookingDto>(booking);
+           var query = new GetByIdBookingQuery(id);
+            var detailbooking= await _mediator.Send(query);
             return Ok(detailbooking);
         }
 
         [HttpPut("UpdateBooking")]
         public async Task<IActionResult> Update(int id, UpdateBookingDto bookingDto)
         {
-            var booking = await _bookingRepository.GetByIdAsync(id);
-            if (booking == null)
-            {
-                return NotFound("Booking with this id is not Found");
-            }
-            _mapper.Map(bookingDto,booking);
-            await _bookingRepository.UpdateAsync(booking);
+           var command = new UpdateBookingCommand(bookingDto, id);
+            var booking = await _mediator.Send(command);
             return Ok(booking);
         }
 
         [HttpDelete("DeleteBooking")]
         public async Task<IActionResult> Delete(int id)
         {
-            var booking = await _bookingRepository.GetByIdAsync(id);
-            if (booking == null)
-            {
-                return NotFound("Booking with this id is not Found");
-            }
-            await _bookingRepository.DeleteAsync(booking);
+           var command = new DeleteBookingCommand(id);
+            await _mediator.Send(command);
             return Ok("Booking Deleted Successfully");
         }
     }

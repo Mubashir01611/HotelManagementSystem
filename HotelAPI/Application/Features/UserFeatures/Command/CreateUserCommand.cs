@@ -9,9 +9,9 @@ namespace Application.Features.UserFeatures.Command
     {
         public CreateUserDto Dto { get; }
 
-        public CreateUserCommand(CreateUserDto dto)
+        public CreateUserCommand(CreateUserDto createUser)
         {
-            Dto = dto;
+            Dto = createUser;
         }
 
         public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand,GetUserDto>

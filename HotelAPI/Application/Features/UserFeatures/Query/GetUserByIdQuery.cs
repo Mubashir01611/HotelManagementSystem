@@ -12,6 +12,11 @@ namespace Application.Features.UserFeatures.Query
     public class GetUserByIdQuery :IRequest<GetUserDto>
     {
         public int Id { get; set; }
+        public GetUserByIdQuery(int id)
+        {
+            Id = id;
+        }
+
 
         public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, GetUserDto>
         {

@@ -36,6 +36,7 @@ namespace Persistence
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
             services.AddAutoMapper(typeof(ObjectMapper));
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IBookingService, BookingService>();
              services.AddDbContext<DataContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
             //{

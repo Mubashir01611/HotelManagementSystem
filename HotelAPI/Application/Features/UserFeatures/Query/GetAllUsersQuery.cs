@@ -11,13 +11,6 @@ namespace Application.Features.UserFeatures.Query
 {
     public class GetAllUsersQuery : IRequest<IEnumerable<GetUserDto>>
     {
-        public GetUserDto GetUser { get; }
-
-        public GetAllUsersQuery(GetUserDto getUserDto)
-        {
-            GetUser = getUserDto;
-        }
-
         public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, IEnumerable<GetUserDto>>
         {
             private readonly IUserService _userService;

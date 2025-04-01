@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Application.Interfaces.IServices;
+﻿using Application.Interfaces.IServices;
 using AutoMapper;
 using HotelAPI.DTOs.User;
 using HotelAPI.IRepository.User;
@@ -25,8 +20,8 @@ namespace Persistence.Services
         {
             var user = _mapper.Map<Users>(userDto);
             await _userRepository.AddAsync(user);
-             var user2 = _mapper.Map<GetUserDto>(user);
-            return user2;
+             var userDtoResult = _mapper.Map<GetUserDto>(user);
+            return userDtoResult;
         }
 
         public async Task<IEnumerable<GetUserDto>> GetAllUsers()
@@ -68,15 +63,12 @@ namespace Persistence.Services
         }
 
 
-        public async Task<bool> DeleteUser(int id)
+        public async Task DeleteUser(int id)
         {
             var user = await _userRepository.GetByIdAsync(id);
-            if (user == null)
-            {
-                return false;
-            }
-            await _userRepository.DeleteAsync(user);
-            return true;
+            if (user == null) throw new Exception("User not found");
+              await _userRepository.DeleteAsync(user);
+            
         }
     }
 }
