@@ -1,6 +1,9 @@
-﻿using AutoMapper;
+﻿using Application.Features.EmployeeFeatures.Command;
+using Application.Features.EmployeeFeatures.Query;
+using AutoMapper;
 using HotelAPI.DTOs.Employee;
 using HotelAPI.IRepository.Base;
+using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,11 +12,13 @@ namespace HotelAPI.Controllers
 
     public class EmployeeController : BaseController
     {
+        private readonly IMediator _mediator;
         private readonly IBaseRepository<Employees> _employeeRepository;
         private readonly IMapper _mapper;
 
-        public EmployeeController(IBaseRepository<Employees> employeeRepository,IMapper mapper)
+        public EmployeeController(IMediator mediator,IBaseRepository<Employees> employeeRepository,IMapper mapper)
         {
+            _mediator = mediator;
             _employeeRepository = employeeRepository;
             _mapper = mapper;
         }
@@ -21,52 +26,42 @@ namespace HotelAPI.Controllers
         [HttpPost("AddEmployee")]
         public async Task<IActionResult> Add(CreateEmployeeDto createEmployeeDto)
         {
-            var employee = _mapper.Map<Employees>(createEmployeeDto);
-            await _employeeRepository.AddAsync(employee);
+           var command = new CreateEmployeeCommand(createEmployeeDto);
+            var employee = await _mediator.Send(command);
             return Ok(employee);
         }
 
         [HttpGet("GetAllEmployees")]
         public async Task<IActionResult> GetAll()
         {
-            var employees = await _employeeRepository.GetAllAsync();
-            var employeeDto = _mapper.Map<IEnumerable<GetEmployeesDto>>(employees);
-            return Ok(employeeDto);
+           var query = new GetAllEmployeeQuery();
+            var employeeAdded = await _mediator.Send(query);
+            return Ok(employeeAdded);
         }
 
         [HttpPost("GetEmployeeById")]
         public async Task<IActionResult> GetById(int id)
         {
-            var employee = await _employeeRepository.GetByIdAsync(id);
-            if (employee == null)
-            {
-                return NotFound("Employee with this id is not Found");
-            }
-            var employeeDetail = _mapper.Map<GetEmployeesDto>(employee);
+           var query = new GetEmployeeByIdQuery(id);
+            var employeeDetail = await _mediator.Send(query);
             return Ok(employeeDetail);
         }
 
         [HttpPut("UpdateEmployee")]
         public async Task<IActionResult> Update(int id,UpdateEmployeeDto updateEmployeeDto)
         {
-            var employee = await _employeeRepository.GetByIdAsync(id);
-            if (employee == null)
-            {
-                return NotFound("Employee with this id is not Found");
-            }
-
-            _mapper.Map(updateEmployeeDto, employee);
-            await _employeeRepository.UpdateAsync(employee);
-            return Ok(employee);
+           var command = new UpdateEmployeeCommand(updateEmployeeDto, id);
+              await _mediator.Send(command);
+            return Ok( "Employee Updated Successfully ");
         }
 
 
         [HttpDelete("DeleteEmployee")]
         public async Task<IActionResult> Delete(int id)
         {
-            var employee = await _employeeRepository.GetByIdAsync(id);
-            await _employeeRepository.DeleteAsync(employee);
-            return Ok(employee);
+            var command = new DeleteEmployeeCommand(id);
+            await _mediator.Send(command);
+            return Ok( "Employee Deleted Successfully ");
         }
 
     }

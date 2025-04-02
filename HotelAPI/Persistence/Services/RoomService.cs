@@ -45,9 +45,9 @@ namespace Persistence.Services
 
             }).ToList();
 
-            var roomResult = _mapper.Map<GetRoomDto>(rooms);
+              
 
-            return roomResult;
+            return roomDto ;
         }
 
 
