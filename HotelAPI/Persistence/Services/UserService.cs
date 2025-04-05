@@ -1,4 +1,7 @@
-﻿using Application.Interfaces.IServices;
+﻿using System.Security.Cryptography;
+using System.Text;
+using Application.Interfaces;
+using Application.Interfaces.IServices;
 using AutoMapper;
 using HotelAPI.DTOs.User;
 using HotelAPI.IRepository.User;
@@ -9,18 +12,36 @@ namespace Persistence.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
+        private readonly ITokenService _tokenService;
 
-        public UserService(IUserRepository userRepository,IMapper mapper)
+        public UserService(IUserRepository userRepository,IMapper mapper , ITokenService tokenService)
         {
             _userRepository = userRepository;
             _mapper = mapper;
+            _tokenService = tokenService;
         }
 
         public async Task<GetUserDto>  AddUser(CreateUserDto userDto)
         {
-            var user = _mapper.Map<Users>(userDto);
+            var userExists = await _userRepository.UserExists(userDto.FullName);
+            if (userExists)   throw new Exception("User already exists");
+            var hmac = new HMACSHA512();
+            var user = new Users
+            {
+                FullName = userDto.FullName.ToLower(),
+                Email = userDto.Email,
+                PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),
+                PasswordSalt = hmac.Key,
+                Role = userDto.Role,
+                PhoneNumber = userDto.PhoneNumber,
+             };
             await _userRepository.AddAsync(user);
-             var userDtoResult = _mapper.Map<GetUserDto>(user);
+             var userDtoResult = new GetUserDto
+             {
+                 FullName = userDto.FullName,
+                 Email = userDto.Email,
+                 Token = _tokenService.CreateToken(user)
+             };
             return userDtoResult;
         }
 

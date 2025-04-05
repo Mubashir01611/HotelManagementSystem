@@ -1,10 +1,12 @@
 ﻿
+using Application.Interfaces;
 using Application.Interfaces.IServices;
 using HotelAPI.DBC;
 using HotelAPI.IRepository.Base;
 using HotelAPI.IRepository.Booking;
 using HotelAPI.IRepository.Complaint;
 using HotelAPI.IRepository.Employee;
+using HotelAPI.IRepository.Payment;
 using HotelAPI.IRepository.Review;
 using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
@@ -13,6 +15,7 @@ using HotelAPI.Repository.Base;
 using HotelAPI.Repository.Booking;
 using HotelAPI.Repository.Complaint;
 using HotelAPI.Repository.Employee;
+using HotelAPI.Repository.Payment;
 using HotelAPI.Repository.Review;
 using HotelAPI.Repository.Room;
 using HotelAPI.Repository.User;
@@ -27,6 +30,7 @@ namespace Persistence
     {
         public static void AddPersistence(this IServiceCollection services, IConfiguration configuration)
         {
+            //Repositories
             services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IBookingRepository, BookingRepository>();
@@ -34,9 +38,21 @@ namespace Persistence
             services.AddScoped<IComplaintRepository, ComplaintRepository>();
             services.AddScoped<IReviewRepository, ReviewRepository>();
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            services.AddScoped<IPaymentRepository, PaymentRepository>();
+
+            //AutoMapper
             services.AddAutoMapper(typeof(ObjectMapper));
+
+            //Services
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IBookingService, BookingService>();
+            services.AddScoped<IRoomService, RoomService>();
+            services.AddScoped<IPaymentService, PaymentService>();
+            services.AddScoped<IComplaintService, ComplaintService>();
+            services.AddScoped<IEmployeeService, EmployeeService>();
+            services.AddScoped<IReviewService, ReviewService>();
+            services.AddScoped<ITokenService, TokenService>();
+
              services.AddDbContext<DataContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
             //{

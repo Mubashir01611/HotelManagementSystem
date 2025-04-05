@@ -18,6 +18,8 @@ public class Users
 
     [Required]
     public string Password { get; set; }
+    public byte[] PasswordHash { get; set; }
+    public byte[] PasswordSalt { get; set; }
 
     [Required ]
     public UserRole Role { get; set; } = UserRole.Customer; // Admin, Customer

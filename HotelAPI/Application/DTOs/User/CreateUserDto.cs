@@ -14,6 +14,7 @@ public class CreateUserDto
     [Required, MinLength(6, ErrorMessage = "Password must be at least 6 characters long.")]
     public string Password { get; set; }
 
+
     //[Required]
     //[EnumDataType(typeof(UserRole), ErrorMessage = "Invalid role. Allowed values: Admin, Receptionist, Customer.")]
     public UserRole Role { get; set; }

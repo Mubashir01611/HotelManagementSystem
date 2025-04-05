@@ -57,7 +57,7 @@ namespace HotelAPI.Migrations
 
                     b.HasIndex("UserID");
 
-                    b.ToTable("Bookings", (string)null);
+                    b.ToTable("Bookings");
                 });
 
             modelBuilder.Entity("Employees", b =>
@@ -94,7 +94,7 @@ namespace HotelAPI.Migrations
 
                     b.HasKey("EmployeeID");
 
-                    b.ToTable("Employees", (string)null);
+                    b.ToTable("Employees");
                 });
 
             modelBuilder.Entity("HotelAPI.Entities.Complaints", b =>
@@ -127,7 +127,7 @@ namespace HotelAPI.Migrations
 
                     b.HasIndex("UserID");
 
-                    b.ToTable("Complaints", (string)null);
+                    b.ToTable("Complaints");
                 });
 
             modelBuilder.Entity("Payments", b =>
@@ -158,7 +158,7 @@ namespace HotelAPI.Migrations
                     b.HasIndex("BookingID")
                         .IsUnique();
 
-                    b.ToTable("Payments", (string)null);
+                    b.ToTable("Payments");
                 });
 
             modelBuilder.Entity("Reviews", b =>
@@ -187,7 +187,7 @@ namespace HotelAPI.Migrations
 
                     b.HasIndex("RoomID");
 
-                    b.ToTable("Reviews", (string)null);
+                    b.ToTable("Reviews");
                 });
 
             modelBuilder.Entity("Rooms", b =>
@@ -221,7 +221,7 @@ namespace HotelAPI.Migrations
 
                     b.HasKey("RoomID");
 
-                    b.ToTable("Rooms", (string)null);
+                    b.ToTable("Rooms");
                 });
 
             modelBuilder.Entity("Users", b =>
@@ -249,6 +249,14 @@ namespace HotelAPI.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<byte[]>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<byte[]>("PasswordSalt")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasMaxLength(15)
@@ -259,7 +267,7 @@ namespace HotelAPI.Migrations
 
                     b.HasKey("UserID");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("Bookings", b =>

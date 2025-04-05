@@ -10,6 +10,8 @@ namespace HotelAPI.DTOs.User
         public string Email { get; set; }
         public UserRole Role { get; set; } // Admin, Receptionist, Customer
         public string PhoneNumber { get; set; }
+        public string Token { get; set; }
+
         public DateTime CreatedAt { get; set; }
     }
 }
