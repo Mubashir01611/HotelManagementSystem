@@ -1,1 +1,13 @@
 <h1>{{title}}</h1>
+
+<ul>
+    <li *ngFor="let r of room.$values">
+
+        {{room.roomNumber}} - {{room.pricePerNight}} - {{room.roomType }} 
+        <!-- <h2>{{room.name}}</h2>
+        <p>Price: {{room.price}}</p>
+        <p>Available: {{room.available ? 'Yes' : 'No'}}</p>
+        <p>Rating: {{room.rating}}</p> -->
+
+    </li>
+</ul>
