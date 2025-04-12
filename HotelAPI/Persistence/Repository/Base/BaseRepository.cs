@@ -65,10 +65,6 @@ namespace HotelAPI.Repository.Base
             return await Entities.Where(predicate).ToListAsync();
         }
 
-        public async Task<bool> UserExists(string username)
-        {
-            return await _context.Users.AnyAsync(x => x.FullName == username.ToLower());
-
-        }
+       
     }
 }

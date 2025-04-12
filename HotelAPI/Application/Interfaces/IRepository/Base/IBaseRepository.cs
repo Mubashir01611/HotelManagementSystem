@@ -10,6 +10,5 @@ namespace HotelAPI.IRepository.Base
         Task AddAsync(T entity);
         Task UpdateAsync(T entity);
         Task DeleteAsync(T entity);
-        Task<bool> UserExists(string username);
-    }
+     }
 }

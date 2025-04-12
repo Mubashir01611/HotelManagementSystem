@@ -17,8 +17,7 @@ public class Users
     public string Email { get; set; }
 
     [Required]
-    public string Password { get; set; }
-    public byte[] PasswordHash { get; set; }
+     public byte[] PasswordHash { get; set; }
     public byte[] PasswordSalt { get; set; }
 
     [Required ]

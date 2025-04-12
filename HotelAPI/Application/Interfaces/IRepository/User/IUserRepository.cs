@@ -4,5 +4,7 @@ namespace HotelAPI.IRepository.User
 {
     public interface IUserRepository : IBaseRepository<Users>
     {
+        Task<bool> UserExists(string username);
+        Task<Users> GetbyName(string fullName);
     }
 }

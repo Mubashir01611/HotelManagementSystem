@@ -1,4 +1,5 @@
-﻿using Application.Features.UserFeatures.Command;
+﻿using Application.DTOs.User;
+using Application.Features.UserFeatures.Command;
 using Application.Features.UserFeatures.Query;
 using Application.Interfaces.IServices;
 using MediatR;
@@ -24,6 +25,15 @@ namespace HotelAPI.Controllers
             var user =await _mediator.Send(command);
             return Ok(user);
         }
+
+        [HttpPost("UserLogin")]
+        public async Task<IActionResult> Login(LoginDto loginDto)
+        {
+            var query = new LoginQuery(loginDto);
+            var user = await _mediator.Send(query);
+            return Ok(user);
+        }
+
         [HttpGet("GetUsers")]
         public async Task<IActionResult> Get()
         {

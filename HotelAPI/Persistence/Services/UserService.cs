@@ -1,5 +1,6 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
+using Application.DTOs.User;
 using Application.Interfaces;
 using Application.Interfaces.IServices;
 using AutoMapper;
@@ -30,7 +31,7 @@ namespace Persistence.Services
             {
                 FullName = userDto.FullName.ToLower(),
                 Email = userDto.Email,
-                PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),
+                 PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),
                 PasswordSalt = hmac.Key,
                 Role = userDto.Role,
                 PhoneNumber = userDto.PhoneNumber,
@@ -43,6 +44,24 @@ namespace Persistence.Services
                  Token = _tokenService.CreateToken(user)
              };
             return userDtoResult;
+        }
+
+        public async Task<LoginDto> Login(LoginDto loginDto)
+        {
+            var user = await _userRepository.GetbyName(loginDto.UserName);
+            if (user == null) throw new Exception("User not found");
+
+            using var hmac = new HMACSHA512(user.PasswordSalt);
+            var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(loginDto.UserPassword));
+            for (int i = 0; i < computedHash.Length; i++)
+            {
+                if (computedHash[i] != user.PasswordHash[i]) throw new Exception("Wrong Password");
+            }
+            return new LoginDto
+            {
+                UserName = user.FullName,
+                UserPassword = loginDto.UserPassword,
+             };
         }
 
         public async Task<IEnumerable<GetUserDto>> GetAllUsers()
