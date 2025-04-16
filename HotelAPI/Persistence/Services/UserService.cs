@@ -41,13 +41,14 @@ namespace Persistence.Services
              {
                  FullName = userDto.FullName,
                  Email = userDto.Email,
+                 //why we are returning token 
                  Token = _tokenService.CreateToken(user)
              };
             return userDtoResult;
         }
 
-        public async Task<LoginDto> Login(LoginDto loginDto)
-        {
+        public async Task<GetUserDto> Login(LoginDto loginDto)
+         {
             var user = await _userRepository.GetbyName(loginDto.UserName);
             if (user == null) throw new Exception("User not found");
 
@@ -57,27 +58,30 @@ namespace Persistence.Services
             {
                 if (computedHash[i] != user.PasswordHash[i]) throw new Exception("Wrong Password");
             }
-            return new LoginDto
+            return new GetUserDto
             {
-                UserName = user.FullName,
-                UserPassword = loginDto.UserPassword,
+                FullName = user.FullName,
+                //why we are returnig token here
+                Token = _tokenService.CreateToken(user)
              };
         }
 
         public async Task<IEnumerable<GetUserDto>> GetAllUsers()
         {
             var users = await _userRepository.GetAllAsync();
-            return _mapper.Map<IEnumerable<GetUserDto>>(users);
+           // return _mapper.Map<IEnumerable<GetUserDto>>(users);
 
-            //users.Select(user => new GetUserDto
-            //{
-            //    Id = user.UserID,
-            //    FullName = user.FullName,
-            //    PhoneNumber = user.PhoneNumber,
-            //    Role = user.Role,
-            //    Email = user.Email
-            //}
-            //    );
+              return   users.Select(user => new GetUserDto
+            {
+               // Id = user.UserID,
+                FullName = user.FullName,
+                PhoneNumber = user.PhoneNumber,
+                Role = user.Role,
+                Email = user.Email,
+                CreatedAt = user.CreatedAt,
+                Token = _tokenService.CreateToken(user)
+            });
+
         }
 
         public async Task<GetUserDto> GetUserById(int id)
