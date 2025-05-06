@@ -98,8 +98,8 @@ namespace HotelAPI.DBC
             modelBuilder.Entity<Users>()
                     .Property(u => u.Role)
                     .HasConversion(
-                        v => (int)v,// converts the enum to an integer when saving to the database
-                        v => (UserRole)System.Enum.ToObject(typeof(UserRole), v)
+                        userRole => (int)userRole,// converts the enum to an integer when saving to the database
+                        userRole => (UserRole)System.Enum.ToObject(typeof(UserRole), userRole)
                  );//converts the integer back to the enum when reading from the database.
 
         }

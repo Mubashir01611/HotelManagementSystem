@@ -6,5 +6,6 @@ namespace HotelAPI.IRepository.User
     {
         Task<bool> UserExists(string username);
         Task<Users> GetbyName(string fullName);
+        Task<Users> GetbyEmail(string fullEmail);
     }
 }

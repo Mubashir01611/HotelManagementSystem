@@ -1,0 +1,58 @@
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-md-6">
+            <h1>Welcome to HotelApp</h1>
+            <p>Register to Experience luxury and comfort like never before.</p>
+        </div>
+    </div>
+    
+    <div class="container" id="container">
+        <div class="form-container sign-in-container">
+            <form  #registerForm="ngForm" (ngSubmit)="onRegister()" class="form" action="#">
+                <h1>Sign Up 👋</h1>
+     
+                <input 
+                type="text" 
+                name="userName" 
+                placeholder="📧 Name" 
+                [(ngModel)]="registerModel.fullName" 
+                required
+                />
+         
+
+                <input 
+                type="email" 
+                name="email" 
+                placeholder="📨 Email " 
+                [(ngModel)]="registerModel.email" 
+                required
+                />
+              
+                <input 
+                type="password" 
+                name="userPassword" 
+                placeholder="🔒 Password" 
+                [(ngModel)]="registerModel.password" 
+                required
+                />
+           
+
+                <input 
+                type="text" 
+                name="phoneNumber" 
+                placeholder="📞 Phone Number" 
+                [(ngModel)]="registerModel.phoneNumber" 
+                required
+                />
+            
+             
+              
+                  
+                <span>Already have an Account?<a [routerLink]="'/login'">Login here</a> </span>
+                <button  type="submit">  Sign Up  </button>
+            </form>
+        </div>
+    </div>
+</div>
+

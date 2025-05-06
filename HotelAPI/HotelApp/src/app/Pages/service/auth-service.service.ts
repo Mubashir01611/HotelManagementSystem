@@ -15,4 +15,11 @@ private  apiEndpoint = 'http://localhost:5263/api/';
   login(loginObject: any) {
     return this.http.post(this.apiEndpoint + 'User/UserLogin', loginObject);
   }
+
+  // Method to register user
+  // It takes a register object as a parameter and returns an observable of the HTTP POST request
+  register(registerObject: any) {
+    
+    return this.http.post(this.apiEndpoint + 'User/RegisterUser', registerObject);
+  }
 }

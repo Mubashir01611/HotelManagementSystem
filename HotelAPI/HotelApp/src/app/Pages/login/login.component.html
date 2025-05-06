@@ -1,39 +1,39 @@
-
 <div class="container-fluid">
 
     <div class="row">
-        <div class="col-md-6">
-            <h1>Welcome to HotelApp</h1>
+        <div class="col-md-12">
+            <h1>Welcome to MyHotel</h1>
             <p>Experience luxury and comfort like never before.</p>
         </div>
-       
-    </div>
-    
-        <div class="container" id="container">
-     
-    
-            <div class="form-container sign-in-container">
-    
-                <form >
-    
-                    <h1>Sign In 👋</h1>
-                    <!-- <span>or use your account</span> -->
-    
-                    <input type="text" name="userName" placeholder="📧 Name" [(ngModel)]=" loginModel.userName" required/>
-    
-                    <input type="password" name="userPassword" placeholder="🔒 Password" [(ngModel)]="loginModel.userPassword" required/>
-                  
-                        <!-- <span>Don't have an Account?    // <a [routerLink]="'/register'">Don't have an account? Register here</a> </span>--> 
-                    <a href="#">Don't have an Account? SingUp  🤔</a>
-    
-                    <button type="button" (click)="onLogin()" >Sign In</button>
-    
-                </form>
-    
-            </div>
-    
-           
-        </div>
-</div>
 
-  
+    </div>
+
+    <div class="container" id="container">
+
+
+        <div class="form-container sign-in-container">
+
+            <form  #loginForm="ngForm" (ngSubmit)="onLogin()">
+
+            <h1>Sign In 👋</h1>
+ 
+                <input type="text" name="userName" placeholder="📧 Name" [(ngModel)]=" loginModel.userName" required />
+
+                <input type="email" name="userEmail" placeholder="📨 Email " [(ngModel)]=" loginModel.userEmail"required />
+
+                
+
+                <input type="password" name="userPassword" placeholder="🔒 Password"
+                    [(ngModel)]="loginModel.userPassword" required />
+
+                <span>Don't have an Account?
+                    <a [routerLink]="'/register'">Register here</a> </span>
+                <button type="submit" >Sign In</button>
+ 
+            </form>
+
+        </div>
+
+
+    </div>
+</div>

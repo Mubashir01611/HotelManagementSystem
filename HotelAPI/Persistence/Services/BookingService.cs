@@ -45,8 +45,13 @@ namespace Persistence.Services
 
             // Create the booking
             var booking = _mapper.Map<Bookings>(createBookingDto);
+
+
             room.Status = RoomStatus.Booked;
             await _bookingRepository.AddAsync(booking);
+
+
+
             var bookingDtoResult = _mapper.Map<GetBookingDto>(booking);
             return bookingDtoResult;
         }

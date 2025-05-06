@@ -25,5 +25,9 @@ namespace HotelAPI.Repository.User
         {
             return await _context.Users.SingleOrDefaultAsync(x => x.FullName.ToLower() == fullName.ToLower());
         }
+        public async Task<Users> GetbyEmail(string fullEmail)
+        {
+            return await _context.Users.SingleOrDefaultAsync(x => x.Email.ToLower() == fullEmail.ToLower());
+        }
     }
 }

@@ -27,6 +27,9 @@
               }
             ],
             "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "@angular/material/prebuilt-themes/azure-blue.css",
+              "src/custom-theme.scss",
               "src/styles.css"
             ],
             "scripts": [],
@@ -90,6 +93,7 @@
               }
             ],
             "styles": [
+            
               "src/styles.css"
             ],
             "scripts": []

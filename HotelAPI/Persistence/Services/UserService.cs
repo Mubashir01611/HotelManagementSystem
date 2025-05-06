@@ -30,8 +30,8 @@ namespace Persistence.Services
             var user = new Users
             {
                 FullName = userDto.FullName.ToLower(),
-                Email = userDto.Email,
-                 PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),
+                Email = userDto.Email.ToLower(),
+                PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),
                 PasswordSalt = hmac.Key,
                 Role = userDto.Role,
                 PhoneNumber = userDto.PhoneNumber,
@@ -41,7 +41,7 @@ namespace Persistence.Services
              {
                  FullName = userDto.FullName,
                  Email = userDto.Email,
-                 //why we are returning token 
+                  //why we are returning token 
                  Token = _tokenService.CreateToken(user)
              };
             return userDtoResult;
@@ -51,6 +51,8 @@ namespace Persistence.Services
          {
             var user = await _userRepository.GetbyName(loginDto.UserName);
             if (user == null) throw new Exception("User not found");
+            var email = await _userRepository.GetbyEmail(loginDto.UserEmail);
+            if (email == null) throw new Exception("Incorrect Email");
 
             using var hmac = new HMACSHA512(user.PasswordSalt);
             var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(loginDto.UserPassword));
@@ -61,6 +63,8 @@ namespace Persistence.Services
             return new GetUserDto
             {
                 FullName = user.FullName,
+                Email = user.Email,
+                Role = user.Role,
                 //why we are returnig token here
                 Token = _tokenService.CreateToken(user)
              };
