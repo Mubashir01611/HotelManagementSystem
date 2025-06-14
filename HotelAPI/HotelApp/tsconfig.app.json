@@ -8,11 +8,14 @@
       "node"
     ]
   },
-  "files": [
-    "src/main.ts",
+"files": [
+  "src/main.ts",
     "src/main.server.ts",
-    "src/server.ts"
-  ],
+  "src/server.ts"
+],
+// "exclude": [
+
+// ],
   "include": [
     "src/**/*.d.ts"
   ]

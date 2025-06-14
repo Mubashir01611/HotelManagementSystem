@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using Application.DTOs.Booking;
+using AutoMapper;
 using HotelAPI.DTOs.Booking;
 using HotelAPI.DTOs.Complaints;
 using HotelAPI.DTOs.Employee;
@@ -26,6 +27,8 @@ namespace HotelAPI.Mapper
 
             //bookings
             CreateMap<CreateBookingDto, Bookings>();
+            CreateMap<HotelBookingRequestDto, Bookings>();
+
             CreateMap<GetBookingDto, Bookings>().ReverseMap();
             CreateMap<UpdateBookingDto, Bookings>().ReverseMap();
 

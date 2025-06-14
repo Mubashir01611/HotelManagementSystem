@@ -41,6 +41,7 @@ namespace Persistence.Services
              {
                  FullName = userDto.FullName,
                  Email = userDto.Email,
+                 Role = userDto.Role,
                   //why we are returning token 
                  Token = _tokenService.CreateToken(user)
              };

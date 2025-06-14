@@ -83,19 +83,21 @@ a {
 
 a:hover {
 
-    color: #ff4b2b; /* Highlight on hover */
+    color: #cf9d07 /* Highlight on hover */
 
 }
+
 
 button {
 
     border-radius: 20px;
+    /* border-color: none; */
+    /* border: 1px solid #ff4b2b; */
 
-    border: 1px solid #ff4b2b;
+      background-color: #ffc107;
 
-    background-color: #ff4b2b;
 
-    color: #ffffff;
+    color: #333;
 
     font-size: 12px;
 
@@ -107,33 +109,28 @@ button {
 
     text-transform: uppercase;
 
-    transition: transform 80ms ease-in, background-color 0.3s ease, border-color 0.3s ease;
-
+    border: none; /* Remove border */
     cursor: pointer;
 
     margin-top: 10px; /* Space above button */
 
 }
+ button:hover{
+    
+            background-color: #e0a800;
+ /* Change color on hover */
+           color: #333;
 
+    
+        transition: background-color 0.5s ease,color 0.5s ease, transform 0.3s ease; /* Smooth transition */
+ }
 button:active {
 
     transform: scale(0.95);
 
 }
 
-button:focus {
-
-    outline: none;
-
-}
-
-button.ghost {
-
-    background-color: transparent;
-
-    border-color: #ffffff;
-
-}
+ 
 
 button.ghost:hover {
 
@@ -181,7 +178,7 @@ input {
 
 input:focus {
 
-    outline: 2px solid #ff416c; /* Focus indicator */
+    /* outline: 2px solid #ff416c; Focus indicator */
 
     background-color: #fff; /* Change background on focus */
 

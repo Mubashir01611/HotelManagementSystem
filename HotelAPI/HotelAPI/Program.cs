@@ -1,11 +1,25 @@
-using HotelAPI.Extensions; 
- var builder = WebApplication.CreateBuilder(args);
+﻿using HotelAPI.Extensions;
+ using Microsoft.IdentityModel.Tokens;
+using System.Text;
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplicationServices(builder.Configuration);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
- builder.Services.AddCors(options =>
+//builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+//    .AddJwtBearer(options =>
+//    {
+//        options.TokenValidationParameters = new TokenValidationParameters
+//        {
+//            ValidateIssuerSigningKey = true,
+//            IssuerSigningKey = new SymmetricSecurityKey(
+//                Encoding.UTF8.GetBytes(builder.Configuration["TokenKey"])),
+//            ValidateIssuer = false,
+//            ValidateAudience = false,
+//        };
+//    });
+builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
@@ -28,6 +42,10 @@ app.UseCors();
 //          .WithOrigins("http://localhost:4200"));
 app.UseHttpsRedirection();
 
+// ✅ Add this line to enable JWT authentication
+app.UseAuthentication();
+
+// ✅ Then authorize the requests (must come AFTER authentication)
 app.UseAuthorization();
 
 app.MapControllers();

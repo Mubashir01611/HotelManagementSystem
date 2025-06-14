@@ -59,6 +59,38 @@
   },
   {
     "ContainingType": "HotelAPI.Controllers.BookingController",
+    "Method": "GetBookingByName",
+    "RelativePath": "api/Booking/GetBookingByName",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "name",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HotelAPI.Controllers.BookingController",
+    "Method": "NewBooking",
+    "RelativePath": "api/Booking/newBooking",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "bookingDto",
+        "Type": "Application.DTOs.Booking.HotelBookingRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HotelAPI.Controllers.BookingController",
     "Method": "Update",
     "RelativePath": "api/Booking/UpdateBooking",
     "HttpMethod": "PUT",

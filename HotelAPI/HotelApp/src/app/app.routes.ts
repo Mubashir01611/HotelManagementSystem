@@ -1,47 +1,29 @@
 import { Routes } from '@angular/router'; 
 import { LayoutComponent } from './Pages/layout/layout.component';
 import { RoomsComponent } from './Pages/rooms/rooms.component'; 
-import { DashboardComponent } from './Pages/dashboard/dashboard.component';
-import { BookingComponent } from './Pages/booking/booking.component'; 
-import { LoginComponent } from './Pages/login/login.component';
+  import { LoginComponent } from './Pages/login/login.component';
 import { RegisterComponent } from './Pages/register/register.component';
-import { NavbarComponent } from './Pages/navbar/navbar.component';
-import { HomeComponent } from './Pages/home/home.component';
+ import { HomeComponent } from './Pages/home/home.component';
+import { BookingComponent } from './Pages/booking/booking.component';
+import { authGuard } from './Pages/guards/auth.guard';
+import { UserdashboardComponent } from './Pages/userdashboard/userdashboard.component';
+ 
 
 export const routes: Routes = [
-
-    {
-        path: '',
-        redirectTo: 'login',
-        pathMatch: 'full'
-    },
-    
-    { path: 'login', component: LoginComponent, },
-    { path: 'register', component: RegisterComponent,},
-   
-    {
-       path: '',
-       component: LayoutComponent, 
-       children: 
-       [
-        {
-            path: 'home',
-            component : HomeComponent,
-        },  
-        {
-            path: 'dashboard',
-            component: DashboardComponent,
-        },
-        {
-            path: 'rooms',	
-            component: RoomsComponent,
-            
-        },
-       
-        {
-            path: 'bookings',
-            component: BookingComponent,
-        }
-       ]
-    },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  {
+    path: '',
+    component: LayoutComponent, // Parent layout
+    children:
+     [
+      { path: 'home', component: HomeComponent },
+      { path: 'booking', component: BookingComponent, canActivate: [authGuard] },
+    //  { path: 'newbooking', component: NewbookingComponent,  canActivate: [authGuard] },
+      { path: 'room', component: RoomsComponent },
+      {path: 'userdashboard', component: UserdashboardComponent, canActivate: [authGuard]},
+    //   { path: 'dashboard', component: DashboardComponent },
+    ]
+  }
 ];

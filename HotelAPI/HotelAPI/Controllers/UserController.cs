@@ -1,19 +1,23 @@
 ﻿using Application.DTOs.User;
 using Application.Features.UserFeatures.Command;
 using Application.Features.UserFeatures.Query;
+using Application.Interfaces;
 using Application.Interfaces.IServices;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Persistence.Services;
 
 namespace HotelAPI.Controllers
 {
     public class UserController : BaseController
     {
+        private readonly ITokenService _tokenService;
         private readonly IMediator _mediator;
         private readonly IUserService _userService;
 
-        public UserController(IMediator mediator,IUserService userService)
+        public UserController(IMediator mediator,IUserService userService,ITokenService tokenService)
         {
+            _tokenService = tokenService;
             _mediator = mediator;
             _userService = userService;
         }
@@ -21,8 +25,14 @@ namespace HotelAPI.Controllers
         [HttpPost("RegisterUser")]
         public async Task<IActionResult>Add (CreateUserDto userDto)
         {
-            var command = new CreateUserCommand(userDto);
-            var user =await _mediator.Send(command);
+            //var command = new CreateUserCommand(userDto);
+            //var user =await _mediator.Send(command);
+            // Generate JWT token for the new user
+            //   var token = _tokenService.CreateToken(userdt);
+
+            // Return the token (and optionally user info)
+
+            var user = await _userService.AddUser(userDto);
             return Ok(user);
         }
 

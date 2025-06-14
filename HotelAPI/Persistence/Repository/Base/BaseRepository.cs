@@ -53,7 +53,7 @@ namespace HotelAPI.Repository.Base
         {
             return await Entities.FindAsync(id);
         }
-
+       
         public async Task UpdateAsync(T entity)
         {
             Entities.Update(entity);

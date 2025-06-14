@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AuthServiceService } from '../service/auth-service.service';
 import { error } from 'node:console';
 
@@ -23,24 +23,43 @@ export class RegisterComponent {
     "role": 2,
     "phoneNumber": "",
   };
+  showPassword = false;
+  loading = false;
+  registerError = false;
+  constructor(private authenticationService: AuthServiceService, private router: Router, private route: ActivatedRoute) { }
 
-  constructor(private authenticationService: AuthServiceService, private route: Router) { }
-
-
-  onRegister() {
-    debugger;
-  
-      this.authenticationService.register(this.registerModel).subscribe({
-        next: (response: any) => {
-          localStorage.setItem('id', JSON.stringify(response.data));
-          this.route.navigateByUrl('/dashboard');
-          console.log(response);
-        },
-        error: error => console.error('Registration Unsuccessful', error),
-      });
-    }  
+  togglePassword() {
+    this.showPassword = !this.showPassword;
   }
 
- 
+  onRegister() {
+    this.loading = true;
+    this.registerError = false;
+
+    debugger
+    this.authenticationService.register(this.registerModel).subscribe({
+
+      next: (response: any) => {
+
+        console.log('Registration response:', response);
+  localStorage.setItem('token', response.token || response.data || response);
+        const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/home';
+
+        this.router.navigateByUrl(returnUrl);
+        this.loading = false;
+      },
+
+
+      error: error => {
+        console.error('Registration Unsuccessfull', error)
+
+        this.registerError = true;
+        this.loading = false;
+      },
+    });
+  }
+}
+
+
 
 

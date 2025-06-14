@@ -1,4 +1,5 @@
-﻿using HotelAPI.DTOs.Booking; 
+﻿using Application.DTOs.Booking;
+using HotelAPI.DTOs.Booking; 
 
 namespace Application.Interfaces.IServices
 {
@@ -9,5 +10,8 @@ namespace Application.Interfaces.IServices
         Task<GetBookingDto> GetByIdBooking(int id);
         Task<GetBookingDto> UpdateBooking(int id, UpdateBookingDto bookingDto);
         Task DeleteBooking(int id);
-    }
+
+        Task<GetBookingDto> NewHotelBooking(HotelBookingRequestDto hotelBookingRequestDto);
+        Task<IEnumerable<GetBookingDto>> GetBookingByName(string name);
+        }
 }

@@ -14,7 +14,7 @@ namespace HotelAPI.DTOs.Booking
         public DateTime CheckOutDate { get; set; }
 
         [Required ]
-        [EnumDataType(typeof(BookingStatus) , ErrorMessage = "Invalid BookingStatus. Pending, Checked In, Checked Out, Cancelled ") ]
+        [EnumDataType(typeof(BookingStatus)) ]
         public BookingStatus Status { get; set; } = BookingStatus.Pending; // Pending, Checked In, Checked Out, Cancelled
 
         public decimal? TotalAmount { get; set; }

@@ -7,6 +7,7 @@ namespace HotelAPI.DTOs.Booking
     public class GetBookingDto
     {
       
+        public int id { get; set; } 
         public int UserID { get; set; } 
         public int RoomID { get; set; } 
         public DateTime CheckInDate { get; set; }
