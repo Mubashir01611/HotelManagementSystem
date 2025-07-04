@@ -7,7 +7,7 @@ namespace Application.Features.BookingFeatures.Query
     public class GetByIdBookingQuery : IRequest<GetBookingDto>
     {
         public int Id { get; }
-        public GetByIdBookingQuery(int id)
+        public  GetByIdBookingQuery(int id)
         {
             Id = id;
         }

@@ -19,7 +19,6 @@ export class LoginComponent {
 
   loginModel: any = {
     "userName": "",
-    "userEmail": "",
     "userPassword": ""
   };
   showPassword = false;

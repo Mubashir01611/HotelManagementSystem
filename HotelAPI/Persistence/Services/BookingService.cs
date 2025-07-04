@@ -31,19 +31,19 @@ namespace Persistence.Services
             var user = await _userRepository.GetByIdAsync(createBookingDto.UserID);
             if (user == null)
             {
-                throw new Exception("User with this ID does not exist.");
+                throw new Exception("Invalid User.");
             }
 
             // Check if the room exists and is available
             var room = await _roomRepository.GetByIdAsync(createBookingDto.RoomID);
-            if (room == null)
+            if (room != null)
             {
-                throw new Exception("Room with this ID does not exist.");
+                if (room.Status == RoomStatus.Booked || room.Status == RoomStatus.UnderMaintenance)
+                {
+                    throw new Exception("Room is already booked");
+                }
             }
-            if (room.Status == RoomStatus.Booked || room.Status == RoomStatus.UnderMaintenance)
-            {
-                throw new Exception("Room is already booked");
-            }
+           
 
             // Create the booking
             var booking = _mapper.Map<Bookings>(createBookingDto);
@@ -58,75 +58,6 @@ namespace Persistence.Services
             return bookingDtoResult;
         }
 
-        public async Task<GetBookingDto> NewHotelBooking(HotelBookingRequestDto hotelBookingRequestDto)
-        {
-            // Validate input dates
-            //if (hotelBookingRequestDto.CheckIn >= hotelBookingRequestDto.CheckOut)
-            //{
-            //    throw new ArgumentException("Check-out date must be after check-in date");
-            //}
-
-            //if (hotelBookingRequestDto.CheckIn < DateTime.Today)
-            //{
-            //    throw new ArgumentException("Check-in date cannot be in the past");
-            //}
-
-            // Check if the user exists
-            var user = await _userRepository.GetByIdAsync(hotelBookingRequestDto.UserID);
-            if (user == null)
-            {
-                throw new KeyNotFoundException("User with this ID does not exist.");
-            }
-
-            // Check if the room exists and is available for the requested dates
-            var room = await _roomRepository.GetByIdAsync(hotelBookingRequestDto.RoomID);
-            if (room == null)
-            {
-                throw new KeyNotFoundException("Room with this ID does not exist.");
-            }
-
-            // Check room availability for the dates
-            var isRoomAvailable = await _roomRepository.IsRoomAvailableAsync(
-                hotelBookingRequestDto.RoomID,
-                hotelBookingRequestDto.CheckIn,
-                hotelBookingRequestDto.CheckOut);
-
-            if (!isRoomAvailable)
-            {
-                throw new InvalidOperationException("Room is not available for the selected dates");
-            }
-
-            // Calculate total amount based on stay duration and room price
-            var stayDuration = (hotelBookingRequestDto.CheckOut - hotelBookingRequestDto.CheckIn).Days;
-            var totalAmount = room.PricePerNight * stayDuration;
-
-            // Create the booking
-            var booking = new Bookings
-            {
-                UserID = hotelBookingRequestDto.UserID,
-                RoomID = hotelBookingRequestDto.RoomID,
-                CheckInDate = hotelBookingRequestDto.CheckIn,
-                CheckOutDate = hotelBookingRequestDto.CheckOut,
-                Status = BookingStatus.confirmed, // or Pending if payment is required
-                TotalAmount = totalAmount,
-                CreatedAt = DateTime.UtcNow
-            };
-
-            // Update room status if immediate booking is required
-            if (room.Status == RoomStatus.Available)
-            {
-                room.Status = RoomStatus.Booked;
-                await _roomRepository.UpdateAsync(room);
-            }
-
-            await _bookingRepository.AddAsync(booking);
-          //  await _bookingRepository.SaveChangesAsync(); // Ensure this is called if your repository pattern requires it
-
-            // Optionally: Trigger payment process or send confirmation email here
-
-            return _mapper.Map<GetBookingDto>(booking);
-
-        }
         public async Task<IEnumerable<GetBookingDto>> GetAllBookings()
         {
             var bookings = await _bookingRepository.GetAllAsync();

@@ -1,6 +1,6 @@
 <div class="container mt-4">
   <h2>Your Bookings</h2>
-  
+
   <table class="table table-bordered table-striped" *ngIf="bookings && bookings.length > 0; else noBookings">
     <thead>
       <tr>
@@ -11,6 +11,7 @@
         <th>Total Amount</th>
         <th>Status</th>
         <th>Created At</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -22,6 +23,10 @@
         <td>{{ booking.totalAmount | currency }}</td>
         <td>{{ booking.status === 1 ? 'Confirmed' : 'Pending' }}</td>
         <td>{{ booking.createdAt | date:'short' }}</td>
+        <td>
+          <fa-icon [icon]="edit"(click)="BookingDetail(booking.id)" ></fa-icon> |
+          <fa-icon [icon]="trash"(click)="DeleteMyBooking(booking.id)" ></fa-icon>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -29,4 +34,38 @@
   <ng-template #noBookings>
     <div class="alert alert-info mt-3">You have no bookings yet.</div>
   </ng-template>
+
+</div>
+
+<!-- Modal -->
+<div class="modal fade show d-block" tabindex="-1" *ngIf="showModal"    style="background:rgba(0,0,0,0.5)">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Modal title</h5>
+        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close">
+        </button>
+      </div>
+       <div class="modal-body" *ngIf="selectedBooking">
+        <form>
+          <div class="form-group">
+            <label for="recipient-name" class="col-form-label">Check In:</label>
+            <input type="date" class="form-control" [(ngModel)]="selectedBooking.checkInDate" name="checkInDate"  (change)="calculateAmount()">
+          </div>
+      
+          <div class="form-group">
+            <label for="recipient-name" class="col-form-label">Check Out:</label>
+            <input type="date" class="form-control"  [(ngModel)]="selectedBooking.checkOutDate" name="checkOut"  (change)="calculateAmount()">
+          </div>
+            
+          
+      
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+        <button type="button" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
 </div>

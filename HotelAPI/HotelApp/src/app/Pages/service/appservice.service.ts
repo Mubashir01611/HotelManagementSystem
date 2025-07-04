@@ -13,17 +13,14 @@ export class AppserviceService {
   booking(bookingObject: any) {
     return this.http.post(this.apiEndpoint + 'Booking/AddBooking', bookingObject);
   }
-  newbooking(newBookingObject: any) {
-    return this.http.post(this.apiEndpoint + 'Booking/newBooking', newBookingObject);
-  }
-
+ 
   getAllRooms() {
     return this.http.get<any[]>(this.apiEndpoint + 'Room/GetRooms');
   }
 
   getBookingByName(name: string) {
-    console.log(this.apiEndpoint + 'Booking/GetBookingByName?name=' + name);
-    return this.http.get<any>('http://localhost:5263/api/Booking/GetBookingByName?name=' + name);
+    debugger;
+    return this.http.get<any>('http://localhost:5263/api/Booking/GetBookingByName?name='+name);
   }
 
   updateBooking(bookingId: number, bookingObject: any) {
@@ -31,6 +28,11 @@ export class AppserviceService {
   }
 
   deleteBooking(bookingId: number) {
-    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking/' + bookingId);
+    debugger;
+    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking?id='+bookingId);
   }
+
+bookingDetail (bookingID :number){
+return this.http.get<any>(this.apiEndpoint + 'Booking/BookingDetail?id='+bookingID);
+}
 }

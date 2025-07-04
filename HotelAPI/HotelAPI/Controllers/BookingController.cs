@@ -1,8 +1,6 @@
-﻿using Application.DTOs.Booking;
-using Application.Features.BookingFeatures.Command;
+﻿using Application.Features.BookingFeatures.Command;
 using Application.Features.BookingFeatures.Query;
 using Application.Interfaces.IServices;
-using AutoMapper;
 using HotelAPI.DTOs.Booking;
 
 using MediatR;
@@ -24,13 +22,7 @@ namespace HotelAPI.Controllers
             _mediator = mediator;
 
         }
-        [HttpPost("newBooking")]
-        public async Task<IActionResult> NewBooking(HotelBookingRequestDto bookingDto)
-        {
-            var command = new CreateHotelBookingCommand(bookingDto);
-            var booking = await _mediator.Send(command);
-            return Ok(booking);
-        }
+
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
         {
@@ -57,7 +49,8 @@ namespace HotelAPI.Controllers
             }
             return NotFound("bookings with this name not found");
         }
-        [HttpPost("BookingDetail")]
+        [AllowAnonymous]
+        [HttpGet("BookingDetail")]
         public async Task<IActionResult> GetById(int id)
         {
             var query = new GetByIdBookingQuery(id);
@@ -72,7 +65,7 @@ namespace HotelAPI.Controllers
             var booking = await _mediator.Send(command);
             return Ok(booking);
         }
-
+        [AllowAnonymous]
         [HttpDelete("DeleteBooking")]
         public async Task<IActionResult> Delete(int id)
         {
