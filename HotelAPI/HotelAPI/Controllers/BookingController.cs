@@ -1,4 +1,5 @@
-﻿using Application.Features.BookingFeatures.Command;
+﻿using System.Reflection.Metadata.Ecma335;
+using Application.Features.BookingFeatures.Command;
 using Application.Features.BookingFeatures.Query;
 using Application.Interfaces.IServices;
 using HotelAPI.DTOs.Booking;
@@ -9,7 +10,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HotelAPI.Controllers
 {
-
     public class BookingController : BaseController
     {
         private readonly IBookingService _bookingService;
@@ -22,7 +22,7 @@ namespace HotelAPI.Controllers
             _mediator = mediator;
 
         }
-
+        [AllowAnonymous]
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
         {
@@ -30,18 +30,23 @@ namespace HotelAPI.Controllers
             var booking = await _mediator.Send(command);
             return Ok(booking);
         }
-
+        [AllowAnonymous]
         [HttpGet("GetBooking")]
         public async Task<IActionResult> Get()
         {
             var query = new GetBookingQuery();
             var bookingdto = await _mediator.Send(query);
+            if(bookingdto!=null && bookingdto.Count()!= 0)
+            {
             return Ok(bookingdto);
+
+            }
+            return NotFound("No Bookings Are available");
         }
         [AllowAnonymous]
         [HttpGet("GetBookingByName")]
         public async Task<IActionResult> GetBookingByName([FromQuery] string name)
-        {
+        {       //only for this action i am using service in the condtroller else the mediator is doing the job.
             var bookings = await _bookingService.GetBookingByName(name);
             if (bookings != null)
             {

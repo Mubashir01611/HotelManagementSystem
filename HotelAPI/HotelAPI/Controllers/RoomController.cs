@@ -2,11 +2,11 @@
 using Application.Features.RoomFeatures.Query;
  using HotelAPI.DTOs.Room;
   using MediatR;
- using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace HotelAPI.Controllers
 {
-
     public class RoomController : BaseController
     {
         private readonly IMediator _mediator;
@@ -24,7 +24,7 @@ namespace HotelAPI.Controllers
             var room =   await _mediator.Send(command);
             return Ok(room);
         }
-
+        [AllowAnonymous]
         [HttpGet("GetRooms")]
         public async Task<IActionResult> Get()
         {

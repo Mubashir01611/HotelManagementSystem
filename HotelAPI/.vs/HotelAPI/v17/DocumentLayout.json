@@ -3,12 +3,32 @@
   "WorkspaceRootPath": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{57FF65A5-BBF0-4082-983B-2A90EC700EC9}|Persistence\\Persistence.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\persistence\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{57FF65A5-BBF0-4082-983B-2A90EC700EC9}|Persistence\\Persistence.csproj|solutionrelative:persistence\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\hotelapi\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|solutionrelative:hotelapi\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\application\\dependendyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|solutionrelative:application\\dependendyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\hotelapi\\extensions\\configureservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|solutionrelative:hotelapi\\extensions\\configureservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\hotelapi\\controllers\\roomcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|solutionrelative:hotelapi\\controllers\\roomcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{57FF65A5-BBF0-4082-983B-2A90EC700EC9}|Persistence\\Persistence.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\persistence\\services\\tokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{57FF65A5-BBF0-4082-983B-2A90EC700EC9}|Persistence\\Persistence.csproj|solutionrelative:persistence\\services\\tokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\hotelapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|solutionrelative:hotelapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{57FF65A5-BBF0-4082-983B-2A90EC700EC9}|Persistence\\Persistence.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\persistence\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{57FF65A5-BBF0-4082-983B-2A90EC700EC9}|Persistence\\Persistence.csproj|solutionrelative:persistence\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\application\\dtos\\user\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,10 +43,6 @@
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\AppData\\Local\\SourceServer\\7371556f85c2a9033a5451f7690d3c4169698f3f62c75e4910ea963dbfee3408\\HotelAPI\\Application\\Features\\UserFeatures\\Query\\LoginQuery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\hotelapi\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|solutionrelative:hotelapi\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -36,7 +52,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Bookmark",
@@ -56,32 +72,59 @@
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
-            },
-            {
-              "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
+              "Title": "ConfigureServices.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Extensions\\ConfigureServices.cs",
+              "RelativeDocumentMoniker": "HotelAPI\\Extensions\\ConfigureServices.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Extensions\\ConfigureServices.cs",
+              "RelativeToolTip": "HotelAPI\\Extensions\\ConfigureServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T17:53:33.804Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RoomController.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\RoomController.cs",
+              "RelativeDocumentMoniker": "HotelAPI\\Controllers\\RoomController.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\RoomController.cs",
+              "RelativeToolTip": "HotelAPI\\Controllers\\RoomController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-07T12:32:06.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TokenService.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Services\\TokenService.cs",
+              "RelativeDocumentMoniker": "Persistence\\Services\\TokenService.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Services\\TokenService.cs",
+              "RelativeToolTip": "Persistence\\Services\\TokenService.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAswCwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-05T10:39:57.734Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "UserController.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\UserController.cs",
               "RelativeDocumentMoniker": "HotelAPI\\Controllers\\UserController.cs",
               "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\UserController.cs",
               "RelativeToolTip": "HotelAPI\\Controllers\\UserController.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAYwBEAAAA+AAAAAAAAAA==",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAYwC8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-04T11:35:42.181Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-04T11:35:42.181Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 6,
               "Title": "UserService.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Services\\UserService.cs",
               "RelativeDocumentMoniker": "Persistence\\Services\\UserService.cs",
@@ -94,7 +137,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 8,
               "Title": "LoginQuery.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
               "RelativeDocumentMoniker": "Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
@@ -102,12 +145,36 @@
               "RelativeToolTip": "Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAAwB8AAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-04T11:31:28.008Z",
+              "WhenOpened": "2025-07-04T11:31:28.008Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "HotelAPI\\Controllers\\BookingController.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "HotelAPI\\Controllers\\BookingController.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAQwDkAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-02T08:56:43.137Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
+              "Title": "DependendyInjection.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DependendyInjection.cs",
+              "RelativeDocumentMoniker": "Application\\DependendyInjection.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DependendyInjection.cs",
+              "RelativeToolTip": "Application\\DependendyInjection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T18:48:58.197Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "LoginDto.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DTOs\\User\\LoginDto.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\User\\LoginDto.cs",
@@ -115,43 +182,27 @@
               "RelativeToolTip": "Application\\DTOs\\User\\LoginDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAkAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-04T11:31:02.928Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-04T11:31:02.928Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "LoginQuery.cs",
               "DocumentMoniker": "C:\\Users\\HP\\AppData\\Local\\SourceServer\\7371556f85c2a9033a5451f7690d3c4169698f3f62c75e4910ea963dbfee3408\\HotelAPI\\Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
               "ToolTip": "C:\\Users\\HP\\AppData\\Local\\SourceServer\\7371556f85c2a9033a5451f7690d3c4169698f3f62c75e4910ea963dbfee3408\\HotelAPI\\Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-04T11:30:57.893Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-04T11:30:57.893Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 9,
               "Title": "LoginDto.cs",
               "DocumentMoniker": "C:\\Users\\HP\\AppData\\Local\\SourceServer\\05a1c09b3c872adab25cfc1211be3437d7cdc75a5ecfbe1a9f0a3efb61dbc13e\\HotelAPI\\Application\\DTOs\\User\\LoginDto.cs",
               "ToolTip": "C:\\Users\\HP\\AppData\\Local\\SourceServer\\05a1c09b3c872adab25cfc1211be3437d7cdc75a5ecfbe1a9f0a3efb61dbc13e\\HotelAPI\\Application\\DTOs\\User\\LoginDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-04T11:30:34.678Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "BookingController.cs",
-              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\BookingController.cs",
-              "RelativeDocumentMoniker": "HotelAPI\\Controllers\\BookingController.cs",
-              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\BookingController.cs",
-              "RelativeToolTip": "HotelAPI\\Controllers\\BookingController.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAvwEYAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T08:56:43.137Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-04T11:30:34.678Z"
             }
           ]
         }

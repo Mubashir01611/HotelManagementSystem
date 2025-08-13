@@ -459,12 +459,6 @@ D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\scopedcss\bun
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets.build.json
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets.development.json
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets\msbuild.HotelAPI.Microsoft.AspNetCore.StaticWebAssets.props
-D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets\msbuild.HotelAPI.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
-D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets\msbuild.build.HotelAPI.props
-D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.HotelAPI.props
-D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.HotelAPI.props
-D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets.pack.json
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\HotelAPI.csproj.Up2Date
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\HotelAPI.dll
@@ -472,3 +466,8 @@ D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\refint\HotelA
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\HotelAPI.pdb
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\HotelAPI.genruntimeconfig.cache
 D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\ref\HotelAPI.dll
+D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\rjimswa.dswa.cache.json
+D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+D:\GitHub\HotelManagementSystem\HotelAPI\HotelAPI\obj\Debug\net8.0\staticwebassets.build.json.cache

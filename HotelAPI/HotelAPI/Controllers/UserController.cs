@@ -4,11 +4,13 @@ using Application.Features.UserFeatures.Query;
 using Application.Interfaces;
 using Application.Interfaces.IServices;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Persistence.Services;
 
 namespace HotelAPI.Controllers
 {
+
     public class UserController : BaseController
     {
         private readonly ITokenService _tokenService;
@@ -43,7 +45,6 @@ namespace HotelAPI.Controllers
             var user = await _mediator.Send(query);
             return Ok(user);
         }
-
         [HttpGet("GetUsers")]
         public async Task<IActionResult> Get()
         {

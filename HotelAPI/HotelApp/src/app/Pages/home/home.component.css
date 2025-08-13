@@ -97,4 +97,9 @@
       font-size: 1rem;
     }
   }
+  .section2{
+    display:  flex;
+    justify-content: center;
+    align-items: center;
+  }
   
