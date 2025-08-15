@@ -5,24 +5,21 @@
     <p class="lead text-center">
       Please fill out the form below to book your stay with us. We look forward to welcoming you!
     </p>
-  
-    <h2 style="text-align: center;">Book a Room</h2>
-   <p style="text-align: center; width: 70%; margin: auto;" class="mb-3"> It is from Chief Jalaj from the Hyderabad include Baroda based Karthi Hai Jio, More Palatka. Iran Ki Aala security by ADAT parliament. Java or. Parliament. Security, Parliament.</p>
      <form class="col-md-4 m-auto w-50" #bookingForm="ngForm" (ngSubmit)="onSubmit()">
     <div class="mb-3 ">
-      <label>Name</label>
+      <label>Name</label><span class="text-danger">*</span>
       <input class="form-control" [(ngModel)]="bookingModel.name" name="name"    />
     </div>
     <div class="mb-3">
-      <label>Email</label>
+      <label>Email</label><span class="text-danger">*</span>
       <input class="form-control" [(ngModel)]="bookingModel.email" name="email"   />
     </div>
     <div class="mb-3">
-    <label>Room Number</label>
+    <label>Room Number</label><span class="text-danger">*</span>
     <input class="form-control" [value]="roomNumber" readonly />
   </div>
    <div class="mb-3">
-    <label for="roomType" class="form-label">Room Type</label>
+    <label for="roomType" class="form-label">Room Type</label><span class="text-danger">*</span>
     <select class="form-select" id="roomType" name="roomType" [(ngModel)]="bookingModel.roomType" required>
       <option value="" disabled>Select a room type</option>
       <option value="0">Single</option>
@@ -31,17 +28,14 @@
     </select>
   </div>
     <div class="mb-3">
-      <label>Check-In Date</label>
+      <label>Check-In Date</label><span class="text-danger">*</span>
       <input type="date" class="form-control" [(ngModel)]="bookingModel.checkInDate" name="checkInDate"  (change)="calculateAmount()" />
     </div>
   
     <div class="mb-3">
-      <label>Check-Out Date</label>
+      <label>Check-Out Date</label><span class="text-danger">*</span>
       <input type="date" class="form-control" [(ngModel)]="bookingModel.checkOutDate" name="checkOutDate"  (change)="calculateAmount()" />
     </div>
-    <!-- <div *ngIf="dateError" class="alert alert-warning">
-    {{ dateError }}
-  </div> -->
     <div class="mb-3">
       <label>Total Amount</label>
       <input class="form-control" [value]="calculatedAmount" readonly />
