@@ -97,9 +97,34 @@
       font-size: 1rem;
     }
   }
+/* section2 */
+
   .section2{
+    margin-top: 18px;
     display:  flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
   }
+  .section2 h1{
+    text-align: center;
+  }
+  .section2 .Card-container{
+    border: 2px solid orange;
+    display: flex;
+    /* justify-content: space-evenly; */
+    margin-top: 0px;
+    width:100%;
+  }
+  .section2 .Card-container .card{
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+
   

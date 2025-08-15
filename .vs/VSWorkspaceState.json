@@ -1,4 +1,12 @@
 {
-  "ExpandedNodes": [],
+  "ExpandedNodes": [
+    "",
+    "\\HotelAPI",
+    "\\HotelAPI\\HotelApp\\src",
+    "\\HotelAPI\\HotelApp\\src\\app",
+    "\\HotelAPI\\HotelApp\\src\\app\\Pages",
+    "\\HotelAPI\\HotelApp\\src\\app\\Pages\\home"
+  ],
+  "SelectedNode": "\\HotelAPI\\HotelAPI",
   "PreviewInSolutionExplorer": false
 }
