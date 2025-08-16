@@ -54,11 +54,13 @@ namespace Persistence
             services.AddScoped<IReviewService, ReviewService>();
             services.AddScoped<ITokenService, TokenService>();
 
-             services.AddDbContext<DataContext>(options =>
+            //EmailService
+            services.AddScoped<IEmailService, SmtpClientService>();
+
+            //DbContext
+            services.AddDbContext<DataContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
-            //{
-            //    options.UseSqlServer("Server=DESKTOP-9IAFJEN\\MSSQLSERVER01; Database=FYP; Trusted_Connection=True;TrustServerCertificate=Yes;");
-            //});
+           
         }
     }
 }
