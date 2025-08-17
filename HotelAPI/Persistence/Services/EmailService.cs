@@ -2,9 +2,11 @@
 using System.Net;
 using System.Net.Mail;
 using Application.Interfaces;
+using Application.Interfaces.IBackgroundService;
 using HotelAPI.DBC;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Persistence.Services
@@ -13,19 +15,23 @@ namespace Persistence.Services
     {
         private readonly IConfiguration _configuration;
         private readonly ILogger<EmailService> _logger;
-        private readonly DataContext _dataContext;
+        private readonly IServiceProvider _serviceProvider;
 
-        public EmailService(IConfiguration configuration,ILogger<EmailService> logger,DataContext dataContext)
+        public EmailService(IConfiguration configuration,ILogger<EmailService> logger,IServiceProvider serviceProvider)
         {
             _configuration = configuration;
             _logger = logger;
-            _dataContext = dataContext;
+            _serviceProvider = serviceProvider;
         }
 
         public async Task SendBookingConfirmationAsync(int bookingId)
         {
           try
             {
+                using var scope = _serviceProvider.CreateScope();
+                var _dataContext = scope.ServiceProvider.GetRequiredService<DataContext>();
+            //    var backgroundJobService = scope.ServiceProvider.GetRequiredService<IBackgroundJobService>();
+
                 var booking = await _dataContext.Bookings
                 .Include(b => b.User)
                 .Include(b => b.Room)
@@ -63,12 +69,13 @@ namespace Persistence.Services
             try
             {
                 var smtpSettings = _configuration.GetSection("EmailSettings");
-                var smtpServer = smtpSettings["EmailSettings:SmtpServer"];
-                var smtpPort = int.Parse(smtpSettings["EmailSettings:SmtpPort"]);
-                var smtpUsername = smtpSettings["EmailSettings:SmtpUsername"];
-                var smtpPassword = smtpSettings ["EmailSettings:SmtpPassword"];
-                var fromEmail = smtpSettings["EmailSettings:FromEmail"];
-                var displayName = smtpSettings["EmailSettings:DisplayName"];
+                var smtpServer = smtpSettings["SmtpServer"];
+                if (!int.TryParse(smtpSettings["SmtpPort"], out var smtpPort))
+                    throw new InvalidOperationException("SMTP port is not configured correctly (null or not an integer).");
+                var smtpUsername = smtpSettings["SmtpUsername"];
+                var smtpPassword = smtpSettings ["SmtpPassword"];
+                var fromEmail = smtpSettings["FromEmail"];
+                var displayName = smtpSettings["DisplayName"];
 
                 var client = new SmtpClient(smtpServer, smtpPort)
                 {
@@ -77,6 +84,7 @@ namespace Persistence.Services
                     Timeout = 30000
                 };  
 
+              
                 var mailMessage = new MailMessage
                 {
                     From = new MailAddress(fromEmail, displayName),

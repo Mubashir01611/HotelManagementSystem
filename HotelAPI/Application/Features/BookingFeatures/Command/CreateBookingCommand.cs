@@ -32,7 +32,7 @@ namespace Application.Features.BookingFeatures.Command
                 var newBooking = await _bookingService.AddBooking(request.CreateBooking);
                 if(newBooking != null)
                 {
-                    _backgroundJobService.EnqueueBookingConfirmationEmail(request.CreateBooking.ID);
+                    _backgroundJobService.EnqueueBookingConfirmationEmail(1039);
                 }
                 return newBooking;
             }
