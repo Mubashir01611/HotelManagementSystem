@@ -1,7 +1,5 @@
-﻿using System.Text;
-using Hangfire;
+﻿using Hangfire;
 using HotelAPI.Extensions;
- using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplicationServices(builder.Configuration);

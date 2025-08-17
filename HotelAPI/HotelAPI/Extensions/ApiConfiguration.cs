@@ -4,7 +4,7 @@ using Persistence;
 
 namespace HotelAPI.Extensions
 {
-    public static class ConfigureServices
+    public static class ApiConfiguration
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services, IConfiguration configuration)
         {

@@ -4,11 +4,11 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Application
 {
-    public static class DependendyInjection
+    public static class ApplicationConfiguration
     {
         public static void AddApplication(this IServiceCollection services)
         {
-            services.AddMediatR(typeof(DependendyInjection).Assembly); 
+            services.AddMediatR(typeof(ApplicationConfiguration).Assembly); 
         }
     }
 }

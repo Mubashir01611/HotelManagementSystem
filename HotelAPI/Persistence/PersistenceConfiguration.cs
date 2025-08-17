@@ -1,5 +1,6 @@
 ﻿
 using Application.Interfaces;
+using Application.Interfaces.IBackgroundService;
 using Application.Interfaces.IServices;
 using HotelAPI.DBC;
 using HotelAPI.IRepository.Base;
@@ -26,7 +27,7 @@ using Persistence.Services;
 
 namespace Persistence
 {
-    public static class DependencyInjection
+    public static class PersistenceConfiguration
     {
         public static void AddPersistence(this IServiceCollection services, IConfiguration configuration)
         {
@@ -55,7 +56,10 @@ namespace Persistence
             services.AddScoped<ITokenService, TokenService>();
 
             //EmailService
-            services.AddScoped<IEmailService, SmtpClientService>();
+            services.AddScoped<IEmailService, EmailService>();
+
+            //BackgroundJobService
+            services.AddScoped<IBackgroundJobService, BackgroundJobService>();
 
             //DbContext
             services.AddDbContext<DataContext>(options =>

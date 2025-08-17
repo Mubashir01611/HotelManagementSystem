@@ -27,7 +27,7 @@ namespace HotelAPI.DBC
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Rooms>()
-                .HasMany(x => x.Bookings)
+                .HasMany(x => x.Bookings) //room can't have many bookings
                 .WithOne(x => x.Room)
                 .HasForeignKey(x => x.RoomID)
                 .OnDelete(DeleteBehavior.Restrict);

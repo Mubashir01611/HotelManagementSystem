@@ -9,7 +9,7 @@ namespace Application.Interfaces
     public interface IEmailService
     {
         Task SendBookingConfirmationAsync(int bookingId);
-        Task SendBookingReminderAsync(int bookingId);
+     //   Task SendBookingReminderAsync(int bookingId);
         Task<bool> SendEmailAsync(string to, string subject, string body, bool isHtml = true);
     }
 }
