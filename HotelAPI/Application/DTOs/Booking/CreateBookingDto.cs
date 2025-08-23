@@ -7,6 +7,8 @@ namespace HotelAPI.DTOs.Booking
     public class CreateBookingDto
     {
         public int ID { get; set; }
+        public Guid BookingUid { get; set; } = Guid.NewGuid();
+
         public int UserID { get; set; }
 
         public int RoomID { get; set; }

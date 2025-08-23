@@ -30,6 +30,9 @@ namespace HotelAPI.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BookingID"));
 
+                    b.Property<Guid>("BookingUid")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CheckInDate")
                         .HasColumnType("datetime2");
 

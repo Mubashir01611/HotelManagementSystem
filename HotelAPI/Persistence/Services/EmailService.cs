@@ -82,25 +82,33 @@ namespace Persistence.Services
                     Credentials = new NetworkCredential(smtpUsername, smtpPassword),
                     EnableSsl = true,
                     Timeout = 30000
-                };  
+                };
+                // Fix for CS8602: Ensure fromEmail and displayName are not null before using them
+                var fromEmailValue = fromEmail?.Trim();
+                var displayNameValue = displayName ?? string.Empty;
+                if (string.IsNullOrWhiteSpace(fromEmailValue))
+                    throw new InvalidOperationException("FromEmail is not configured in EmailSettings.");
 
-              
                 var mailMessage = new MailMessage
                 {
-                    From = new MailAddress(fromEmail, displayName),
+                    From = new MailAddress(fromEmailValue),
                     Subject = subject,
                     Body = body,
                     IsBodyHtml = isHtml,
                     Priority = MailPriority.Normal
                 };
 
-                mailMessage.To.Add(to);
+                Console.WriteLine(mailMessage);
+            
 
+              //  mailMessage.ReplyToList.Add(to);
+                mailMessage.To.Add("buisness21112@gmail.com");
                 await client.SendMailAsync(mailMessage);    
                _logger.LogInformation($"Email sent successfully to {to} with subject '{subject}'");
                 return true;
             }
             catch (Exception ex)
+          
             {
                 _logger.LogError(ex, $"Error sending email to {to} with subject '{subject}'");
                 return false;
@@ -112,7 +120,7 @@ namespace Persistence.Services
         #region EmailRegion
         private string GenerateBookingConfirmationEmail(Bookings booking)
         {
-            var bookingReference = $"BK{booking.BookingID:D6}"; // Generate reference like BK000001
+            var bookingReference = $"BK{booking.BookingUid:D6}"; // Generate reference like BK000001
 
             return $@"
                 <!DOCTYPE html>

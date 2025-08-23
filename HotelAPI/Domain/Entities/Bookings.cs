@@ -5,7 +5,8 @@ using HotelAPI.Enum;
 public class Bookings
 {
     [Key]
-    public int BookingID { get; set; } 
+    public int BookingID { get; set; }
+    public Guid BookingUid { get; set; } = Guid.NewGuid();
 
 
     [Required, ForeignKey("User")]

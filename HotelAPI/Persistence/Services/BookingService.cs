@@ -63,7 +63,7 @@ namespace Persistence.Services
             var bookings = await _bookingRepository.GetAllAsync();
             var bookingDto =  bookings.Select(booking => new GetBookingDto
             {
-                id = booking.BookingID,
+                id = booking.BookingUid,
                 UserID = booking.UserID,
                 RoomID = booking.RoomID,
                 CheckInDate = booking.CheckInDate,
@@ -101,7 +101,7 @@ namespace Persistence.Services
 
             return bookings.Select(b => new GetBookingDto
             {
-                id = b.BookingID,
+                id = b.BookingUid,
                 UserID = b.UserID,
                 RoomID = b.RoomID,
                 CheckInDate = b.CheckInDate,

@@ -4,7 +4,7 @@ namespace HotelAPI.DTOs.Booking
 {
     public class UpdateBookingDto
     {
-        public int ID { get; set; }
+        public Guid bookingUid { get; set; }
         public int UserID { get; set; }
         public int RoomID { get; set; }
         public DateTime CheckInDate { get; set; }
