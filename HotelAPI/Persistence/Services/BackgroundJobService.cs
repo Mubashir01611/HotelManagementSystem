@@ -21,7 +21,7 @@ namespace Persistence.Services
              _logger = logger;
         }
 
-        public void EnqueueBookingConfirmationEmail(int bookingId)
+        public void EnqueueBookingConfirmationEmail(Guid bookingId)
         {
             var jobId = BackgroundJob.Enqueue(() => ProcessBookingConfirmationWithRetry(bookingId));
             _logger.LogInformation($"Enqueued booking confirmation email for booking {bookingId} with job ID {jobId}");
@@ -31,7 +31,7 @@ namespace Persistence.Services
         #region Function
 
         [AutomaticRetry(Attempts = 3, DelaysInSeconds = new int[] { 60, 300, 900 })]
-        public async Task ProcessBookingConfirmationWithRetry(int bookingId)
+        public async Task ProcessBookingConfirmationWithRetry(Guid bookingId)
         {
             try
             {

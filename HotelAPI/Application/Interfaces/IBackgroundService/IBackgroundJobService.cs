@@ -8,7 +8,7 @@ namespace Application.Interfaces.IBackgroundService
 {
     public interface IBackgroundJobService
     {
-        void EnqueueBookingConfirmationEmail(int bookingId);
+        void EnqueueBookingConfirmationEmail(Guid bookingId);
       //  void ScheduleBookingReminderEmail(int bookingId, DateTime scheduleAt);
     }
 }

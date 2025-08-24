@@ -1025,6 +1025,10 @@
             "type": "integer",
             "format": "int32"
           },
+          "bookingUid": {
+            "type": "string",
+            "format": "uuid"
+          },
           "userID": {
             "type": "integer",
             "format": "int32"
@@ -1319,9 +1323,9 @@
       "UpdateBookingDto": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int32"
+          "bookingUid": {
+            "type": "string",
+            "format": "uuid"
           },
           "userID": {
             "type": "integer",
