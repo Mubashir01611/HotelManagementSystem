@@ -11,6 +11,6 @@ namespace Application.Interfaces.IServices
         Task<GetBookingDto> UpdateBooking(int id, UpdateBookingDto bookingDto);
         Task DeleteBooking(int id);
 
-        Task<IEnumerable<GetBookingDto>> GetBookingByName(string name);
+        Task<IEnumerable<GetBookingByNameDto>> GetBookingByName(string name);
         }
 }

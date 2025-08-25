@@ -24,7 +24,7 @@ namespace Persistence.Services
         public void EnqueueBookingConfirmationEmail(Guid bookingId)
         {
             var jobId = BackgroundJob.Enqueue(() => ProcessBookingConfirmationWithRetry(bookingId));
-            _logger.LogInformation($"Enqueued booking confirmation email for booking {bookingId} with job ID {jobId}");
+            _logger.LogInformation($"Enqueued booking received email for booking {bookingId} with job ID {jobId}");
         }
 
 
@@ -36,11 +36,11 @@ namespace Persistence.Services
             try
             {
                 await _emailService.SendBookingConfirmationAsync(bookingId);
-                _logger.LogInformation($"Successfully processed confirmation email for booking {bookingId}");
+                _logger.LogInformation($"Successfully processed received email for booking {bookingId}");
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, $"Failed to process confirmation email for booking {bookingId}");
+                _logger.LogError(ex, $"Failed to process received email for booking {bookingId}");
                 throw; // Re-throw to trigger Hangfire retry
             }
         }

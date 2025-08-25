@@ -39,17 +39,17 @@ namespace Persistence.Services
 
                 if(booking != null && booking.User != null && booking.Room != null )
                 {
-                    var subject = $"Booking Confirmed - MyHotel";
+                    var subject = $"Booking Received - MyHotel";
                  //   var body2 = $"Thank you for choosing us - MyHotel. This email confirms your stay with us Mr{}";
                     var body = GenerateBookingConfirmationEmail(booking);
-                    var emailSent = await SendEmailAsync(booking.User.FullName,subject,body);
+                    var emailSent = await SendEmailAsync(subject,body,booking.User.Email);
                     if (emailSent)
                     {
-                        _logger.LogInformation($"Booking confirmation email sent successfully for booking ID {bookingId}");
+                        _logger.LogInformation($"Booking received email sent successfully for booking ID {bookingId}");
                     }
                     else
                     {
-                        _logger.LogWarning($"Failed to send booking confirmation email for booking ID {bookingId}");
+                        _logger.LogWarning($"Failed to send booking received email for booking ID {bookingId}");
                     }
                 }
                 else
@@ -65,7 +65,7 @@ namespace Persistence.Services
 
         }
 
-        public async Task<bool> SendEmailAsync(string to, string subject, string body, bool isHtml = false)
+        public async Task<bool> SendEmailAsync(string subject, string body, string to, bool isHtml = false)
         {
             try
             {
@@ -90,21 +90,18 @@ namespace Persistence.Services
                 if (string.IsNullOrWhiteSpace(fromEmailValue))
                     throw new InvalidOperationException("FromEmail is not configured in EmailSettings.");
 
-                var mailMessage = new MailMessage
+               using var mailMessage = new MailMessage
                 {
-                    From = new MailAddress(fromEmailValue),
                     Subject = subject,
                     Body = body,
                     IsBodyHtml = isHtml,
+                    From = new MailAddress(fromEmailValue),
                     Priority = MailPriority.Normal
                 };
 
-                Console.WriteLine(mailMessage);
-            
-
-              //  mailMessage.ReplyToList.Add(to);
-                mailMessage.To.Add("buisness21112@gmail.com");
-                await client.SendMailAsync(mailMessage);    
+                mailMessage.To.Add(new MailAddress(to));
+                await client.SendMailAsync(mailMessage);
+                
                _logger.LogInformation($"Email sent successfully to {to} with subject '{subject}'");
                 return true;
             }
@@ -122,15 +119,22 @@ namespace Persistence.Services
         private string GenerateBookingConfirmationEmail(Bookings booking)
         {
             return $@"
-                   
-                            🏨 MyHotel
-                           Booking Confirmation
-                       Dear {booking.User.FullName}
-            Thank you for choosing MyHotel! We're excited to welcome you. Your booking has been confirmed
-                            
-                        
-                                    Room Number:
-                                  {booking.Room?.RoomNumber ?? "TBA"}";
+                Dear {booking.User.FullName},
+                We hope this message finds you well.
+                Thank you for choosing MyHotel! We're excited to welcome you. Your booking has been received and is being processed.
+                Once the booking is confirmed, you'll receive another email with all the details.
+                ";
+                //Here are your booking details:
+                                                    
+                //Room Number: {booking.Room?.RoomNumber ?? "TBA"}
+                                                    
+                //Booking Status: {booking.Status}
+                                                    
+                //Check In Date: {booking.CheckInDate}
+
+                //Check Out Date: {booking.CheckOutDate}
+
+                //Total Amount: {booking.TotalAmount}
         }
         #endregion
     }

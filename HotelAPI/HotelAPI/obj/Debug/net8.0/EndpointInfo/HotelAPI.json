@@ -132,7 +132,7 @@
         }
       }
     },
-    "/api/Booking/DeleteBooking": {
+    "/api/Booking/DeleteBooking/{bookingIntegerId}": {
       "delete": {
         "tags": [
           "Booking"
@@ -144,6 +144,14 @@
             "schema": {
               "type": "integer",
               "format": "int32"
+            }
+          },
+          {
+            "name": "bookingIntegerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
         ],

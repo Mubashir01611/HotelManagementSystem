@@ -71,10 +71,10 @@ namespace HotelAPI.Controllers
             return Ok(booking);
         }
         [AllowAnonymous]
-        [HttpDelete("DeleteBooking")]
-        public async Task<IActionResult> Delete(int id)
+        [HttpDelete("DeleteBooking/{bookingIntegerId}")]
+        public async Task<IActionResult> Delete(int bookingIntegerId)
         {
-            var command = new DeleteBookingCommand(id);
+            var command = new DeleteBookingCommand(bookingIntegerId);
             await _mediator.Send(command);
             return Ok("Booking Deleted Successfully");
         }

@@ -27,9 +27,11 @@ export class AppserviceService {
     return this.http.put(this.apiEndpoint + 'Booking/UpdateBooking/' + bookingId, bookingObject);
   }
 
-  deleteBooking(bookingId: number) {
+  deleteBooking(bookingIntegerId: number) {
     debugger;
-    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking?id='+bookingId);
+    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking/' + bookingIntegerId);
+
+//    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking?id='+bookingId);
   }
 
 bookingDetail (bookingID :number){

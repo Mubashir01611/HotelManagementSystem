@@ -101,10 +101,10 @@ export class UserdashboardComponent implements OnInit {
   closeModal() {
     this.showModal = false;
   }
-  DeleteMyBooking(id: number) {
+  DeleteMyBooking(bookingIntegerId: number) {
     debugger;
 
-    this.appservice.deleteBooking(id).subscribe({
+    this.appservice.deleteBooking(bookingIntegerId).subscribe({
       next: (data: any) => {          
         if(data==="Deleted"){
           alert("Booking deleted successfully.");

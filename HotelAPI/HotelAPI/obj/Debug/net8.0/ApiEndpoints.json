@@ -34,7 +34,7 @@
   {
     "ContainingType": "HotelAPI.Controllers.BookingController",
     "Method": "Delete",
-    "RelativePath": "api/Booking/DeleteBooking",
+    "RelativePath": "api/Booking/DeleteBooking/{bookingIntegerId}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -43,6 +43,11 @@
         "Name": "id",
         "Type": "System.Int32",
         "IsRequired": false
+      },
+      {
+        "Name": "bookingIntegerId",
+        "Type": "",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []

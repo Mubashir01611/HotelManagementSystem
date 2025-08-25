@@ -86,7 +86,7 @@ namespace Persistence.Services
             var detailbooking = _mapper.Map<GetBookingDto>(booking);
             return  detailbooking;
         }
-        public async Task<IEnumerable<GetBookingDto>> GetBookingByName(string name)
+        public async Task<IEnumerable<GetBookingByNameDto>> GetBookingByName(string name)
         {
             var checkUser = await _userRepository.UserExists(name);
             if (!checkUser)
@@ -96,22 +96,21 @@ namespace Persistence.Services
 
             var bookings = await _bookingRepository.GetBookingsByUserNameAsync(name);
 
-            // Use AutoMapper to map from Bookings to GetBookingDto
-            //return  _mapper.Map<IEnumerable<GetBookingDto>>(bookings);
+            Console.WriteLine(bookings);
 
-            return bookings.Select(b => new GetBookingDto
+            return bookings.Select(b => new GetBookingByNameDto
             {
-                id = b.BookingUid,
+                bookingIntegerId = b.BookingID,
                 UserID = b.UserID,
                 RoomID = b.RoomID,
+                RoomNumber =Convert.ToInt32(b.Room.RoomNumber),
                 CheckInDate = b.CheckInDate,
                 CheckOutDate = b.CheckOutDate,
-                //  Status = b.Status,
+                Status = b.Status,
                 TotalAmount = b.TotalAmount,
                 CreatedAt = b.CreatedAt
             }).ToList();
         }
-
 
         public async Task<GetBookingDto> UpdateBooking(int id, UpdateBookingDto bookingDto)
         {

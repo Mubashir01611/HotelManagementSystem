@@ -19,9 +19,9 @@ namespace HotelAPI.Repository.Booking
          }
         public async Task<IEnumerable<Bookings>> GetBookingsByUserNameAsync(string userName)
         {
-            // Assuming there's a User navigation property in your Bookings entity
             return await _context.Bookings
                 .Include(b => b.User) // Include user data if needed
+                .Include(b=> b.Room)
                 .Where(b => b.User.FullName == userName)
                 .ToListAsync();
         }
