@@ -55,10 +55,10 @@ namespace HotelAPI.Controllers
             return NotFound("bookings with this name not found");
         }
         [AllowAnonymous]
-        [HttpGet("BookingDetail")]
-        public async Task<IActionResult> GetById(int id)
+        [HttpGet("BookingDetail/{bookingID}")]
+        public async Task<IActionResult> GetById(int bookingID)
         {
-            var query = new GetByIdBookingQuery(id);
+            var query = new GetByIdBookingQuery(bookingID);
             var detailbooking = await _mediator.Send(query);
             return Ok(detailbooking);
         }

@@ -79,6 +79,7 @@ namespace Persistence.Services
         public async Task<GetBookingDto> GetByIdBooking (int id)
         {
             var booking = await _bookingRepository.GetByIdAsync(id);
+           
             if (booking == null)
             {
                 throw new Exception("Booking with this id is not Found");

@@ -69,15 +69,16 @@
         }
       }
     },
-    "/api/Booking/BookingDetail": {
+    "/api/Booking/BookingDetail/{bookingID}": {
       "get": {
         "tags": [
           "Booking"
         ],
         "parameters": [
           {
-            "name": "id",
-            "in": "query",
+            "name": "bookingID",
+            "in": "path",
+            "required": true,
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -139,19 +140,12 @@
         ],
         "parameters": [
           {
-            "name": "id",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
             "name": "bookingIntegerId",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "integer",
+              "format": "int32"
             }
           }
         ],

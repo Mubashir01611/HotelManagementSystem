@@ -2,7 +2,7 @@ import { Component, ElementRef, model, NgModule, OnInit, viewChild } from '@angu
 import { AppserviceService } from '../service/appservice.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faTrash, faEdit } from '@fortawesome/free-solid-svg-icons';
 import { debug } from 'node:console';
@@ -21,18 +21,27 @@ import { debug } from 'node:console';
 export class UserdashboardComponent implements OnInit {
   bookingModel: any = {
     roomType: "",
+    roomNumber: "",
     checkInDate: "",
     checkOutDate: "",
     TotalAmount: 0,
   };
   trash = faTrash;
   edit = faEdit;
+  loading = false;
+  
   bookings: any[] = [];
+
+  selectedRoomId: number = 0;
+  roomNumber: string = '';
   pricePerNight: number = 0;
   calculatedAmount: number = 0;
+  bookingSuccess: boolean = false;
+
   constructor(
-    private appservice: AppserviceService,
-    private router: Router
+   private route: ActivatedRoute,
+      private appservice: AppserviceService,
+      private router: Router
   ) { }
 
   ngOnInit() {
@@ -40,10 +49,11 @@ export class UserdashboardComponent implements OnInit {
     let userName = '';
 
     if (token) {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      userName = payload.unique_name || payload.name || '';
+          const payload = JSON.parse(atob(token.split('.')[1]));
+      this.bookingModel.name = payload.unique_name || payload.name || '';
+      this.bookingModel.email = payload.email || '';
     }
-    if (userName) {
+    if (this.bookingModel.name) {
       this.appservice.getBookingByName(userName).subscribe({
         next: (data: any) => {
           console.log("Bookings:", data);
@@ -123,6 +133,9 @@ export class UserdashboardComponent implements OnInit {
   BookingDetail(id: number) {
     this.appservice.bookingDetail(id).subscribe({
       next: (data: any) => {
+        data.userName = data.user?.name || '';
+        data.userEmail = data.user?.email || '';
+        data.roomType = data.room?.roomType || '';
         data.checkInDate = data.checkInDate ? data.checkInDate.substring(0, 10) : '';
         data.checkOutDate = data.checkOutDate ? data.checkOutDate.substring(0, 10) : '';
         this.selectedBooking = data;
