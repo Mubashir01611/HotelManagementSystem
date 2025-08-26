@@ -7,7 +7,7 @@ namespace Application.Interfaces.IServices
     {
         Task<IEnumerable<GetBookingDto>> GetAllBookings();
         Task<GetBookingDto> AddBooking(CreateBookingDto createBookingDto);
-        Task<GetBookingDto> GetByIdBooking(int id);
+        Task<GetBookingByNameDto> GetByIdBooking(int id);
         Task<GetBookingDto> UpdateBooking(int id, UpdateBookingDto bookingDto);
         Task DeleteBooking(int id);
 

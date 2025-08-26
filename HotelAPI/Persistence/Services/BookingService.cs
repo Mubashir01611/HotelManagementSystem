@@ -76,7 +76,7 @@ namespace Persistence.Services
             return   _mapper.Map<IEnumerable<GetBookingDto>>(bookings);
         }
 
-        public async Task<GetBookingDto> GetByIdBooking (int id)
+        public async Task<GetBookingByNameDto> GetByIdBooking (int id)
         {
             var booking = await _bookingRepository.GetByIdAsync(id);
            
@@ -84,7 +84,7 @@ namespace Persistence.Services
             {
                 throw new Exception("Booking with this id is not Found");
             }
-            var detailbooking = _mapper.Map<GetBookingDto>(booking);
+            var detailbooking = _mapper.Map<GetBookingByNameDto>(booking);
             return  detailbooking;
         }
         public async Task<IEnumerable<GetBookingByNameDto>> GetBookingByName(string name)
