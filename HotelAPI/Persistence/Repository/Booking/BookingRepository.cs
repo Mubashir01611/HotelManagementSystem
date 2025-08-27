@@ -25,6 +25,13 @@ namespace HotelAPI.Repository.Booking
                 .Where(b => b.User.FullName == userName)
                 .ToListAsync();
         }
+        public async Task<Bookings?> GetBookingsByUserIdAsync(int bookingId)
+        {
+            return await _context.Bookings
+                .Include(b => b.User) // Include user data if needed
+                .Include(b => b.Room)
+                .SingleOrDefaultAsync(b => b.BookingID == bookingId);
+        }
 
 
     }

@@ -130,14 +130,12 @@ export class UserdashboardComponent implements OnInit {
   }
   selectedBooking: any = null;
   BookingDetail(id: number) {
+    debugger;
     this.appservice.bookingDetail(id).subscribe({
       next: (data: any) => {
-      //  data.userName = data.user?.name || '';
-      //  data.userEmail = data.user?.email || '';
-      //  data.roomType = data.room?.roomType || '';
         console.log("FormData",data);
         console.log("TotalAmount",data.totalAmount);
-        data.totalAmount = this.calculatedAmount|| 0;
+        data.totalAmount = 3000;
         data.checkInDate = data.checkInDate ? data.checkInDate.substring(0, 10) : '';
         data.checkOutDate = data.checkOutDate ? data.checkOutDate.substring(0, 10) : '';
         this.selectedBooking = data;

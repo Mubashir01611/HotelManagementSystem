@@ -35,6 +35,7 @@ export class AppserviceService {
   }
 
 bookingDetail (bookingID :number){
+  debugger;
 return this.http.get<any>(this.apiEndpoint + 'Booking/BookingDetail/'+bookingID);
 }
 }

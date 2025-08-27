@@ -21,7 +21,7 @@ namespace Application.Features.BookingFeatures.Query
             }
             public async Task<GetBookingByNameDto> Handle(GetByIdBookingQuery request, CancellationToken cancellationToken)
             {
-                return await _bookingService.GetByIdBooking(request.Id);
+                return await _bookingService.GetBookingById(request.Id);
             }
         }
     }
