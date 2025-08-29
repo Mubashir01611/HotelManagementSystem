@@ -110,13 +110,12 @@ namespace Persistence.Services
             var bookings = await _bookingRepository.GetBookingsByUserNameAsync(name);
 
             Console.WriteLine(bookings);
-
-            return bookings.Select(b => new GetBookingByNameDto
+            var bookingByNameDto = bookings.Select(b => new GetBookingByNameDto
             {
                 bookingIntegerId = b.BookingID,
                 UserID = b.UserID,
                 RoomID = b.RoomID,
-                RoomNumber =Convert.ToInt32(b.Room.RoomNumber),
+                RoomNumber = Convert.ToInt32(b.Room.RoomNumber),
                 RoomType = b.Room.RoomType,
                 CheckInDate = b.CheckInDate,
                 CheckOutDate = b.CheckOutDate,
@@ -124,6 +123,9 @@ namespace Persistence.Services
                 TotalAmount = b.TotalAmount,
                 CreatedAt = b.CreatedAt
             }).ToList();
+
+
+           return bookingByNameDto;
         }
 
         public async Task<GetBookingDto> UpdateBooking(int id, UpdateBookingDto bookingDto)

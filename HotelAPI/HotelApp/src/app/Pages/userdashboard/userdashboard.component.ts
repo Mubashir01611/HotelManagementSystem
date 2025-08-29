@@ -33,6 +33,12 @@ export class UserdashboardComponent implements OnInit {
     checkOutDate: "",
     TotalAmount: 0,
   };
+  roomTypeMap: { [key: number]: string } = {
+  0: 'Single',
+  1: 'Double',
+  2: 'Suite'
+};
+
   trash = faTrash;
   edit = faEdit;
   
@@ -140,6 +146,8 @@ export class UserdashboardComponent implements OnInit {
     debugger;
     this.appservice.bookingDetail(id).subscribe({
       next: (data: any) => {
+        console.log("Booking Detail:", data);
+        data.roomType = this.roomTypeMap[data.roomType];
         data.roomNumber = data.roomNumber ? data.roomNumber : '';
         data.totalAmount = data.totalAmount ? data.totalAmount : 0;
         data.checkInDate = data.checkInDate ? data.checkInDate.substring(0, 10) : '';
