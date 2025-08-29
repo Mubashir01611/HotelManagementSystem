@@ -7,6 +7,14 @@
       "RelativeMoniker": "D:0:0:{57FF65A5-BBF0-4082-983B-2A90EC700EC9}|Persistence\\Persistence.csproj|solutionrelative:persistence\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{01402F98-FDA7-4505-803A-A5478302EF95}|Domain\\Domain.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\domain\\entities\\rooms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01402F98-FDA7-4505-803A-A5478302EF95}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\rooms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01402F98-FDA7-4505-803A-A5478302EF95}|Domain\\Domain.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\domain\\entities\\bookings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01402F98-FDA7-4505-803A-A5478302EF95}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\bookings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\hotelapi\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09D8AF77-690A-4AC1-A910-ACF5645608B5}|HotelAPI\\HotelAPI.csproj|solutionrelative:hotelapi\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -61,10 +69,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\application\\interfaces\\ibackgroundservice\\ibackgroundjobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|solutionrelative:application\\interfaces\\ibackgroundservice\\ibackgroundjobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{01402F98-FDA7-4505-803A-A5478302EF95}|Domain\\Domain.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\domain\\entities\\bookings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{01402F98-FDA7-4505-803A-A5478302EF95}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\bookings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\application\\dtos\\booking\\updatebookingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -135,6 +139,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\application\\interfaces\\irepository\\base\\ibaserepository.cs||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|solutionrelative:application\\interfaces\\irepository\\base\\ibaserepository.cs||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|d:\\github\\hotelmanagementsystem\\hotelapi\\application\\dtos\\booking\\getbookingbynamedto.cs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{57F6DDBD-DF97-440A-AE97-573C820F38A3}|Application\\Application.csproj|solutionrelative:application\\dtos\\booking\\getbookingbynamedto.cs||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -144,7 +152,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -169,14 +177,27 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "BookingController.cs",
-              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\BookingController.cs",
-              "RelativeDocumentMoniker": "HotelAPI\\Controllers\\BookingController.cs",
-              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\BookingController.cs",
-              "RelativeToolTip": "HotelAPI\\Controllers\\BookingController.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAAADsAAAAIAAAAAAAAAA==",
+              "Title": "Rooms.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Domain\\Entities\\Rooms.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Rooms.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Domain\\Entities\\Rooms.cs",
+              "RelativeToolTip": "Domain\\Entities\\Rooms.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T08:56:43.137Z",
+              "WhenOpened": "2025-08-29T00:08:31.64Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "GetBookingByNameDto.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DTOs\\Booking\\GetBookingByNameDto.cs",
+              "RelativeDocumentMoniker": "Application\\DTOs\\Booking\\GetBookingByNameDto.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DTOs\\Booking\\GetBookingByNameDto.cs",
+              "RelativeToolTip": "Application\\DTOs\\Booking\\GetBookingByNameDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-29T00:06:05.614Z",
               "EditorCaption": ""
             },
             {
@@ -187,14 +208,14 @@
               "RelativeDocumentMoniker": "Persistence\\Services\\BookingService.cs",
               "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Services\\BookingService.cs",
               "RelativeToolTip": "Persistence\\Services\\BookingService.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAQwE8AAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAswHcAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-16T21:15:35.407Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "BookingRepository.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Repository\\Booking\\BookingRepository.cs",
               "RelativeDocumentMoniker": "Persistence\\Repository\\Booking\\BookingRepository.cs",
@@ -202,12 +223,11 @@
               "RelativeToolTip": "Persistence\\Repository\\Booking\\BookingRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-25T16:42:27.146Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-25T16:42:27.146Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "IBookingService.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Interfaces\\IServices\\IBookingService.cs",
               "RelativeDocumentMoniker": "Application\\Interfaces\\IServices\\IBookingService.cs",
@@ -215,12 +235,11 @@
               "RelativeToolTip": "Application\\Interfaces\\IServices\\IBookingService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAkAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-25T12:09:38.438Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-25T12:09:38.438Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "CreateBookingCommand.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Features\\BookingFeatures\\Command\\CreateBookingCommand.cs",
               "RelativeDocumentMoniker": "Application\\Features\\BookingFeatures\\Command\\CreateBookingCommand.cs",
@@ -228,12 +247,11 @@
               "RelativeToolTip": "Application\\Features\\BookingFeatures\\Command\\CreateBookingCommand.cs",
               "ViewState": "AgIAAAoAAAAAAAAAAAAIwCUAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-17T13:45:10.07Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-17T13:45:10.07Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "EmailService.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Services\\EmailService.cs",
               "RelativeDocumentMoniker": "Persistence\\Services\\EmailService.cs",
@@ -247,6 +265,31 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "Bookings.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Domain\\Entities\\Bookings.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Bookings.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Domain\\Entities\\Bookings.cs",
+              "RelativeToolTip": "Domain\\Entities\\Bookings.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAkwAwAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-16T20:37:04.765Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "HotelAPI\\Controllers\\BookingController.cs",
+              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "HotelAPI\\Controllers\\BookingController.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAADsAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-02T08:56:43.137Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "IBookingRepository.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Interfaces\\IRepository\\Booking\\IBookingRepository.cs",
               "RelativeDocumentMoniker": "Application\\Interfaces\\IRepository\\Booking\\IBookingRepository.cs",
@@ -254,12 +297,11 @@
               "RelativeToolTip": "Application\\Interfaces\\IRepository\\Booking\\IBookingRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAgAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T10:29:36.496Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-27T10:29:36.496Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "GetBookingDto.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DTOs\\Booking\\GetBookingDto.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\Booking\\GetBookingDto.cs",
@@ -271,7 +313,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "IEmailService.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Interfaces\\IEmailService.cs",
               "RelativeDocumentMoniker": "Application\\Interfaces\\IEmailService.cs",
@@ -283,7 +325,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "PersistenceConfiguration.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\PersistenceConfiguration.cs",
               "RelativeDocumentMoniker": "Persistence\\PersistenceConfiguration.cs",
@@ -295,7 +337,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "BackgroundJobService.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Services\\BackgroundJobService.cs",
               "RelativeDocumentMoniker": "Persistence\\Services\\BackgroundJobService.cs",
@@ -308,7 +350,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "DeleteBookingCommand.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Features\\BookingFeatures\\Command\\DeleteBookingCommand.cs",
               "RelativeDocumentMoniker": "Application\\Features\\BookingFeatures\\Command\\DeleteBookingCommand.cs",
@@ -320,7 +362,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 34,
               "Title": "IBaseRepository.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Interfaces\\IRepository\\Base\\IBaseRepository.cs",
               "RelativeDocumentMoniker": "Application\\Interfaces\\IRepository\\Base\\IBaseRepository.cs",
@@ -332,7 +374,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 14,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Program.cs",
               "RelativeDocumentMoniker": "HotelAPI\\Program.cs",
@@ -344,7 +386,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 15,
               "Title": "ApiConfiguration.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Extensions\\ApiConfiguration.cs",
               "RelativeDocumentMoniker": "HotelAPI\\Extensions\\ApiConfiguration.cs",
@@ -356,7 +398,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 16,
               "Title": "IBackgroundJobService.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Interfaces\\IBackgroundService\\IBackgroundJobService.cs",
               "RelativeDocumentMoniker": "Application\\Interfaces\\IBackgroundService\\IBackgroundJobService.cs",
@@ -368,19 +410,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "Bookings.cs",
-              "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Domain\\Entities\\Bookings.cs",
-              "RelativeDocumentMoniker": "Domain\\Entities\\Bookings.cs",
-              "ToolTip": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Domain\\Entities\\Bookings.cs",
-              "RelativeToolTip": "Domain\\Entities\\Bookings.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-16T20:37:04.765Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "UpdateBookingDto.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DTOs\\Booking\\UpdateBookingDto.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\Booking\\UpdateBookingDto.cs",
@@ -392,7 +422,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "CreateBookingDto.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DTOs\\Booking\\CreateBookingDto.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\Booking\\CreateBookingDto.cs",
@@ -404,7 +434,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "20250823152422_AddedGuidIdInBookingEntity.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Migrations\\20250823152422_AddedGuidIdInBookingEntity.cs",
               "RelativeDocumentMoniker": "Persistence\\Migrations\\20250823152422_AddedGuidIdInBookingEntity.cs",
@@ -416,7 +446,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\appsettings.json",
               "RelativeDocumentMoniker": "HotelAPI\\appsettings.json",
@@ -428,7 +458,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 21,
               "Title": "ModelConfigurations.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\HotelDbContext\\ModelConfigurations.cs",
               "RelativeDocumentMoniker": "Persistence\\HotelDbContext\\ModelConfigurations.cs",
@@ -440,7 +470,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 22,
               "Title": "ApplicationConfiguration.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\ApplicationConfiguration.cs",
               "RelativeDocumentMoniker": "Application\\ApplicationConfiguration.cs",
@@ -452,7 +482,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 24,
               "Title": "CreateUserDto.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DTOs\\User\\CreateUserDto.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\User\\CreateUserDto.cs",
@@ -464,7 +494,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "Users.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Domain\\Entities\\Users.cs",
               "RelativeDocumentMoniker": "Domain\\Entities\\Users.cs",
@@ -476,7 +506,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 25,
               "Title": "Persistence.csproj",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Persistence.csproj",
               "RelativeDocumentMoniker": "Persistence\\Persistence.csproj",
@@ -488,7 +518,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 26,
               "Title": "RoomController.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\RoomController.cs",
               "RelativeDocumentMoniker": "HotelAPI\\Controllers\\RoomController.cs",
@@ -500,7 +530,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 27,
               "Title": "TokenService.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Services\\TokenService.cs",
               "RelativeDocumentMoniker": "Persistence\\Services\\TokenService.cs",
@@ -512,7 +542,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 28,
               "Title": "UserController.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\HotelAPI\\Controllers\\UserController.cs",
               "RelativeDocumentMoniker": "HotelAPI\\Controllers\\UserController.cs",
@@ -524,7 +554,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 29,
               "Title": "UserService.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Persistence\\Services\\UserService.cs",
               "RelativeDocumentMoniker": "Persistence\\Services\\UserService.cs",
@@ -537,7 +567,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 31,
               "Title": "LoginQuery.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
               "RelativeDocumentMoniker": "Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
@@ -549,7 +579,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 30,
               "Title": "LoginDto.cs",
               "DocumentMoniker": "D:\\GitHub\\HotelManagementSystem\\HotelAPI\\Application\\DTOs\\User\\LoginDto.cs",
               "RelativeDocumentMoniker": "Application\\DTOs\\User\\LoginDto.cs",
@@ -561,7 +591,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 33,
               "Title": "LoginQuery.cs",
               "DocumentMoniker": "C:\\Users\\HP\\AppData\\Local\\SourceServer\\7371556f85c2a9033a5451f7690d3c4169698f3f62c75e4910ea963dbfee3408\\HotelAPI\\Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
               "ToolTip": "C:\\Users\\HP\\AppData\\Local\\SourceServer\\7371556f85c2a9033a5451f7690d3c4169698f3f62c75e4910ea963dbfee3408\\HotelAPI\\Application\\Features\\UserFeatures\\Query\\LoginQuery.cs",
@@ -571,7 +601,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 32,
               "Title": "LoginDto.cs",
               "DocumentMoniker": "C:\\Users\\HP\\AppData\\Local\\SourceServer\\05a1c09b3c872adab25cfc1211be3437d7cdc75a5ecfbe1a9f0a3efb61dbc13e\\HotelAPI\\Application\\DTOs\\User\\LoginDto.cs",
               "ToolTip": "C:\\Users\\HP\\AppData\\Local\\SourceServer\\05a1c09b3c872adab25cfc1211be3437d7cdc75a5ecfbe1a9f0a3efb61dbc13e\\HotelAPI\\Application\\DTOs\\User\\LoginDto.cs",

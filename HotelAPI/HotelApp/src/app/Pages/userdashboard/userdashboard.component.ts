@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faTrash, faEdit } from '@fortawesome/free-solid-svg-icons';
+import { faTrash, faEdit, faTurkishLiraSign } from '@fortawesome/free-solid-svg-icons';
 import { debug } from 'node:console';
 @Component({
   imports: [
@@ -20,7 +20,14 @@ import { debug } from 'node:console';
 })
 export class UserdashboardComponent implements OnInit {
   bookingModel: any = {
+    roomNumber: "",
     roomType: "",
+    checkInDate: "",
+    checkOutDate: "",
+    TotalAmount: 0,
+  };
+
+  updatedBookingModel: any = {
     roomNumber: "",
     checkInDate: "",
     checkOutDate: "",
@@ -133,9 +140,8 @@ export class UserdashboardComponent implements OnInit {
     debugger;
     this.appservice.bookingDetail(id).subscribe({
       next: (data: any) => {
-        console.log("FormData",data);
-        console.log("TotalAmount",data.totalAmount);
-        data.totalAmount = 3000;
+        data.roomNumber = data.roomNumber ? data.roomNumber : '';
+        data.totalAmount = data.totalAmount ? data.totalAmount : 0;
         data.checkInDate = data.checkInDate ? data.checkInDate.substring(0, 10) : '';
         data.checkOutDate = data.checkOutDate ? data.checkOutDate.substring(0, 10) : '';
         this.selectedBooking = data;

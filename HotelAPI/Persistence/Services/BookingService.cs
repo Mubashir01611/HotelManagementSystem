@@ -117,6 +117,7 @@ namespace Persistence.Services
                 UserID = b.UserID,
                 RoomID = b.RoomID,
                 RoomNumber =Convert.ToInt32(b.Room.RoomNumber),
+                RoomType = b.Room.RoomType,
                 CheckInDate = b.CheckInDate,
                 CheckOutDate = b.CheckOutDate,
                 Status = b.Status,

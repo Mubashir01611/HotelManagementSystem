@@ -20,7 +20,7 @@
   </div>
    <div class="mb-3">
     <label for="roomType" class="form-label">Room Type</label><span class="text-danger">*</span>
-    <select class="form-select" id="roomType" name="roomType" [(ngModel)]="bookingModel.roomType" required>
+    <select class="form-select" id="roomType" name="roomType" [(ngModel)]="bookingModel.roomType" readonly>
       <option value="" disabled>Select a room type</option>
       <option value="0">Single</option>
       <option value="1">Double</option>

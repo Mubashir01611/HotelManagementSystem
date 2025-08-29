@@ -6,6 +6,7 @@
       <tr>
         <!-- <th>Booking ID</th> -->
         <th>Room Number</th>
+        <th>Room Type</th>
         <th>Check-In</th>
         <th>Check-Out</th>
         <th>Total Amount</th>
@@ -16,8 +17,9 @@
     </thead>
     <tbody>
       <tr *ngFor="let booking of bookings">
-        <!-- <td>{{ booking.id }}</td> -->
+        <!-- <td>{{ booking.id }}</td> -->  
         <td>{{ booking.roomNumber }}</td>
+        <td>{{ booking.roomType }}</td>
         <td>{{ booking.checkInDate | date:'mediumDate' }}</td>
         <td>{{ booking.checkOutDate | date:'mediumDate' }}</td>
         <td>{{ booking.totalAmount | currency }}</td>
@@ -48,16 +50,7 @@
       </div>
       <div class="modal-body" *ngIf="selectedBooking">
         <form>
-          <div class="form-group">
-            <label for="recipient-name" class="col-form-label">User Name:</label>
-            <input type="date" class="form-control" [(ngModel)]="selectedBooking.userName" name="userName">
-          </div>
-          <div class="form-group">
-            <label for="recipient-name" class="col-form-label">User Email:</label>
-            <input type="date" class="form-control" [(ngModel)]="selectedBooking.userEmail" name="userEmail">
-          </div>
-
-          <div class="form-group">
+                  <div class="form-group">
             <label for="recipient-name" class="col-form-label">Check In:</label>
             <input type="date" class="form-control" [(ngModel)]="selectedBooking.checkInDate" name="checkInDate"
               (change)="calculateAmount()">
@@ -65,7 +58,7 @@
 
           <div class="form-group">
             <label for="recipient-name" class="col-form-label">Check Out:</label>
-            <input type="date" class="form-control" [(ngModel)]="selectedBooking.checkOutDate" name="checkOut"
+            <input type="date" class="form-control" [(ngModel)]="selectedBooking.checkOutDate" name="checkOutDate"
               (change)="calculateAmount()">
           </div>
           <div class="form-group">

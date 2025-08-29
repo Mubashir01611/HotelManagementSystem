@@ -16,6 +16,7 @@ namespace Application.DTOs.Booking
         public int UserID { get; set; }
         public int RoomID { get; set; }
         public int RoomNumber { get; set; }
+        public RoomType RoomType { get; set; } // Example: Single, Double, Suite
         public DateTime CheckInDate { get; set; }
         public DateTime CheckOutDate { get; set; }
         public BookingStatus Status { get; set; }

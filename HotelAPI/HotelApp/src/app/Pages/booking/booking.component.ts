@@ -47,7 +47,7 @@ export class BookingComponent {
 
     // Get room info from query params
     this.route.queryParams.subscribe(params => {
-      this.selectedRoomId = +params['roomId'] || 0;
+      this.selectedRoomId = +params['roomId'] || 0; 
       this.roomNumber = params['roomNumber'] || '';
       this.bookingModel.roomType = params['roomType'] || '';
       this.pricePerNight = +params['pricePerNight'] || 0;
