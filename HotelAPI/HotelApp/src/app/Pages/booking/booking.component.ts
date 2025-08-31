@@ -54,8 +54,6 @@ export class BookingComponent {
     });
   }
 
-
-
   dateError: string = '';
 
   calculateAmount() {
@@ -64,7 +62,6 @@ export class BookingComponent {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    // Reset error
     this.dateError = '';
 
     if (!this.bookingModel.checkInDate || !this.bookingModel.checkOutDate) {
