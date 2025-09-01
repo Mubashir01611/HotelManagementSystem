@@ -63,10 +63,10 @@ namespace HotelAPI.Controllers
             return Ok(detailbooking);
         }
 
-        [HttpPut("UpdateBooking")]
-        public async Task<IActionResult> Update(int id, UpdateBookingDto bookingDto)
+        [HttpPut("UpdateBooking/{updateBookingId}/{updateBookingDto}")]
+        public async Task<IActionResult> Update(int updateBookingId, UpdateBookingDto updateBookingDto)
         {
-            var command = new UpdateBookingCommand(bookingDto, id);
+            var command = new UpdateBookingCommand(updateBookingDto, updateBookingId);
             var booking = await _mediator.Send(command);
             return Ok(booking);
         }

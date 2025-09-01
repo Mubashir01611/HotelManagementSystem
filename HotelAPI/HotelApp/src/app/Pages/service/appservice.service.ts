@@ -23,9 +23,9 @@ export class AppserviceService {
     return this.http.get<any>('http://localhost:5263/api/Booking/GetBookingByName?name='+name);
   }
 
-  // updateBooking(bookingId: number, bookingObject: any) {
-  //   return this.http.put(this.apiEndpoint + 'Booking/UpdateBooking/' + bookingId, bookingObject);
-  // }
+  updateBooking(bookingId: number, bookingObject: any) {
+    return this.http.put(this.apiEndpoint + 'Booking/UpdateBooking/' + bookingId, bookingObject);
+  }
 
   deleteBooking(bookingIntegerId: number) {
     debugger;
@@ -38,7 +38,5 @@ bookingDetail (bookingID :number){
   debugger;
 return this.http.get<any>(this.apiEndpoint + 'Booking/BookingDetail/'+bookingID);
 }
-updateBooking(booking: any) {
-  return this.http.put('/api/Booking/UpdateBooking', booking); // Adjust URL as per your API
-}
+
 }

@@ -101,8 +101,7 @@ export class UserdashboardComponent implements OnInit {
         data.checkInDate = data.checkInDate ? data.checkInDate.substring(0, 10) : '';
         data.checkOutDate = data.checkOutDate ? data.checkOutDate.substring(0, 10) : '';
         data.totalAmount = data.totalAmount ? data.totalAmount : 0;
-    data.pricePerNight = Number(data.pricePerNight) || 0;
-        console.log("Price per night:", data.pricePerNight);
+        data.pricePerNight = data.pricePerNight || 0;
         this.selectedBooking = data;
         this.showModal = true;
       }
@@ -138,7 +137,6 @@ calculateAmount() {
 
   const diffDays = (checkOut.getTime() - checkIn.getTime()) / (1000 * 3600 * 24);
   this.selectedBooking.totalAmount = diffDays * this.selectedBooking.pricePerNight; 
-  this.calculatedAmount = this.selectedBooking.totalAmount;
 }
   
   validateDates() {
@@ -176,22 +174,22 @@ calculateAmount() {
       // Add/adjust any fields required by your API
     };
 
-    // Call your update API
-    this.appservice.updateBooking(updatedBooking).subscribe({
-      next: (data: any) => {
-        // Update the booking in the list
-        const idx = this.bookings.findIndex(b => b.bookingIntegerId === updatedBooking.bookingIntegerId);
-        if (idx !== -1) {
-          this.bookings[idx] = { ...updatedBooking };
-        }
-        this.showModal = false;
-        alert("Booking updated successfully.");
-      },
-      error: err => {
-        this.dateError = "Failed to update booking. Please try again.";
-        console.error(err);
-      }
-    });
+    // // Call your update API
+    // this.appservice.updateBooking(updatedBooking).subscribe({
+    //   next: (data: any) => {
+    //     // Update the booking in the list
+    //     const idx = this.bookings.findIndex(b => b.bookingIntegerId === updatedBooking.bookingIntegerId);
+    //     if (idx !== -1) {
+    //       this.bookings[idx] = { ...updatedBooking };
+    //     }
+    //     this.showModal = false;
+    //     alert("Booking updated successfully.");
+    //   },
+    //   error: err => {
+    //     this.dateError = "Failed to update booking. Please try again.";
+    //     console.error(err);
+    //   }
+    // });
   }
 
 }

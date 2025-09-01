@@ -84,20 +84,20 @@ namespace Persistence.Services
             {
                 throw new KeyNotFoundException($"Booking with ID {bookingId} not found.");
             }
-            // var detailbooking = _mapper.Map<GetBookingByNameDto>(booking);
-
-            return  new GetBookingByNameDto
+            
+            var detailBookingDto = new GetBookingByNameDto
             {
                 bookingIntegerId = booking.BookingID,
                 UserID = booking.UserID,
                 RoomID = booking.RoomID,
                 RoomNumber = Convert.ToInt32(booking.Room.RoomNumber),
+                PricePerNight = booking.Room.PricePerNight,
                 CheckInDate = booking.CheckInDate,
                 CheckOutDate = booking.CheckOutDate,
-                Status = booking.Status,
                 TotalAmount = booking.TotalAmount,
-                CreatedAt = booking.CreatedAt
             };
+
+            return detailBookingDto;
         }
         public async Task<IEnumerable<GetBookingByNameDto>> GetBookingByName(string name)
         {
@@ -116,7 +116,6 @@ namespace Persistence.Services
                 UserID = b.UserID,
                 RoomID = b.RoomID,
                 RoomNumber = Convert.ToInt32(b.Room.RoomNumber),
-                PricePerNight = b.Room.PricePerNight,
                 RoomType = b.Room.RoomType,
                 CheckInDate = b.CheckInDate,
                 CheckOutDate = b.CheckOutDate,
@@ -129,14 +128,20 @@ namespace Persistence.Services
            return bookingByNameDto;
         }
 
-        public async Task<GetBookingDto> UpdateBooking(int id, UpdateBookingDto bookingDto)
+        public async Task<GetBookingByNameDto> UpdateBooking(int id, UpdateBookingDto bookingDto)
         {
             var booking = await _bookingRepository.GetByIdAsync(id);
             if (booking == null) throw new Exception("Booking with this id is not Found");
  
             _mapper.Map(bookingDto, booking);
             await _bookingRepository.UpdateAsync(booking);
-            var bookingDtoResult = _mapper.Map<GetBookingDto>(booking);
+            var bookingDtoResult = new GetBookingByNameDto
+            {
+                CheckInDate = booking.CheckInDate,
+                CheckOutDate = booking.CheckOutDate,
+                TotalAmount = booking.TotalAmount,
+
+            };
             return bookingDtoResult;
         }
 
