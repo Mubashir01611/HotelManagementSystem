@@ -63,7 +63,7 @@ namespace HotelAPI.Controllers
             return Ok(detailbooking);
         }
 
-        [HttpPut("UpdateBooking/{updateBookingId}/{updateBookingDto}")]
+        [HttpPut("UpdateBooking/{updateBookingId}")]
         public async Task<IActionResult> Update(int updateBookingId, UpdateBookingDto updateBookingDto)
         {
             var command = new UpdateBookingCommand(updateBookingDto, updateBookingId);

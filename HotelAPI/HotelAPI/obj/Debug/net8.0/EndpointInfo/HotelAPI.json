@@ -92,15 +92,16 @@
         }
       }
     },
-    "/api/Booking/UpdateBooking": {
+    "/api/Booking/UpdateBooking/{updateBookingId}": {
       "put": {
         "tags": [
           "Booking"
         ],
         "parameters": [
           {
-            "name": "id",
-            "in": "query",
+            "name": "updateBookingId",
+            "in": "path",
+            "required": true,
             "schema": {
               "type": "integer",
               "format": "int32"

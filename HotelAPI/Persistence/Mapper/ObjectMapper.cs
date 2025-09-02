@@ -16,8 +16,6 @@ namespace HotelAPI.Mapper
  
         public ObjectMapper( )
         {
-          
-           
 
             // Define mapping configurations
            //users
@@ -27,10 +25,10 @@ namespace HotelAPI.Mapper
 
             //bookings
             CreateMap<CreateBookingDto, Bookings>();
-            CreateMap<HotelBookingRequestDto, Bookings>();
-
             CreateMap<GetBookingDto, Bookings>().ReverseMap();
             CreateMap<UpdateBookingDto, Bookings>().ReverseMap();
+            CreateMap<GetBookingByNameDto, Bookings>().ReverseMap();
+
 
             //rooms
             CreateMap<CreateRoomDto, Rooms>();

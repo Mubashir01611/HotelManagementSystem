@@ -76,18 +76,18 @@
   {
     "ContainingType": "HotelAPI.Controllers.BookingController",
     "Method": "Update",
-    "RelativePath": "api/Booking/UpdateBooking",
+    "RelativePath": "api/Booking/UpdateBooking/{updateBookingId}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "updateBookingId",
         "Type": "System.Int32",
-        "IsRequired": false
+        "IsRequired": true
       },
       {
-        "Name": "bookingDto",
+        "Name": "updateBookingDto",
         "Type": "HotelAPI.DTOs.Booking.UpdateBookingDto",
         "IsRequired": true
       }

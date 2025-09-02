@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faTrash, faEdit, faTurkishLiraSign } from '@fortawesome/free-solid-svg-icons';
-import { debug } from 'node:console';
+
 @Component({
   imports: [
     CommonModule,
@@ -44,9 +44,7 @@ export class UserdashboardComponent implements OnInit {
   bookingSuccess: boolean = false;
 
   constructor(
-    private route: ActivatedRoute,
     private appservice: AppserviceService,
-    private router: Router
   ) { }
 
   ngOnInit() {
@@ -168,28 +166,30 @@ calculateAmount() {
       return;
     }
 
-    // Prepare payload (adjust fields as per your backend)
+    // Prepare only the updated properties
     const updatedBooking = {
-      ...this.selectedBooking,
-      // Add/adjust any fields required by your API
+      checkInDate: this.selectedBooking.checkInDate,
+      checkOutDate: this.selectedBooking.checkOutDate,
+      totalAmount: this.selectedBooking.totalAmount
+      // Add other fields if you allow editing them
     };
 
-    // // Call your update API
-    // this.appservice.updateBooking(updatedBooking).subscribe({
-    //   next: (data: any) => {
-    //     // Update the booking in the list
-    //     const idx = this.bookings.findIndex(b => b.bookingIntegerId === updatedBooking.bookingIntegerId);
-    //     if (idx !== -1) {
-    //       this.bookings[idx] = { ...updatedBooking };
-    //     }
-    //     this.showModal = false;
-    //     alert("Booking updated successfully.");
-    //   },
-    //   error: err => {
-    //     this.dateError = "Failed to update booking. Please try again.";
-    //     console.error(err);
-    //   }
-    // });
+    // Call your update API
+    this.appservice.updateBooking(this.selectedBooking.bookingIntegerId, updatedBooking).subscribe({
+      next: (data: any) => {
+        // Update the booking in the list
+        const idx = this.bookings.findIndex(b => b.bookingIntegerId === this.selectedBooking.bookingIntegerId);
+        if (idx !== -1) {
+          this.bookings[idx] = { ...this.bookings[idx], ...updatedBooking };
+        }
+        this.showModal = false;
+        alert("Booking updated successfully.");
+      },
+      error: err => {
+        this.dateError = "Failed to update booking. Please try again.";
+        console.error(err);
+      }
+    });
   }
 
 }

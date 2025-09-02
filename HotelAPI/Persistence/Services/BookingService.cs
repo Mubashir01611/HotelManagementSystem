@@ -132,8 +132,12 @@ namespace Persistence.Services
         {
             var booking = await _bookingRepository.GetByIdAsync(id);
             if (booking == null) throw new Exception("Booking with this id is not Found");
- 
-            _mapper.Map(bookingDto, booking);
+
+            booking.CheckInDate = bookingDto.CheckInDate;
+            booking.CheckOutDate = bookingDto.CheckOutDate;
+            booking.TotalAmount = bookingDto.TotalAmount;
+
+           // _mapper.Map(bookingDto, booking);
             await _bookingRepository.UpdateAsync(booking);
             var bookingDtoResult = new GetBookingByNameDto
             {
