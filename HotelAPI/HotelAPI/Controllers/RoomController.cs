@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HotelAPI.Controllers
 {
+    [Authorize]
     public class RoomController : BaseController
     {
         private readonly IMediator _mediator;
@@ -18,7 +19,7 @@ namespace HotelAPI.Controllers
         }
 
         [HttpPost("AddRoom")]
-        public async Task<IActionResult> Add(CreateRoomDto createRoomDto)
+        public async Task<IActionResult> AddRoom(CreateRoomDto createRoomDto)
         {
             var command = new CreateRoomCommand(createRoomDto);
             var room =   await _mediator.Send(command);
@@ -26,7 +27,7 @@ namespace HotelAPI.Controllers
         }
         [AllowAnonymous]
         [HttpGet("GetRooms")]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> GetAllRooms()
         {
 
             var query = new GetAllRoomsQuery();
@@ -35,9 +36,9 @@ namespace HotelAPI.Controllers
             return Ok(roomDto);
         }
 
-
+        [AllowAnonymous]
         [HttpPost("RoomDetail")]
-        public async Task<IActionResult> GetById(int id)
+        public async Task<IActionResult> GetByIdRoom(int id)
         {
             var query = new GetRoomByIdQuery(id);
             
@@ -47,13 +48,11 @@ namespace HotelAPI.Controllers
 
 
         [HttpPost("UpdateRoom")]
-        public async Task<IActionResult> Update(int id, UpdateRoomDto updateRoomDto)
+        public async Task<IActionResult> UpdateRoom(int id, UpdateRoomDto updateRoomDto)
         {
             var command = new UpdateRoomCommand(updateRoomDto, id);
               await _mediator.Send(command);
             return Ok("Room updated Successfully");
-
-
         }
 
         [HttpDelete("DeleteRoom")]

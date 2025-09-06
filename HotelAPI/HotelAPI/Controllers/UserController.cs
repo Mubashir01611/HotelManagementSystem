@@ -10,7 +10,7 @@ using Persistence.Services;
 
 namespace HotelAPI.Controllers
 {
-
+    [Authorize]
     public class UserController : BaseController
     {
         private readonly ITokenService _tokenService;
@@ -23,7 +23,7 @@ namespace HotelAPI.Controllers
             _mediator = mediator;
             _userService = userService;
         }
-
+        [AllowAnonymous]
         [HttpPost("RegisterUser")]
         public async Task<IActionResult>Add (CreateUserDto userDto)
         {
@@ -37,7 +37,7 @@ namespace HotelAPI.Controllers
             var user = await _userService.AddUser(userDto);
             return Ok(user);
         }
-
+        [AllowAnonymous]
         [HttpPost("UserLogin")]
         public async Task<IActionResult> Login(LoginDto loginDto)
         {
@@ -61,9 +61,6 @@ namespace HotelAPI.Controllers
             return Ok(user);
         }
 
-
-
-
         [HttpPut("UpdateUser")]
         public async Task<IActionResult> Update(int id, UpdateUserDto userDto)
         {
@@ -75,8 +72,7 @@ namespace HotelAPI.Controllers
         [HttpDelete("DeleteUser")]
         public async Task<IActionResult> Delete(int id)
         {
-
-             await _mediator.Send(id);
+            await _mediator.Send(id);
             return Ok("User Deleted Successfully");
         }
     }
