@@ -1,5 +1,7 @@
 ﻿using Hangfire;
+using HotelAPI.DBC;
 using HotelAPI.Extensions;
+using HotelAPI.IRepository.User;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplicationServices(builder.Configuration);
@@ -33,4 +35,13 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseHangfireDashboard("/hangfire");
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<DataContext>();
+    var userRepository = services.GetRequiredService<IUserRepository>();
+    await Persistence.DbInitializer.SeedAsync(context, userRepository);
+}
+
 app.Run();
