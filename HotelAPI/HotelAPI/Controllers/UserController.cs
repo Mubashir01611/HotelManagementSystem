@@ -10,7 +10,6 @@ using Persistence.Services;
 
 namespace HotelAPI.Controllers
 {
-    [Authorize(Roles = "Admin")]
     public class UserController : BaseController
     {
         private readonly IMediator _mediator;
@@ -35,6 +34,7 @@ namespace HotelAPI.Controllers
             var user = await _mediator.Send(query);
             return Ok(user);
         }
+        [Authorize(Roles ="Admin")]
         [HttpGet("GetUsers")]
         public async Task<IActionResult> Get()
         {
