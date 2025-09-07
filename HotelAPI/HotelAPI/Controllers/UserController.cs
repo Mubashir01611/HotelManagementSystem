@@ -10,31 +10,21 @@ using Persistence.Services;
 
 namespace HotelAPI.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class UserController : BaseController
     {
-        private readonly ITokenService _tokenService;
         private readonly IMediator _mediator;
-        private readonly IUserService _userService;
 
-        public UserController(IMediator mediator,IUserService userService,ITokenService tokenService)
+        public UserController(IMediator mediator)
         {
-            _tokenService = tokenService;
             _mediator = mediator;
-            _userService = userService;
         }
         [AllowAnonymous]
         [HttpPost("RegisterUser")]
         public async Task<IActionResult>Add (CreateUserDto userDto)
         {
-            //var command = new CreateUserCommand(userDto);
-            //var user =await _mediator.Send(command);
-            // Generate JWT token for the new user
-            //   var token = _tokenService.CreateToken(userdt);
-
-            // Return the token (and optionally user info)
-
-            var user = await _userService.AddUser(userDto);
+            var command = new CreateUserCommand(userDto);
+            var user = await _mediator.Send(command);
             return Ok(user);
         }
         [AllowAnonymous]
