@@ -4,6 +4,7 @@ using AutoMapper;
 using HotelAPI.DTOs.Booking;
 using HotelAPI.DTOs.Room;
 using HotelAPI.Enum;
+using HotelAPI.IRepository.Base;
 using HotelAPI.IRepository.Booking;
 using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
@@ -50,7 +51,8 @@ namespace Persistence.Services
 
 
             room.Status = RoomStatus.Booked;
-            await _bookingRepository.AddAsync(booking);
+          
+             await _bookingRepository.AddAsync(booking);
 
 
 

@@ -76,7 +76,7 @@ namespace HotelAPI.Controllers
         {
             var command = new DeleteBookingCommand(bookingIntegerId);
             await _mediator.Send(command);
-            return Ok("Booking Deleted Successfully");
+            return Ok("Deleted");
         }
     }
 }

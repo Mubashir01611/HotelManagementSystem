@@ -9,24 +9,46 @@ using Microsoft.OpenApi.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 // ===== CONFIGURE JWT AUTHENTICATION =====
-builder.Services.AddAuthentication(options =>
-{
-    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
-})
-.AddJwtBearer(options =>
-{
-    options.TokenValidationParameters = new TokenValidationParameters
+//builder.Services.AddAuthentication(options =>
+//{
+//    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+//    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+//    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+//})
+//.AddJwtBearer(options =>
+//{
+//    options.TokenValidationParameters = new TokenValidationParameters
+//    {
+//        //ValidateIssuer = false,        // Your token doesn't have issuer
+//        //ValidateAudience = false,      // Your token doesn't have audience
+//        ValidateLifetime = true,       // Check if token is expired
+//        ValidateIssuerSigningKey = true, // Validate the signing key
+//        IssuerSigningKey = new SymmetricSecurityKey(
+//            Encoding.UTF8.GetBytes(builder.Configuration["TokenKey"])), // Use your TokenKey
+//        ClockSkew = TimeSpan.Zero // Remove default 5-minute tolerance
+//    };
+//});
+
+    builder.Services.AddAuthentication("Bearer")
+    .AddJwtBearer(options =>
     {
-        //ValidateIssuer = false,        // Your token doesn't have issuer
-        //ValidateAudience = false,      // Your token doesn't have audience
-        ValidateLifetime = true,       // Check if token is expired
-        ValidateIssuerSigningKey = true, // Validate the signing key
-        IssuerSigningKey = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(builder.Configuration["TokenKey"])), // Use your TokenKey
-        ClockSkew = TimeSpan.Zero // Remove default 5-minute tolerance
-    };
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+          //  ValidateIssuer = true,
+           // ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+
+          //  ValidIssuer = builder.Configuration["Jwt:Issuer"],
+           // ValidAudience = builder.Configuration["Jwt:Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["TokenKey"]))
+        };
+    });
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+    options.AddPolicy("CustomerOnly", policy => policy.RequireRole("Customer"));
 });
 
 builder.Services.AddApplicationServices(builder.Configuration);

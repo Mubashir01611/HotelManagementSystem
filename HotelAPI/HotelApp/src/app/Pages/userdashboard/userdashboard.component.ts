@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faTrash, faEdit, faTurkishLiraSign } from '@fortawesome/free-solid-svg-icons';
+import { error } from 'node:console';
 
 @Component({
   imports: [
@@ -79,18 +80,20 @@ export class UserdashboardComponent implements OnInit {
   DeleteMyBooking(bookingIntegerId: number) {
     this.appservice.deleteBooking(bookingIntegerId).subscribe({
       next: (data: any) => {
+        console.log("Deleted Api Response",data);
         if (data === "Deleted") {
           alert("Booking deleted successfully.");
           // Remove the deleted booking from the array
-        }
-        else {
+        } else {
           alert("Failed to delete booking.");
         }
+        window.location.reload(); // This will reload the entire page
+      },
+      error: (err: any) => {
+        alert("Failed to delete booking.");
+        console.error(err);
       }
-
     });
-    window.location.reload(); // This will reload the entire page
-
   }
   selectedBooking: any = null;
   BookingDetail(id: number) {
