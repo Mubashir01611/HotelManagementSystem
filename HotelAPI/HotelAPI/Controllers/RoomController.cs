@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HotelAPI.Controllers
 {
-    [Authorize]
+  
     public class RoomController : BaseController
     {
         private readonly IMediator _mediator;

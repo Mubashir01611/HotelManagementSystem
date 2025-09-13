@@ -22,7 +22,6 @@ namespace HotelAPI.Controllers
             _mediator = mediator;
 
         }
-        [Authorize(Roles = "Customer,Admin")]
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
         {
@@ -30,7 +29,6 @@ namespace HotelAPI.Controllers
             var booking = await _mediator.Send(command);
             return Ok(booking);
         }
-        [Authorize(Roles ="Admin")]
         [HttpGet("GetBooking")]
         public async Task<IActionResult> GetAll()
         {
@@ -54,7 +52,6 @@ namespace HotelAPI.Controllers
             }
             return NotFound("bookings with this name not found");
         }
-        [Authorize(Roles = "Customer,Admin")]
         [HttpGet("BookingDetail/{bookingID}")]
         public async Task<IActionResult> GetById(int bookingID)
         {
@@ -62,7 +59,6 @@ namespace HotelAPI.Controllers
             var detailbooking = await _mediator.Send(query);
             return Ok(detailbooking);
         }
-        [Authorize(Roles = "Customer,Admin")]
         [HttpPut("UpdateBooking/{updateBookingId}")]
         public async Task<IActionResult> Update(int updateBookingId, UpdateBookingDto updateBookingDto)
         {
@@ -70,7 +66,6 @@ namespace HotelAPI.Controllers
             var booking = await _mediator.Send(command);
             return Ok(booking);
         }
-        [Authorize(Roles = "Customer,Admin")]
         [HttpDelete("DeleteBooking/{bookingIntegerId}")]
         public async Task<IActionResult> Delete(int bookingIntegerId)
         {
