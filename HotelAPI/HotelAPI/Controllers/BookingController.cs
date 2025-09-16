@@ -22,6 +22,7 @@ namespace HotelAPI.Controllers
             _mediator = mediator;
 
         }
+        [AllowAnonymous]
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
         {
