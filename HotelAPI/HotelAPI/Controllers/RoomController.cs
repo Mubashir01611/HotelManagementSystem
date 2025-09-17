@@ -46,7 +46,7 @@ namespace HotelAPI.Controllers
             return Ok(bookingDto);
         }
 
-
+        [Authorize]
         [HttpPost("UpdateRoom")]
         public async Task<IActionResult> UpdateRoom(int id, UpdateRoomDto updateRoomDto)
         {
