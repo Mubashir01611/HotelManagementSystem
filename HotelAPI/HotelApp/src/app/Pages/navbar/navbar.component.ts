@@ -25,7 +25,6 @@ export class NavbarComponent implements OnInit {
   ngOnInit() {
      if (isPlatformBrowser(this.platformId)) {
     const token = localStorage.getItem('token');
-    console.log("Token from localStorage:", token);
     this.isLoggedIn = !!token && token !== 'null' && token !== 'undefined' && token.trim() !== '';
   }
   }
@@ -33,7 +32,6 @@ export class NavbarComponent implements OnInit {
   logout() {
     if (isPlatformBrowser(this.platformId)) {
       localStorage.removeItem('token');
-//          this.isLoggedIn = !!token && token !== 'null' && token !== 'undefined' && token.trim() !== '';
       this.isLoggedIn = false;
 
     }

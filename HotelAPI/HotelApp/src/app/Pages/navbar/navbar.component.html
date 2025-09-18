@@ -22,27 +22,30 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/room">Rooms</a>
         </li>
-        <!-- <li class="nav-item">
-          <a class="nav-link" routerLink="/newbooking">About Us</a>
-        </li> -->
+      
         <li class="nav-item">
           <a class="nav-link" routerLink="/booking">Booking</a>
         </li>
         <li class="nav-item">
-            <a  *ngIf="isLoggedIn" class="nav-link" routerLink="/userdashboard">Dashboard</a>
+            <a  *ngIf="isLoggedIn" class="nav-link" routerLink="/userdashboard">User Dashboard</a>
           </li>
+        <li class="nav-item">
+            <a  *ngIf="isLoggedIn" class="nav-link" routerLink="/admin-dashboard">Admin Dashboard</a>
+          </li>
+
+        
       </ul>
 
 
       <div class="d-flex">
-        <!-- Show LogIn and Register if NOT logged in -->
         <button *ngIf="!isLoggedIn" class="btn btn-outline-light btn-sm me-2" routerLink="/login">
           LogIn
         </button>
+
         <button *ngIf="!isLoggedIn" class="btn btn-outline-light btn-sm" routerLink="/register">
           Register
         </button>
-        <!-- Show Logout if logged in -->
+
         <button *ngIf="isLoggedIn" class="btn btn-outline-light btn-sm" (click)="logout()">
           Logout
         </button>
