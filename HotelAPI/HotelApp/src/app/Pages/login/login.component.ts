@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { AuthServiceService } from '../service/auth-service.service';
+import { AuthServiceService } from '../_service/auth-service.service';
 
 @Component({
   selector: 'app-login',
@@ -40,18 +40,12 @@ export class LoginComponent {
     this.loginError = false;
     this.authenticationService.login(this.loginModel).subscribe({
       next: (response: any) => {
-        // it will display the response in the console
-        // console.log("API Response", response);
-
-
-        // Store the user ID or token in localStorage
-        localStorage.setItem('token', response.token);
-        // Get the returnUrl from query parameters or default to '/home'
-        const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/home';
-
-        this.router.navigateByUrl(returnUrl);
-
-        // console.log(response);
+        
+        if (response) {
+          localStorage.setItem('token', response.token);
+        }
+        this.router.navigate(['/home']);
+        
         this.loading = false;
       },
 

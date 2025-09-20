@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Route, Router, RouterModule } from '@angular/router';
-import { AppserviceService } from '../service/appservice.service';
+import { AppserviceService } from '../_service/appservice.service';
 
 @Component({
   selector: 'app-booking',

@@ -5,8 +5,9 @@ import { LoginComponent } from './Pages/login/login.component';
 import { RegisterComponent } from './Pages/register/register.component';
 import { HomeComponent } from './Pages/home/home.component';
 import { BookingComponent } from './Pages/booking/booking.component';
-import { authGuard } from './Pages/guards/auth.guard';
+import { authGuard } from './Pages/_guards/auth.guard';
 import { UserdashboardComponent } from './Pages/userdashboard/userdashboard.component';
+import { adminGuard } from './Pages/_guards/admin.guard';
 
 
 export const routes: Routes = [
@@ -24,10 +25,10 @@ export const routes: Routes = [
         { path: 'userdashboard', component: UserdashboardComponent, canActivate: [authGuard] },
       ]
   },
-   // Lazy load admin module
+
   {
     path: 'admin',
     loadChildren: () => import('./Pages/admin/admin.module').then(m => m.AdminModule),
-    canActivate: [authGuard]
+    canActivate: [adminGuard]
   }
 ];

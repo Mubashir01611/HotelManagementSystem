@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { AuthServiceService } from '../service/auth-service.service';
+import { AuthServiceService } from '../_service/auth-service.service';
 import { error } from 'node:console';
 
 @Component({
