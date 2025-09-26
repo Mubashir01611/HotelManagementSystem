@@ -1,0 +1,67 @@
+﻿ using Application.Features.RoomFeatures.Command;
+using Application.Features.RoomFeatures.Query;
+ using HotelAPI.DTOs.Room;
+  using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace HotelAPI.Controllers
+{
+  
+    public class RoomController : BaseController
+    {
+        private readonly IMediator _mediator;
+       
+        public RoomController(IMediator mediator)
+        {
+            _mediator = mediator;
+            
+        }
+
+        [HttpPost("AddRoom")]
+        public async Task<IActionResult> AddRoom(CreateRoomDto createRoomDto)
+        {
+            var command = new CreateRoomCommand(createRoomDto);
+            var room =   await _mediator.Send(command);
+            return Ok(room);
+        }
+        [AllowAnonymous]
+        [HttpGet("GetRooms")]
+        public async Task<IActionResult> GetAllRooms()
+        {
+
+            var query = new GetAllRoomsQuery();
+             var roomDto = await _mediator.Send(query);
+
+            return Ok(roomDto);
+        }
+
+        [AllowAnonymous]
+        [HttpPost("RoomDetail")]
+        public async Task<IActionResult> GetByIdRoom(int id)
+        {
+            var query = new GetRoomByIdQuery(id);
+            
+            var bookingDto = await _mediator.Send(query);
+            return Ok(bookingDto);
+        }
+
+        [Authorize]
+        [HttpPost("UpdateRoom")]
+        public async Task<IActionResult> UpdateRoom(int id, UpdateRoomDto updateRoomDto)
+        {
+            var command = new UpdateRoomCommand(updateRoomDto, id);
+              await _mediator.Send(command);
+            return Ok("Room updated Successfully");
+        }
+
+        [HttpDelete("DeleteRoom")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var command = new DeleteRoomCommand(id);
+            
+            await _mediator.Send(command);
+            return Ok("Room Deleted Successfully");
+        }
+    }
+}

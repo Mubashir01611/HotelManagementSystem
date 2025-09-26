@@ -1,0 +1,55 @@
+<div class="container mt-4 ">
+ 
+
+    <h1 class="mb-4 text-center">Hotel Booking Portal</h1>
+    <p class="lead text-center">
+      Please fill out the form below to book your stay with us. We look forward to welcoming you!
+    </p>
+     <form class="col-md-4 m-auto w-50" #bookingForm="ngForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3 ">
+      <label>Name</label><span class="text-danger">*</span>
+      <input class="form-control" [(ngModel)]="bookingModel.name" name="name"    />
+    </div>
+    <div class="mb-3">
+      <label>Email</label><span class="text-danger">*</span>
+      <input class="form-control" [(ngModel)]="bookingModel.email" name="email"   />
+    </div>
+    <div class="mb-3">
+    <label>Room Number</label><span class="text-danger">*</span>
+    <input class="form-control" [value]="roomNumber" readonly />
+  </div>
+   <div class="mb-3">
+    <label for="roomType" class="form-label">Room Type</label><span class="text-danger">*</span>
+    <select class="form-select" id="roomType" name="roomType" [(ngModel)]="bookingModel.roomType" readonly>
+      <option value="" disabled>Select a room type</option>
+      <option value="0">Single</option>
+      <option value="1">Double</option>
+      <option value="2">Suite</option>
+    </select>
+  </div>
+    <div class="mb-3">
+      <label>Check-In Date</label><span class="text-danger">*</span>
+      <input type="date" class="form-control" [(ngModel)]="bookingModel.checkInDate" name="checkInDate"  (change)="calculateAmount()" />
+    </div>
+  
+    <div class="mb-3">
+      <label>Check-Out Date</label><span class="text-danger">*</span>
+      <input type="date" class="form-control" [(ngModel)]="bookingModel.checkOutDate" name="checkOutDate"  (change)="calculateAmount()" />
+    </div>
+    <div class="mb-3">
+      <label>Total Amount</label>
+      <input class="form-control" [value]="calculatedAmount" readonly />
+    </div>
+  <button  type="submit" class="btn btn-primary" [disabled]="!bookingForm.form.valid || !!dateError || loading">
+    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+    Book Now
+  </button>
+  
+  </form>
+
+<div class="alert alert-info mt-4" *ngIf="bookingSuccess && !dateError">
+  Thank you for booking with us! We have received your reservation and will contact you soon.
+</div>
+<!-- <div class="alert alert-warning mt-2" *ngIf="!bookingSuccess && dateError">
+  {{ dateError }}
+</div> -->

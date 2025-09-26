@@ -1,0 +1,61 @@
+# ============================
+# Visual Studio / .NET ignores
+# ============================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+Debug/
+Release/
+[Bb]uild/
+[Ll]og/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.dbmdl
+*.bak
+*.mdf
+*.ldf
+
+# NuGet
+*.nupkg
+project.lock.json
+project.assets.json
+project.nuget.cache
+*.snupkg
+packages/
+
+# Rider / JetBrains
+.idea/
+
+# ============================
+# Angular / Node ignores
+# ============================
+# dependencies
+HotelApp/node_modules/
+node_modules/
+
+# Angular build outputs
+HotelApp/dist/
+dist/
+
+# Angular cache
+HotelApp/.angular/
+.angular/
+
+# Misc
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# ============================
+# OS ignores
+# ============================
+Thumbs.db
+.DS_Store
