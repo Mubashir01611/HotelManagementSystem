@@ -1,1 +1,15 @@
-<p>dashboard works!</p>
+<div class="layout-fixed sidebar-expand-lg sidebar-open bg-body-tertiary">
+    <div class="app-wrapper">
+
+        <app-header></app-header>
+
+        <div class="admin-body">
+            <app-sidebar></app-sidebar>
+
+            <main class="admin-content">
+                <!-- Yahan admin pages load honge -->
+                <router-outlet></router-outlet>
+            </main>
+        </div>
+    </div>
+</div>
