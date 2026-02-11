@@ -31,12 +31,12 @@ namespace Persistence.Services
             {
                 FullName = userDto.FullName.ToLower(),
                 Email = userDto.Email.ToLower(),
-                PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),
+                PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),//mubashir123
                 PasswordSalt = hmac.Key,
                 Role = userDto.Role,
                 PhoneNumber = userDto.PhoneNumber,
              };
-            await _userRepository.AddAsync(user);
+            await _userRepository.AddAsync(user);   
              var userDtoResult = new GetUserDto
              {
                  FullName = userDto.FullName,
@@ -65,7 +65,7 @@ namespace Persistence.Services
                 Role = user.Role,
                 //why we are returnig token here
                 Token = _tokenService.CreateToken(user)
-             };
+            };
         }
 
         public async Task<IEnumerable<GetUserDto>> GetAllUsers()

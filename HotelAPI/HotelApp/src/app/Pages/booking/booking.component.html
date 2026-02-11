@@ -36,7 +36,7 @@
       <label>Check-Out Date</label><span class="text-danger">*</span>
       <input type="date" class="form-control" [(ngModel)]="bookingModel.checkOutDate" name="checkOutDate"  (change)="calculateAmount()" />
     </div>
-    <div class="mb-3">
+    <div class="mb-3">  
       <label>Total Amount</label>
       <input class="form-control" [value]="calculatedAmount" readonly />
     </div>

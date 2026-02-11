@@ -38,6 +38,7 @@ export class BookingComponent {
   ) { }
 
   ngOnInit() {
+    this.loading = true;
     const token = localStorage.getItem('token');
     if (token) {
       const payload = JSON.parse(atob(token.split('.')[1]));
@@ -52,6 +53,7 @@ export class BookingComponent {
       this.bookingModel.roomType = params['roomType'] || '';
       this.pricePerNight = +params['pricePerNight'] || 0;
     });
+    this.loading = false;
   }
 
   dateError: string = '';

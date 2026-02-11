@@ -6,18 +6,20 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faTrash, faEdit, faTurkishLiraSign } from '@fortawesome/free-solid-svg-icons';
 import { error } from 'node:console';
+import { LoaderService } from '../_service/loader.service';
+import { BookinHelperServiceService } from '../_service/bookin-helper-service.service';
 
 @Component({
   imports: [
     CommonModule,
     RouterModule,
     FormsModule,
-    FontAwesomeModule
+    FontAwesomeModule,
   ],
   standalone: true,
   selector: 'app-userdashboard',
   templateUrl: './userdashboard.component.html',
-  styleUrl: './userdashboard.component.css'
+  styleUrls: ['./userdashboard.component.css']
 })
 export class UserdashboardComponent implements OnInit {
     bookingModel: any = {
@@ -35,7 +37,7 @@ export class UserdashboardComponent implements OnInit {
 
   trash = faTrash;
   edit = faEdit;
-
+  isLoading: boolean = false;
   bookings: any[] = [];
 
   selectedRoomId: number = 0;
@@ -46,6 +48,8 @@ export class UserdashboardComponent implements OnInit {
 
   constructor(
     private appservice: AppserviceService,
+    private loaderService: LoaderService,
+    private bookingHelperService: BookinHelperServiceService,
   ) { }
 
   ngOnInit() {
@@ -58,16 +62,22 @@ export class UserdashboardComponent implements OnInit {
       this.bookingModel.email = payload.email || '';
     }
     if (userName) {
+      debugger;
+      this.loaderService.show();
       this.appservice.getBookingByName(userName).subscribe({
         next: (data: any) => {
           console.log("Bookings:", data);
           this.bookings = data?.$values || [];
+          this.loaderService.hide();
         },
         error: err => {
           this.bookings = [];
+          alert('Failed to load bookings');
           console.error('Failed to load bookings:', err);
+          this.loaderService.hide();
         }
       });
+      this.isLoading = false;
     }
 
 
@@ -90,60 +100,61 @@ export class UserdashboardComponent implements OnInit {
     });
   }
   selectedBooking: any = null;
-  BookingDetail(id: number) {
+  BookingDetail(id: number) { 
+    debugger;
+    this.loaderService.show();
     this.appservice.bookingDetail(id).subscribe({
       next: (data: any) => {
+        console.log("Booking Detail Data:", data);
         data.checkInDate = data.checkInDate ? data.checkInDate.substring(0, 10) : '';
         data.checkOutDate = data.checkOutDate ? data.checkOutDate.substring(0, 10) : '';
         data.totalAmount = data.totalAmount ? data.totalAmount : 0;
         data.pricePerNight = data.pricePerNight || 0;
         this.selectedBooking = data;
         this.showModal = true;
+        this.loaderService.hide();
       }
 
     });
   }
+updateBookingDetail(id: number, model: any) {
+  debugger
+  this.appservice.updateBooking(id, model).subscribe({
+    next: (data: any) => {
+      console.log("Updated Booking Data:", data);
+
+      const checkIn = model.checkInDate.substring(0, 10);
+      const checkOut = model.checkOutDate.substring(0, 10);
+
+      const totalRent = this.bookingHelperService.calculateAmount(
+        new Date(checkIn),
+        new Date(checkOut),
+        model.pricePerNight
+      );
+
+      data.totalAmount = totalRent;
+      this.selectedBooking.totalAmount = totalRent;
+
+      // ✅ Update bookings array instead of reload
+      const idx = this.bookings.findIndex(b => b.bookingIntegerId === id);
+      if (idx !== -1) {
+        this.bookings[idx] = { ...this.bookings[idx], ...data };
+      }
+
+      this.showModal = false;
+      alert("Booking updated successfully.");
+    },
+    error: (err: any) => {
+      alert("Failed to update booking.");
+      console.error(err);
+    }
+  });
+}
 
   dateError: string = '';
-calculateAmount() {
-  const checkIn = new Date(this.selectedBooking.checkInDate);
-  const checkOut = new Date(this.selectedBooking.checkOutDate);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
 
-  this.dateError = "";
-
-  if (!this.selectedBooking.checkInDate || !this.selectedBooking.checkOutDate) {
-    this.selectedBooking.totalAmount = 0;
-    return;
-  }
-
-  if (checkIn < today || checkOut < today) {
-    this.dateError = "Dates cannot be in the past.";
-    this.selectedBooking.totalAmount = 0;
-    return;
-  }
-
-  if (checkOut <= checkIn) {
-    this.dateError = "Check-out date must be after check-in date.";
-    this.selectedBooking.totalAmount = 0;
-    return;
-  }
-
-  const diffDays = (checkOut.getTime() - checkIn.getTime()) / (1000 * 3600 * 24);
-  this.selectedBooking.totalAmount = diffDays * this.selectedBooking.pricePerNight; 
-}
-  
-  validateDates() {
-    const checkIn = new Date(this.selectedBooking.checkInDate);
-    const checkOut = new Date(this.selectedBooking.checkOutDate);
-    if (checkIn >= checkOut) {
-      alert('Check-out date must be after check-in date.');
-      return false;
-    }
-    return true;
-  }
   saveBooking() {
+    debugger;
     // Validate dates
     if (!this.selectedBooking.checkInDate || !this.selectedBooking.checkOutDate) {
       this.dateError = "Both dates are required.";

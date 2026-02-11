@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HotelAPI.Controllers
 {
+
     public class BookingController : BaseController
     {
         private readonly IBookingService _bookingService;
@@ -22,6 +23,7 @@ namespace HotelAPI.Controllers
             _mediator = mediator;
 
         }
+
         [AllowAnonymous]
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
@@ -30,6 +32,7 @@ namespace HotelAPI.Controllers
             var booking = await _mediator.Send(command);
             return Ok(booking);
         }
+
         [HttpGet("GetBooking")]
         public async Task<IActionResult> GetAll()
         {

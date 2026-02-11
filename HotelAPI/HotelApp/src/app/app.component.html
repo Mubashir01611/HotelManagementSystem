@@ -1,2 +1,3 @@
-<!-- <h1>{{title}}</h1> -->
- <router-outlet></router-outlet>
+<!-- app.component.html -->
+<app-loader [isLoading]="loaderService.loading$ | async"></app-loader>
+<router-outlet></router-outlet>

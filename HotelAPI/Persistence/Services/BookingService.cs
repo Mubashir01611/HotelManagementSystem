@@ -14,7 +14,7 @@ namespace Persistence.Services
     public class BookingService : IBookingService
     {
         private readonly IBookingRepository _bookingRepository;
-         private readonly IUserRepository _userRepository;
+        private readonly IUserRepository _userRepository;
         private readonly IRoomRepository _roomRepository;
         private readonly IMapper _mapper;
 

@@ -61,10 +61,10 @@
             <input
               type="date"
               [(ngModel)]="selectedBooking.checkInDate"
-              (change)="calculateAmount()"
               name="checkInDate"
               class="form-control"
-            />
+              />
+              <!-- (change)="calculateAmount()" -->
           </div>
 
           <div class="form-group">
@@ -72,10 +72,10 @@
             <input
               type="date"
               [(ngModel)]="selectedBooking.checkOutDate"
-              (change)="calculateAmount()"
               name="checkOutDate"
               class="form-control"
-            />
+              />
+              <!-- (change)="calculateAmount()" -->
           </div>
           <div class="form-group">
             <label class="col-form-label">Total Amount</label>
@@ -87,8 +87,8 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
-        <button type="button" class="btn btn-primary" (click)="saveBooking()">Save</button>
+        <button type="button" class="btn btn-primary" (click)="updateBookingDetail(selectedBooking.bookingIntegerId,selectedBooking)">Save</button>
       </div>
-    </div>
+    </div>    
   </div>
 </div>

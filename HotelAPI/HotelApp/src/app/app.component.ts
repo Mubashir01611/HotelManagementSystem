@@ -1,20 +1,27 @@
 import { CommonModule } from '@angular/common';
- import { Component, OnInit } from '@angular/core'; 
+import { Component, OnInit } from '@angular/core'; 
 import { FormsModule, NgModel } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
+import { LoaderService } from './Pages/_service/loader.service'; 
+import { LoaderComponent } from './shared/loader/loader.component'; 
+
  @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
     CommonModule,
     FormsModule,
-    RouterOutlet
+    RouterOutlet,
+    LoaderComponent
    ],
     templateUrl: './app.component.html',
   styleUrl: './app.component.css',
  })
-export class AppComponent {
+ // app.component.ts
  
+ export class AppComponent {
+   constructor( public loaderService: LoaderService) {}
+  isLoading : boolean = true;
   }
 
 
