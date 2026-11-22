@@ -8,41 +8,21 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 var builder = WebApplication.CreateBuilder(args);
 
-// ===== CONFIGURE JWT AUTHENTICATION =====
-//builder.Services.AddAuthentication(options =>
-//{
-//    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-//    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-//    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
-//})
-//.AddJwtBearer(options =>
-//{
-//    options.TokenValidationParameters = new TokenValidationParameters
-//    {
-//        //ValidateIssuer = false,        // Your token doesn't have issuer
-//        //ValidateAudience = false,      // Your token doesn't have audience
-//        ValidateLifetime = true,       // Check if token is expired
-//        ValidateIssuerSigningKey = true, // Validate the signing key
-//        IssuerSigningKey = new SymmetricSecurityKey(
-//            Encoding.UTF8.GetBytes(builder.Configuration["TokenKey"])), // Use your TokenKey
-//        ClockSkew = TimeSpan.Zero // Remove default 5-minute tolerance
-//    };
-//});
+var tokenKey = builder.Configuration["TokenKey"]
+    ?? throw new InvalidOperationException("TokenKey is not configured. Run: dotnet user-secrets set TokenKey <random 64+ char value>");
 
-    builder.Services.AddAuthentication("Bearer")
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.TokenValidationParameters = new TokenValidationParameters
         {
-          //  ValidateIssuer = true,
-           // ValidateAudience = true,
+            ValidateIssuer = true,
+            ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-
-          //  ValidIssuer = builder.Configuration["Jwt:Issuer"],
-           // ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(builder.Configuration["TokenKey"]))
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenKey))
         };
     });
 builder.Services.AddAuthorization(options =>
@@ -52,7 +32,8 @@ builder.Services.AddAuthorization(options =>
 });
 
 builder.Services.AddApplicationServices(builder.Configuration);
-builder.Services.AddAuthorization();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen(c =>
@@ -107,6 +88,7 @@ builder.Services.AddCors(options =>
 });
 var app = builder.Build();
 
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
@@ -125,7 +107,7 @@ using (var scope = app.Services.CreateScope())
     var services = scope.ServiceProvider;
     var context = services.GetRequiredService<DataContext>();
     var userRepository = services.GetRequiredService<IUserRepository>();
-    await Persistence.DbInitializer.SeedAsync(context, userRepository);
+    await Persistence.DbInitializer.SeedAsync(context, userRepository, app.Configuration["SeedAdmin:Password"]);
 }
 
 app.Run();

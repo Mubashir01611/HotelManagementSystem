@@ -1,4 +1,5 @@
 ﻿
+using Application.Exceptions;
 using Application.Interfaces.IServices;
 using AutoMapper;
 using HotelAPI.DTOs.Complaints;
@@ -29,14 +30,14 @@ namespace Persistence.Services
             var user = await _userRepository.GetByIdAsync(complaintDto.UserID);
             if (user == null)
             {
-                throw new Exception("User with this ID does not exist.");
+                throw new NotFoundException("User with this ID does not exist.");
 
             }
 
             var booking = await _bookingRepository.GetByIdAsync(complaintDto.BookingID);
-            if (booking == null)
+            if (booking == null || booking.UserID != complaintDto.UserID)
             {
-                throw new Exception("Booking for this user not found");
+                throw new NotFoundException("Booking for this user not found");
             }
 
 

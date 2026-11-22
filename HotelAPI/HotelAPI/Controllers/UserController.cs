@@ -46,11 +46,13 @@ namespace HotelAPI.Controllers
         [HttpPost("UserDetail")]
         public async Task<IActionResult> GetById(int id)
         {
+            if (!IsAdmin && id != CurrentUserId) return Forbid();
             var query = new GetUserByIdQuery(id);
             var user = await _mediator.Send(query);
             return Ok(user);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("UpdateUser")]
         public async Task<IActionResult> Update(int id, UpdateUserDto userDto)
         {
@@ -59,10 +61,11 @@ namespace HotelAPI.Controllers
             return Ok(user);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("DeleteUser")]
         public async Task<IActionResult> Delete(int id)
         {
-            await _mediator.Send(id);
+            await _mediator.Send(new DeleteUserCommand { Id = id });
             return Ok("User Deleted Successfully");
         }
     }

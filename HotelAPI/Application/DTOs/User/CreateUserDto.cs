@@ -15,10 +15,6 @@ public class CreateUserDto
     public string Password { get; set; }
 
 
-    //[Required]
-    //[EnumDataType(typeof(UserRole), ErrorMessage = "Invalid role. Allowed values: Admin, Receptionist, Customer.")]
-    public UserRole Role { get; set; }
-
     [MaxLength(15)]
     public string PhoneNumber { get; set; }
 }

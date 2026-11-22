@@ -1,10 +1,12 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
 using Application.DTOs.User;
+using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.IServices;
 using AutoMapper;
 using HotelAPI.DTOs.User;
+using HotelAPI.Enum;
 using HotelAPI.IRepository.User;
 
 namespace Persistence.Services
@@ -25,7 +27,7 @@ namespace Persistence.Services
         public async Task<GetUserDto>  AddUser(CreateUserDto userDto)
         {
             var userExists = await _userRepository.UserExists(userDto.FullName);
-            if (userExists)   throw new Exception("User already exists");
+            if (userExists)   throw new ConflictException("User already exists");
             var hmac = new HMACSHA512();
             var user = new Users
             {
@@ -33,15 +35,15 @@ namespace Persistence.Services
                 Email = userDto.Email.ToLower(),
                 PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),//mubashir123
                 PasswordSalt = hmac.Key,
-                Role = userDto.Role,
+                Role = UserRole.Customer,
                 PhoneNumber = userDto.PhoneNumber,
              };
-            await _userRepository.AddAsync(user);   
+            await _userRepository.AddAsync(user);
              var userDtoResult = new GetUserDto
              {
                  FullName = userDto.FullName,
                  Email = userDto.Email,
-                 Role = userDto.Role,
+                 Role = user.Role,
                   //why we are returning token 
                  Token = _tokenService.CreateToken(user)
              };
@@ -51,14 +53,12 @@ namespace Persistence.Services
         public async Task<GetUserDto> Login(LoginDto loginDto)
          {
             var user = await _userRepository.GetbyName(loginDto.UserName);
-            if (user == null) throw new Exception("User not found");
+            if (user == null) throw new BadRequestException("Invalid username or password.");
 
             using var hmac = new HMACSHA512(user.PasswordSalt);
             var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(loginDto.UserPassword));
-            for (int i = 0; i < computedHash.Length; i++)
-            {
-                if (computedHash[i] != user.PasswordHash[i]) throw new Exception("Wrong Password");
-            }
+            if (!CryptographicOperations.FixedTimeEquals(computedHash, user.PasswordHash))
+                throw new BadRequestException("Invalid username or password.");
             return new GetUserDto
             {
                 FullName = user.FullName,
@@ -80,7 +80,6 @@ namespace Persistence.Services
                 Role = user.Role,
                 Email = user.Email,
                 CreatedAt = user.CreatedAt,
-                Token = _tokenService.CreateToken(user)
             });
 
         }

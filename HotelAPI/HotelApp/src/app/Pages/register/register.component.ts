@@ -20,7 +20,6 @@ export class RegisterComponent {
     "fullName": "",
     "email": "",
     "password": "",
-    "role": 2,
     "phoneNumber": "",
   };
   showPassword = false;

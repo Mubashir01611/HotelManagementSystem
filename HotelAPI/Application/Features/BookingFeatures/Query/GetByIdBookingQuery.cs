@@ -8,9 +8,14 @@ namespace Application.Features.BookingFeatures.Query
     public class GetByIdBookingQuery : IRequest<GetBookingByNameDto>
     {
         public int Id { get; }
-        public  GetByIdBookingQuery(int id)
+        public int RequesterId { get; }
+        public bool RequesterIsAdmin { get; }
+
+        public GetByIdBookingQuery(int id, int requesterId, bool requesterIsAdmin)
         {
             Id = id;
+            RequesterId = requesterId;
+            RequesterIsAdmin = requesterIsAdmin;
         }
         public class GetByIdQueryHandler : IRequestHandler<GetByIdBookingQuery, GetBookingByNameDto>
         {
@@ -21,7 +26,7 @@ namespace Application.Features.BookingFeatures.Query
             }
             public async Task<GetBookingByNameDto> Handle(GetByIdBookingQuery request, CancellationToken cancellationToken)
             {
-                return await _bookingService.GetBookingById(request.Id);
+                return await _bookingService.GetBookingById(request.Id, request.RequesterId, request.RequesterIsAdmin);
             }
         }
     }

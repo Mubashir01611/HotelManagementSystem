@@ -14,11 +14,14 @@ namespace Persistence.Services
     public class TokenService: ITokenService
     {
         private readonly SymmetricSecurityKey _key;
+        private readonly string? _issuer;
+        private readonly string? _audience;
 
         public TokenService(IConfiguration configuration)
         {
-            _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["TokenKey"]));
-
+            _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["TokenKey"]!));
+            _issuer = configuration["Jwt:Issuer"];
+            _audience = configuration["Jwt:Audience"];
         }
 
         public string CreateToken(Users user)
@@ -34,6 +37,8 @@ namespace Persistence.Services
             {
                 Subject = new ClaimsIdentity(claims),
                 Expires = DateTime.UtcNow.AddHours(7),
+                Issuer = _issuer,
+                Audience = _audience,
                 SigningCredentials = creds
             };
             var tokenHandler = new JwtSecurityTokenHandler();

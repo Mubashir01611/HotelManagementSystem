@@ -14,11 +14,15 @@ namespace Application.Features.BookingFeatures.Command
     {
         public UpdateBookingDto UpdateBooking { get; }
         public int Id { get; }
+        public int RequesterId { get; }
+        public bool RequesterIsAdmin { get; }
 
-        public UpdateBookingCommand(UpdateBookingDto updateBookingDto, int id)
+        public UpdateBookingCommand(UpdateBookingDto updateBookingDto, int id, int requesterId, bool requesterIsAdmin)
         {
             UpdateBooking = updateBookingDto;
             Id = id;
+            RequesterId = requesterId;
+            RequesterIsAdmin = requesterIsAdmin;
         }
         public class UpdateBookingCommandHandler : IRequestHandler<UpdateBookingCommand , GetBookingByNameDto>
         {
@@ -29,7 +33,7 @@ namespace Application.Features.BookingFeatures.Command
             }
             public async Task<GetBookingByNameDto> Handle(UpdateBookingCommand request, CancellationToken cancellationToken)
             {
-                return await _bookingService.UpdateBooking(request.Id, request.UpdateBooking);
+                return await _bookingService.UpdateBooking(request.Id, request.UpdateBooking, request.RequesterId, request.RequesterIsAdmin);
             }
         }
     }

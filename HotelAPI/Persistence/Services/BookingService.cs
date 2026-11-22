@@ -1,10 +1,8 @@
 ﻿using Application.DTOs.Booking;
+using Application.Exceptions;
 using Application.Interfaces.IServices;
-using AutoMapper;
 using HotelAPI.DTOs.Booking;
-using HotelAPI.DTOs.Room;
 using HotelAPI.Enum;
-using HotelAPI.IRepository.Base;
 using HotelAPI.IRepository.Booking;
 using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
@@ -16,154 +14,137 @@ namespace Persistence.Services
         private readonly IBookingRepository _bookingRepository;
         private readonly IUserRepository _userRepository;
         private readonly IRoomRepository _roomRepository;
-        private readonly IMapper _mapper;
 
-        public BookingService(IBookingRepository bookingRepository,IUserRepository userRepository,IRoomRepository roomRepository,IMapper mapper)
+        public BookingService(IBookingRepository bookingRepository, IUserRepository userRepository, IRoomRepository roomRepository)
         {
             _bookingRepository = bookingRepository;
             _userRepository = userRepository;
             _roomRepository = roomRepository;
-            _mapper = mapper;
         }
 
-        public async Task<GetBookingDto> AddBooking(CreateBookingDto createBookingDto)
+        public async Task<GetBookingDto> AddBooking(CreateBookingDto createBookingDto, int userId)
         {
-            // Check if the user exists
-            var user = await _userRepository.GetByIdAsync(createBookingDto.UserID);
-            if (user == null)
+            if (await _userRepository.GetByIdAsync(userId) == null)
+                throw new NotFoundException("User not found.");
+
+            var room = await _roomRepository.GetByIdAsync(createBookingDto.RoomID)
+                ?? throw new NotFoundException($"Room {createBookingDto.RoomID} not found.");
+            if (room.Status != RoomStatus.Available)
+                throw new ConflictException("Room is not available.");
+
+            ValidateDates(createBookingDto.CheckInDate, createBookingDto.CheckOutDate);
+
+            var booking = new Bookings
             {
-                throw new Exception("Invalid User.");
-            }
-
-            // Check if the room exists and is available
-            var room = await _roomRepository.GetByIdAsync(createBookingDto.RoomID);
-            if (room != null)
-            {
-                if (room.Status == RoomStatus.Booked || room.Status == RoomStatus.UnderMaintenance)
-                {
-                    throw new Exception("Room is already booked");
-                }
-            }
-           
-
-            // Create the booking
-            var booking = _mapper.Map<Bookings>(createBookingDto);
-
+                UserID = userId,
+                RoomID = room.RoomID,
+                CheckInDate = createBookingDto.CheckInDate,
+                CheckOutDate = createBookingDto.CheckOutDate,
+                TotalAmount = CalculateTotal(createBookingDto.CheckInDate, createBookingDto.CheckOutDate, room.PricePerNight)
+            };
 
             room.Status = RoomStatus.Booked;
-          
-             await _bookingRepository.AddAsync(booking);
+            await _bookingRepository.AddAsync(booking);
 
-
-
-            var bookingDtoResult = _mapper.Map<GetBookingDto>(booking);
-            return bookingDtoResult;
+            return ToDto(booking);
         }
 
         public async Task<IEnumerable<GetBookingDto>> GetAllBookings()
         {
             var bookings = await _bookingRepository.GetAllAsync();
-            var bookingDto =  bookings.Select(booking => new GetBookingDto
-            {
-                id = booking.BookingUid,
-                UserID = booking.UserID,
-                RoomID = booking.RoomID,
-                CheckInDate = booking.CheckInDate,
-                CheckOutDate = booking.CheckOutDate,
-                Status = booking.Status,
-                TotalAmount = booking.TotalAmount,
-                CreatedAt = booking.CreatedAt
-
-            }).ToList();
-            return   _mapper.Map<IEnumerable<GetBookingDto>>(bookings);
+            return bookings.Select(ToDto).ToList();
         }
 
-        public async Task<GetBookingByNameDto> GetBookingById(int bookingId)
+        public async Task<GetBookingByNameDto> GetBookingById(int bookingId, int requesterId, bool requesterIsAdmin)
         {
-            var booking = await _bookingRepository.GetBookingsByUserIdAsync(bookingId);
-           
-            if (booking == null)
-            {
-                throw new KeyNotFoundException($"Booking with ID {bookingId} not found.");
-            }
-            
-            var detailBookingDto = new GetBookingByNameDto
-            {
-                bookingIntegerId = booking.BookingID,
-                UserID = booking.UserID,
-                RoomID = booking.RoomID,
-                RoomNumber = Convert.ToInt32(booking.Room.RoomNumber),
-                PricePerNight = booking.Room.PricePerNight,
-                CheckInDate = booking.CheckInDate,
-                CheckOutDate = booking.CheckOutDate,
-                TotalAmount = booking.TotalAmount,
-            };
-
-            return detailBookingDto;
-        }
-        public async Task<IEnumerable<GetBookingByNameDto>> GetBookingByName(string name)
-        {
-            var checkUser = await _userRepository.UserExists(name);
-            if (!checkUser)
-            {
-                throw new Exception(name + " User not found");
-            }
-
-            var bookings = await _bookingRepository.GetBookingsByUserNameAsync(name);
-
-            Console.WriteLine(bookings);
-            var bookingByNameDto = bookings.Select(b => new GetBookingByNameDto
-            {
-                bookingIntegerId = b.BookingID,
-                UserID = b.UserID,
-                RoomID = b.RoomID,
-                RoomNumber = Convert.ToInt32(b.Room.RoomNumber),
-                RoomType = b.Room.RoomType,
-                CheckInDate = b.CheckInDate,
-                CheckOutDate = b.CheckOutDate,
-                Status = b.Status,
-                TotalAmount = b.TotalAmount,
-                CreatedAt = b.CreatedAt
-            }).ToList();
-
-
-           return bookingByNameDto;
+            var booking = await GetAccessibleBooking(bookingId, requesterId, requesterIsAdmin);
+            return ToDetailDto(booking);
         }
 
-        public async Task<GetBookingByNameDto> UpdateBooking(int id, UpdateBookingDto bookingDto)
+        public async Task<IEnumerable<GetBookingByNameDto>> GetBookingsForUser(int userId)
         {
-            var booking = await _bookingRepository.GetByIdAsync(id);
-            if (booking == null) throw new Exception("Booking with this id is not Found");
+            var bookings = await _bookingRepository.GetBookingsForUserAsync(userId);
+            return bookings.Select(ToDetailDto).ToList();
+        }
+
+        public async Task<GetBookingByNameDto> UpdateBooking(int id, UpdateBookingDto bookingDto, int requesterId, bool requesterIsAdmin)
+        {
+            var booking = await GetAccessibleBooking(id, requesterId, requesterIsAdmin);
+            EnsureCustomerCanChange(booking, requesterIsAdmin);
+
+            var checkInUnchanged = bookingDto.CheckInDate.Date == booking.CheckInDate.Date;
+            ValidateDates(bookingDto.CheckInDate, bookingDto.CheckOutDate, allowPastCheckIn: checkInUnchanged);
 
             booking.CheckInDate = bookingDto.CheckInDate;
             booking.CheckOutDate = bookingDto.CheckOutDate;
-            booking.TotalAmount = bookingDto.TotalAmount;
+            booking.TotalAmount = CalculateTotal(bookingDto.CheckInDate, bookingDto.CheckOutDate, booking.Room.PricePerNight);
 
-           // _mapper.Map(bookingDto, booking);
             await _bookingRepository.UpdateAsync(booking);
-            var bookingDtoResult = new GetBookingByNameDto
-            {
-                CheckInDate = booking.CheckInDate,
-                CheckOutDate = booking.CheckOutDate,
-                TotalAmount = booking.TotalAmount,
-
-            };
-            return bookingDtoResult;
+            return ToDetailDto(booking);
         }
 
-        public async Task DeleteBooking(int id)
+        public async Task DeleteBooking(int id, int requesterId, bool requesterIsAdmin)
         {
-            var booking = await _bookingRepository.GetByIdAsync(id);
-            if (booking == null) throw new Exception("Booking with this id is not Found");
-            // Check if the room exists and is available
-            var room = await _roomRepository.GetByIdAsync(booking.RoomID);
-            if (room == null)
-            {
-                throw new Exception("Room with this ID does not exist.");
-            }
-            room.Status = RoomStatus.Available;
-            await _bookingRepository.DeleteAsync(booking);
+            var booking = await GetAccessibleBooking(id, requesterId, requesterIsAdmin);
+            EnsureCustomerCanChange(booking, requesterIsAdmin);
 
+            booking.Room.Status = RoomStatus.Available;
+            await _bookingRepository.DeleteAsync(booking);
         }
+
+        // Non-owners get 404 rather than 403 so booking IDs can't be probed for existence.
+        private async Task<Bookings> GetAccessibleBooking(int bookingId, int requesterId, bool requesterIsAdmin)
+        {
+            var booking = await _bookingRepository.GetBookingWithDetailsAsync(bookingId);
+            if (booking == null || (!requesterIsAdmin && booking.UserID != requesterId))
+                throw new NotFoundException($"Booking {bookingId} not found.");
+            return booking;
+        }
+
+        private static void EnsureCustomerCanChange(Bookings booking, bool requesterIsAdmin)
+        {
+            if (!requesterIsAdmin && booking.Status != BookingStatus.Pending)
+                throw new ConflictException("Only pending bookings can be changed. Please contact the hotel.");
+        }
+
+        private static void ValidateDates(DateTime checkIn, DateTime checkOut, bool allowPastCheckIn = false)
+        {
+            if (checkOut.Date <= checkIn.Date)
+                throw new BadRequestException("Check-out date must be after check-in date.");
+            if (!allowPastCheckIn && checkIn.Date < DateTime.Today)
+                throw new BadRequestException("Check-in date cannot be in the past.");
+        }
+
+        private static decimal CalculateTotal(DateTime checkIn, DateTime checkOut, decimal pricePerNight)
+            => (checkOut.Date - checkIn.Date).Days * pricePerNight;
+
+        private static GetBookingDto ToDto(Bookings booking) => new()
+        {
+            id = booking.BookingUid,
+            bookingIntegerId = booking.BookingID,
+            UserID = booking.UserID,
+            RoomID = booking.RoomID,
+            CheckInDate = booking.CheckInDate,
+            CheckOutDate = booking.CheckOutDate,
+            Status = booking.Status,
+            TotalAmount = booking.TotalAmount,
+            CreatedAt = booking.CreatedAt
+        };
+
+        private static GetBookingByNameDto ToDetailDto(Bookings booking) => new()
+        {
+            id = booking.BookingUid,
+            bookingIntegerId = booking.BookingID,
+            UserID = booking.UserID,
+            RoomID = booking.RoomID,
+            RoomNumber = Convert.ToInt32(booking.Room.RoomNumber),
+            PricePerNight = booking.Room.PricePerNight,
+            RoomType = booking.Room.RoomType,
+            CheckInDate = booking.CheckInDate,
+            CheckOutDate = booking.CheckOutDate,
+            Status = booking.Status,
+            TotalAmount = booking.TotalAmount,
+            CreatedAt = booking.CreatedAt
+        };
     }
 }

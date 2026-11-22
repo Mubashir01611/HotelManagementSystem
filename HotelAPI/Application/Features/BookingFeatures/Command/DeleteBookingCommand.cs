@@ -11,9 +11,14 @@ namespace Application.Features.BookingFeatures.Command
     public class DeleteBookingCommand : IRequest<Unit>
     {
         public int Id { get; set; }
-        public DeleteBookingCommand(int id)
+        public int RequesterId { get; }
+        public bool RequesterIsAdmin { get; }
+
+        public DeleteBookingCommand(int id, int requesterId, bool requesterIsAdmin)
         {
             Id = id;
+            RequesterId = requesterId;
+            RequesterIsAdmin = requesterIsAdmin;
         }
 
     }
@@ -27,7 +32,7 @@ namespace Application.Features.BookingFeatures.Command
         }
         public async Task<Unit> Handle(DeleteBookingCommand request, CancellationToken cancellationToken)
         {
-            await _bookingService.DeleteBooking(request.Id);
+            await _bookingService.DeleteBooking(request.Id, request.RequesterId, request.RequesterIsAdmin);
             return Unit.Value;
         }
     }

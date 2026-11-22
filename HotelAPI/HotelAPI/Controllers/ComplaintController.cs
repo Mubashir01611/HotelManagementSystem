@@ -7,6 +7,8 @@ using HotelAPI.IRepository.Base;
 using HotelAPI.IRepository.Booking;
 using HotelAPI.IRepository.User;
 using MediatR;
+using HotelAPI.Enum;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,11 +29,14 @@ namespace HotelAPI.Controllers
         [HttpPost("AddComplaint")]
         public async Task<IActionResult> Add(CreateComplaintDto complaintDto)
         {
+            complaintDto.UserID = CurrentUserId;
+            complaintDto.Status = ComplaintStatus.pending;
            var command = new CreateComplaintCommand(complaintDto);
             var complaint = await _mediator.Send(command);
             return Ok(complaint);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("GetComplaint")]
         public async Task<IActionResult> Get()
         {
@@ -40,6 +45,7 @@ namespace HotelAPI.Controllers
             return Ok(complaintDto);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("ComplaintDetail")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -48,6 +54,7 @@ namespace HotelAPI.Controllers
             return Ok(complaintDetail);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("UpdateComplaint")]
         public async Task<IActionResult> Update(int id, UpdateComplaintDto complaintDto)
         {
@@ -56,6 +63,7 @@ namespace HotelAPI.Controllers
             return Ok(complaint);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("DeleteComplaint")]
         public async Task<IActionResult> Delete(int id)
         {

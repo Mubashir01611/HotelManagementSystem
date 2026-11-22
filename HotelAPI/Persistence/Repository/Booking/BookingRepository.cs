@@ -17,15 +17,14 @@ namespace HotelAPI.Repository.Booking
         {
             _context = context;
          }
-        public async Task<IEnumerable<Bookings>> GetBookingsByUserNameAsync(string userName)
+        public async Task<IEnumerable<Bookings>> GetBookingsForUserAsync(int userId)
         {
             return await _context.Bookings
-                .Include(b => b.User) // Include user data if needed
-                .Include(b=> b.Room)
-                .Where(b => b.User.FullName == userName)
+                .Include(b => b.Room)
+                .Where(b => b.UserID == userId)
                 .ToListAsync();
         }
-        public async Task<Bookings?> GetBookingsByUserIdAsync(int bookingId)
+        public async Task<Bookings?> GetBookingWithDetailsAsync(int bookingId)
         {
             return await _context.Bookings
                 .Include(b => b.User) // Include user data if needed

@@ -6,6 +6,7 @@ using HotelAPI.IRepository.Base;
 using HotelAPI.IRepository.Room;
 using HotelAPI.IRepository.User;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,12 +33,14 @@ namespace HotelAPI.Controllers
         [HttpPost("AddReview")]
         public async Task<IActionResult> Add(CreateReviewsDto createReviewDto)
         {
+            createReviewDto.UserID = CurrentUserId;
 
           var command = new CreateReviewCommand(createReviewDto);
             var review = await _mediator.Send(command);
             return Ok(review);
         }
 
+        [AllowAnonymous]
         [HttpGet("GetAllReviews")]
         public async Task<IActionResult> GetAll()
         {
@@ -46,6 +49,7 @@ namespace HotelAPI.Controllers
             return Ok(reviewDto);
         }
 
+        [AllowAnonymous]
         [HttpPost("GetReviewById")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -54,6 +58,7 @@ namespace HotelAPI.Controllers
             return Ok(reviewDetail);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("UpdateReview")]
         public async Task<IActionResult> Update(int id,UpdateReviewDto updateReviewDto)
         {
@@ -62,6 +67,7 @@ namespace HotelAPI.Controllers
             return Ok(updatedReview);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("DeleteReview")]
         public async Task<IActionResult> Delete(int id)
         {

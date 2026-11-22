@@ -10,10 +10,12 @@ namespace Application.Features.BookingFeatures.Command
     public class CreateBookingCommand : IRequest<GetBookingDto>
     {
         public CreateBookingDto CreateBooking { get; }
+        public int UserId { get; }
 
-        public CreateBookingCommand(CreateBookingDto createBooking)
+        public CreateBookingCommand(CreateBookingDto createBooking, int userId)
         {
             CreateBooking = createBooking;
+            UserId = userId;
         }
 
         public class CreateBookingCommandHandler : IRequestHandler<CreateBookingCommand, GetBookingDto>
@@ -29,11 +31,8 @@ namespace Application.Features.BookingFeatures.Command
 
             public async Task<GetBookingDto> Handle(CreateBookingCommand request, CancellationToken cancellationToken)
             {
-                var newBooking = await _bookingService.AddBooking(request.CreateBooking);
-                if(newBooking != null)
-                {
-                    _backgroundJobService.EnqueueBookingConfirmationEmail(request.CreateBooking.BookingUid);
-                }
+                var newBooking = await _bookingService.AddBooking(request.CreateBooking, request.UserId);
+                _backgroundJobService.EnqueueBookingConfirmationEmail(newBooking.id);
                 return newBooking;
             }
         }

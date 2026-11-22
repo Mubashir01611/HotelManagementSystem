@@ -4,12 +4,14 @@ using AutoMapper;
 using HotelAPI.DTOs.Employee;
 using HotelAPI.IRepository.Base;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelAPI.Controllers
 {
 
+    [Authorize(Roles = "Admin")]
     public class EmployeeController : BaseController
     {
         private readonly IMediator _mediator;

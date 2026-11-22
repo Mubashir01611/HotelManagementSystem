@@ -18,6 +18,7 @@ namespace HotelAPI.Controllers
             
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("AddRoom")]
         public async Task<IActionResult> AddRoom(CreateRoomDto createRoomDto)
         {
@@ -46,7 +47,7 @@ namespace HotelAPI.Controllers
             return Ok(bookingDto);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPost("UpdateRoom")]
         public async Task<IActionResult> UpdateRoom(int id, UpdateRoomDto updateRoomDto)
         {
@@ -55,6 +56,7 @@ namespace HotelAPI.Controllers
             return Ok("Room updated Successfully");
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("DeleteRoom")]
         public async Task<IActionResult> Delete(int id)
         {

@@ -6,12 +6,14 @@ using HotelAPI.IRepository.Base;
 using HotelAPI.IRepository.Booking;
 using HotelAPI.Repository.Base;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelAPI.Controllers
 {
 
+    [Authorize(Roles = "Admin")]
     public class PaymentController : BaseController
     {
         private readonly IMediator _mediator;
@@ -44,7 +46,7 @@ namespace HotelAPI.Controllers
         {
             var query = new GetPaymentByIdQuery(id);
             
-            var paymentDetail = _mediator.Send(query);
+            var paymentDetail = await _mediator.Send(query);
             return Ok(paymentDetail);
         }
 
