@@ -41,9 +41,12 @@ namespace Persistence
             services.AddScoped<IReviewRepository, ReviewRepository>();
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
             services.AddScoped<IPaymentRepository, PaymentRepository>();
-
+                
             //AutoMapper
-            services.AddAutoMapper(typeof(ObjectMapper));
+            services.AddAutoMapper(config =>
+            {
+                config.AddProfile<ObjectMapper>();
+            });
 
             //Services
             services.AddScoped<IUserService, UserService>();
