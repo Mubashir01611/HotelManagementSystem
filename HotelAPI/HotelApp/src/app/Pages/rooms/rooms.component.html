@@ -21,13 +21,7 @@
             <div class="d-flex justify-content-between align-items-center">
               <div class="btn-group">
                 <!-- <button  type="button" class="btn btn-sm btn-outline-secondary">Detail</button> -->
-                <button [routerLink]="['/booking']"
-                 [queryParams]="{
-                          roomId: room.id,
-                            roomNumber: room.roomNumber,
-                            roomType: room.roomType,
-                            pricePerNight: room.pricePerNight
-                          }" 
+                <button (click)="bookNow(room)"
   type="button" class="btn btn-sm btn-outline-secondary">
                   Book Now
                 </button>

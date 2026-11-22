@@ -54,13 +54,27 @@ export class AuthServiceService {
   getUserRole(): string | null {
     const decodedToken = this.getDecodedToken();
     console.log('decoded tokern', decodedToken);
-return decodedToken['role'] 
-      || decodedToken['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] 
-      || null;  }
+    return decodedToken['role']
+      || decodedToken['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']
+      || null;
+  }
   isAdmin(): boolean {
     debugger
     const role = this.getUserRole();
     return role === "Admin";
+  }
+
+  getUserPayload(): any {
+    const token = localStorage.getItem('token');
+    if (token) {
+      try {
+        return JSON.parse(atob(token.split('.')[1]));
+      } catch (e) {
+        console.error('Error decoding token', e);
+        return null;
+      }
+    }
+    return null;
   }
 
   logout(): void {

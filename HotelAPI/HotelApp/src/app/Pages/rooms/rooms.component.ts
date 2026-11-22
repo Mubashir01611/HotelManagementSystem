@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AppserviceService } from '../_service/appservice.service';
 
 @Component({
@@ -19,7 +19,7 @@ export class RoomsComponent implements OnInit {
   loading = false;
   error = '';
 
-  constructor(private appservice: AppserviceService) { }
+  constructor(private appservice: AppserviceService, private router: Router) { }
 
   ngOnInit() {
     this.getAllRooms();
@@ -59,6 +59,19 @@ getRoomTypeName(room: any): string {
       error: err => {
         this.error = 'Failed to load rooms.';
         this.loading = false;
+      }
+    });
+  }
+
+  bookNow(room: any) {
+    this.router.navigate(['/booking'], {
+      state: {
+        room: {
+          id: room.id,
+          roomNumber: room.roomNumber,
+          roomType: room.roomType,
+          pricePerNight: room.pricePerNight
+        }
       }
     });
   }

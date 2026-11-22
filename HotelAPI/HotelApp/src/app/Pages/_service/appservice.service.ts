@@ -6,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class AppserviceService {
+  // TODO: Move to environment.ts
   private apiEndpoint = 'http://localhost:5263/api/';
 
   constructor(private http: HttpClient) { }
@@ -18,9 +19,8 @@ export class AppserviceService {
     return this.http.get<any[]>(this.apiEndpoint + 'Room/GetRooms');
   }
 
-  getBookingByName(name: string) {
-    debugger;
-    return this.http.get<any>('http://localhost:5263/api/Booking/GetBookingByName?name='+name);
+  getMyBookings() {
+    return this.http.get<any>(this.apiEndpoint + 'Booking/MyBookings');
   }
 
   updateBooking(bookingId: number, bookingObject: any) {
@@ -28,14 +28,12 @@ export class AppserviceService {
   }
 
   deleteBooking(bookingIntegerId: number) {
-    debugger;
     return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking/' + bookingIntegerId);
 
 //    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking?id='+bookingId);
   }
 
 bookingDetail (bookingID :number){
-  debugger;
 return this.http.get<any>(this.apiEndpoint + 'Booking/BookingDetail/'+bookingID);
 }
 

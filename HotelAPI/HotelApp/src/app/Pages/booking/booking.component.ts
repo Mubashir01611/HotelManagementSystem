@@ -46,13 +46,22 @@ export class BookingComponent {
       this.bookingModel.email = payload.email || '';
     }
 
-    // Get room info from query params
-    this.route.queryParams.subscribe(params => {
-      this.selectedRoomId = +params['roomId'] || 0; 
-      this.roomNumber = params['roomNumber'] || '';
-      this.bookingModel.roomType = params['roomType'] || '';
-      this.pricePerNight = +params['pricePerNight'] || 0;
-    });
+    // Get room info from navigation state
+    const state = window.history.state;
+    if (state && state.room) {
+      this.selectedRoomId = state.room.id;
+      this.roomNumber = state.room.roomNumber;
+      this.bookingModel.roomType = state.room.roomType;
+      this.pricePerNight = state.room.pricePerNight;
+    } else {
+      // Fallback to query params if state is not available (e.g. on direct navigation)
+      this.route.queryParams.subscribe(params => {
+        this.selectedRoomId = +params['roomId'] || 0;
+        this.roomNumber = params['roomNumber'] || '';
+        this.bookingModel.roomType = params['roomType'] || '';
+        this.pricePerNight = +params['pricePerNight'] || 0;
+      });
+    }
     this.loading = false;
   }
 
@@ -129,8 +138,8 @@ export class BookingComponent {
       error: (error: any) => {
         this.loading = false;
         this.bookingSuccess = false;
-        if (error?.error?.message) {
-          this.dateError = error.error.message;
+        if (error?.error?.detail || error?.error?.message) {
+          this.dateError = error.error.detail || error.error.message;
         } else if (error?.status === 409) {
           this.dateError = 'Room is already booked for the selected dates.';
         } else {
