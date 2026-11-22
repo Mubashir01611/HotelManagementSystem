@@ -10,8 +10,6 @@ export const adminGuard: CanActivateFn = (route, state) => {
     router.navigate(['/login']);
     return false;
   }
-  debugger;
-  
   if (!authService.isAdmin()) {
     router.navigate(['/home']);
     return false;

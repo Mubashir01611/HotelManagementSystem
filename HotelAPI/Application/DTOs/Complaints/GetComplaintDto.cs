@@ -5,7 +5,8 @@ namespace HotelAPI.DTOs.Complaints
 {
     public class GetComplaintDto
     { 
-        public int UserID { get; set; }  
+        public int ComplaintID { get; set; }
+        public int UserID { get; set; }
         public int? BookingID { get; set; } 
         public string ComplaintText { get; set; } 
         public ComplaintStatus Status { get; set; } 

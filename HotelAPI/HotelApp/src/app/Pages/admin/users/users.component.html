@@ -1,1 +1,32 @@
-<p>users works!</p>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h3 class="mb-0">Users</h3>
+  <input type="search" class="form-control form-control-sm" style="max-width: 16rem"
+         placeholder="Search name or email" aria-label="Search name or email" [(ngModel)]="search" />
+</div>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+<div *ngIf="loading" class="text-muted">Loading…</div>
+
+<div class="table-responsive" *ngIf="!loading">
+  <table class="table table-hover align-middle bg-body">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of visible">
+        <td class="text-capitalize">{{ u.fullName }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.phoneNumber }}</td>
+        <td><span class="badge" [ngClass]="u.role === 0 ? 'text-bg-dark' : 'text-bg-light border'">{{ roleNames[u.role] }}</span></td>
+        <td class="text-nowrap">{{ u.createdAt | date: 'mediumDate' }}</td>
+        <td class="text-end">
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(u)"
+                  [disabled]="u.id === currentUserId" [title]="u.id === currentUserId ? 'You cannot delete yourself' : ''">
+            Delete
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="visible.length === 0"><td colspan="6" class="text-muted">No users match.</td></tr>
+    </tbody>
+  </table>
+</div>

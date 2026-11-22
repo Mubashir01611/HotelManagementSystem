@@ -1,14 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faBed, faCalendarCheck, faCommentDots, faGauge, faUsers } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [
-    RouterModule
-  ],
+  imports: [CommonModule, RouterModule, FontAwesomeModule],
+  host: { style: 'display: contents' },
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })
 export class SidebarComponent {
+  @Output() navigated = new EventEmitter<void>();
 
+  links = [
+    { label: 'Overview', path: '/admin', icon: faGauge, exact: true },
+    { label: 'Rooms', path: '/admin/hotel-rooms', icon: faBed, exact: false },
+    { label: 'Bookings', path: '/admin/booking-record', icon: faCalendarCheck, exact: false },
+    { label: 'Complaints', path: '/admin/complaints', icon: faCommentDots, exact: false },
+    { label: 'Users', path: '/admin/users', icon: faUsers, exact: false },
+  ];
 }

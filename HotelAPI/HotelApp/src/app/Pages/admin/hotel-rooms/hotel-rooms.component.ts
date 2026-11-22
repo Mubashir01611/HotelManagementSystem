@@ -1,11 +1,82 @@
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AdminRoom, AdminService, apiError, RoomStatus, roomTypeNames } from '../../_service/admin.service';
+
+type RoomForm = Omit<AdminRoom, 'id'> & { id: number | null };
 
 @Component({
   selector: 'app-hotel-rooms',
-  imports: [],
+  imports: [CommonModule, FormsModule],
   templateUrl: './hotel-rooms.component.html',
   styleUrl: './hotel-rooms.component.css'
 })
-export class HotelRoomsComponent {
+export class HotelRoomsComponent implements OnInit {
+  rooms: AdminRoom[] = [];
+  loading = true;
+  saving = false;
+  error = '';
+  form: RoomForm | null = null;
+  roomTypeNames = roomTypeNames;
+  RoomStatus = RoomStatus;
 
+  constructor(private admin: AdminService) { }
+
+  ngOnInit() {
+    this.load();
+  }
+
+  load() {
+    this.loading = true;
+    this.admin.getRooms().subscribe({
+      next: rooms => {
+        this.rooms = rooms.sort((a, b) => a.roomNumber.localeCompare(b.roomNumber, undefined, { numeric: true }));
+        this.loading = false;
+      },
+      error: err => { this.error = apiError(err, 'Could not load rooms.'); this.loading = false; }
+    });
+  }
+
+  startAdd() {
+    this.error = '';
+    this.form = { id: null, roomNumber: '', roomType: 0, pricePerNight: 0, status: RoomStatus.Available, roomDetails: '' };
+  }
+
+  startEdit(room: AdminRoom) {
+    this.error = '';
+    this.form = { ...room };
+  }
+
+  save() {
+    if (!this.form) return;
+    const form = this.form;
+    if (!form.roomNumber.trim() || form.pricePerNight <= 0) {
+      this.error = 'Room number and a price above zero are required.';
+      return;
+    }
+    this.saving = true;
+    const request = form.id === null
+      ? this.admin.addRoom({ ...form, roomType: +form.roomType, status: +form.status })
+      : this.admin.updateRoom({ ...form, id: form.id, roomType: +form.roomType, status: +form.status });
+    request.subscribe({
+      next: () => { this.saving = false; this.form = null; this.load(); },
+      error: err => { this.saving = false; this.error = apiError(err, 'Could not save the room.'); }
+    });
+  }
+
+  toggleMaintenance(room: AdminRoom) {
+    const status = room.status === RoomStatus.UnderMaintenance ? RoomStatus.Available : RoomStatus.UnderMaintenance;
+    this.admin.updateRoom({ ...room, status }).subscribe({
+      next: () => room.status = status,
+      error: err => this.error = apiError(err, 'Could not change the room status.')
+    });
+  }
+
+  remove(room: AdminRoom) {
+    if (!confirm(`Delete room ${room.roomNumber}? This cannot be undone.`)) return;
+    this.admin.deleteRoom(room.id).subscribe({
+      next: () => this.rooms = this.rooms.filter(r => r.id !== room.id),
+      error: err => this.error = apiError(err, 'Could not delete the room.')
+    });
+  }
 }

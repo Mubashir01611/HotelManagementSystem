@@ -3,6 +3,7 @@ import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
+import { AuthServiceService } from '../_service/auth-service.service';
 
 @Component({
   selector: 'app-navbar',
@@ -16,9 +17,11 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class NavbarComponent implements OnInit {
   isLoggedIn = false;
+  isAdmin = false;
 
   constructor(
     private router: Router,
+    private auth: AuthServiceService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 
@@ -26,6 +29,7 @@ export class NavbarComponent implements OnInit {
      if (isPlatformBrowser(this.platformId)) {
     const token = localStorage.getItem('token');
     this.isLoggedIn = !!token && token !== 'null' && token !== 'undefined' && token.trim() !== '';
+    this.isAdmin = this.isLoggedIn && this.auth.isAdmin();
   }
   }
 

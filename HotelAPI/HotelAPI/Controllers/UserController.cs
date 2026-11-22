@@ -65,6 +65,7 @@ namespace HotelAPI.Controllers
         [HttpDelete("DeleteUser")]
         public async Task<IActionResult> Delete(int id)
         {
+            if (id == CurrentUserId) return BadRequest("You cannot delete your own account.");
             await _mediator.Send(new DeleteUserCommand { Id = id });
             return Ok("User Deleted Successfully");
         }

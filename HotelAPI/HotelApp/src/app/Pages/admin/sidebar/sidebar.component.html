@@ -1,61 +1,18 @@
-            <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-        <!--begin::Sidebar Brand-->
-        <div class="sidebar-brand">
-          <!--begin::Brand Link-->
-         
-        <span class="brand-text fw-light">Admin Dashboard</span>
-          <!--end::Brand Link-->
-        </div>
-        <!--end::Sidebar Brand-->
-        <!--begin::Sidebar Wrapper-->
-        <div class="sidebar-wrapper">
-          <nav class="mt-2">
-            <!--begin::Sidebar Menu-->
-            <ul
-              class="nav sidebar-menu flex-column"
-              data-lte-toggle="treeview"
-              role="navigation"
-              aria-label="Main navigation"
-              data-accordion="false"
-              id="navigation"
-            >
-            
-              <li class="nav-item">
-                <a [routerLink]="'./hotel-rooms'" class="nav-link">
-                    <p>Rooms</p>
-                    <i class="nav-icon bi bi-palette"></i>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a [routerLink]="'./hotel-rooms'" class="nav-link">
-                    <p>Bookings</p>
-                    <i class="nav-icon bi bi-palette"></i>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a [routerLink]="'./hotel-rooms'" class="nav-link">
-                    <p>Complaints</p>
-                    <i class="nav-icon bi bi-palette"></i>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a [routerLink]="'./hotel-rooms'" class="nav-link">
-                    <p>Users</p>
-                    <i class="nav-icon bi bi-palette"></i>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a [routerLink]="'./hotel-rooms'" class="nav-link">
-                    <p>Rooms</p>
-                    <i class="nav-icon bi bi-palette"></i>
-                </a>
-              </li>
-
-              
-            </ul>
-            <!--end::Sidebar Menu-->
-          </nav>
-        </div>
-        <!--end::Sidebar Wrapper-->
-      </aside>
-      <!--end::Sidebar-->
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+  <div class="sidebar-brand">
+    <span class="brand-text fw-light">Admin Dashboard</span>
+  </div>
+  <div class="sidebar-wrapper">
+    <nav class="mt-2" aria-label="Admin navigation">
+      <ul class="nav sidebar-menu flex-column" role="navigation">
+        <li class="nav-item" *ngFor="let link of links">
+          <a class="nav-link" [routerLink]="link.path" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: link.exact }" (click)="navigated.emit()">
+            <fa-icon class="nav-icon" [icon]="link.icon"></fa-icon>
+            <p>{{ link.label }}</p>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</aside>

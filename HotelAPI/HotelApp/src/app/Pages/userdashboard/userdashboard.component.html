@@ -23,11 +23,14 @@
         <td>{{ booking.checkInDate | date:'mediumDate' }}</td>
         <td>{{ booking.checkOutDate | date:'mediumDate' }}</td>
         <td>{{ booking.totalAmount | currency:'PKR ' }}</td>
-        <td>{{ booking.status === 1 ? 'Confirmed' : 'Pending' }}</td>
+        <td>{{ statusNames[booking.status] }}</td>
         <td>{{ booking.createdAt | date:'short' }}</td>
         <td>
-          <fa-icon [icon]="edit" (click)="BookingDetail(booking.bookingIntegerId)"></fa-icon> |
-          <fa-icon [icon]="trash" (click)="DeleteMyBooking(booking.bookingIntegerId)"></fa-icon>
+          <ng-container *ngIf="booking.status === 0; else locked">
+            <fa-icon [icon]="edit" (click)="BookingDetail(booking.bookingIntegerId)"></fa-icon> |
+            <fa-icon [icon]="trash" (click)="DeleteMyBooking(booking.bookingIntegerId)"></fa-icon>
+          </ng-container>
+          <ng-template #locked><span class="text-muted small">Contact the hotel to change</span></ng-template>
         </td>
       </tr>
     </tbody>

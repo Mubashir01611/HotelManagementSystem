@@ -53,13 +53,11 @@ export class AuthServiceService {
 
   getUserRole(): string | null {
     const decodedToken = this.getDecodedToken();
-    console.log('decoded tokern', decodedToken);
-    return decodedToken['role']
-      || decodedToken['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']
+    return decodedToken?.['role']
+      || decodedToken?.['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']
       || null;
   }
   isAdmin(): boolean {
-    debugger
     const role = this.getUserRole();
     return role === "Admin";
   }

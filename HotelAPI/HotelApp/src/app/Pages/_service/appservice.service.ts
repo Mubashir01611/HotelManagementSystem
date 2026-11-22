@@ -32,7 +32,7 @@ export class AppserviceService {
   }
 
   deleteBooking(bookingIntegerId: number) {
-    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking/' + bookingIntegerId);
+    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking/' + bookingIntegerId, { responseType: 'text' });
 
 //    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking?id='+bookingId);
   }

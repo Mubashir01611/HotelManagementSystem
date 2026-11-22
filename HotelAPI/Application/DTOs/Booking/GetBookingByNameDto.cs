@@ -15,7 +15,7 @@ namespace Application.DTOs.Booking
 
         public int UserID { get; set; }
         public int RoomID { get; set; }
-        public int RoomNumber { get; set; }
+        public string RoomNumber { get; set; }
         public decimal PricePerNight { get; set; }
 
         public RoomType RoomType { get; set; } // Example: Single, Double, Suite

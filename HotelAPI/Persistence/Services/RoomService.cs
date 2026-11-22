@@ -101,8 +101,15 @@ namespace Persistence.Services
          public async Task DeleteRoom(int id)
         {
             var room = await _roomRepository.GetByIdAsync(id);
-            if (room == null)  throw new Exception("Room with this id is not Found");
-             await  _roomRepository.DeleteAsync(room);
+            if (room == null) throw new NotFoundException("Room with this id is not Found");
+            try
+            {
+                await _roomRepository.DeleteAsync(room);
+            }
+            catch (ApplicationException)
+            {
+                throw new ConflictException("This room has bookings and cannot be deleted. Set it under maintenance instead.");
+            }
         }
 
     }

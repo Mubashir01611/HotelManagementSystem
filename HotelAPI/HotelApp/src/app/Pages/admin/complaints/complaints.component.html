@@ -1,1 +1,30 @@
-<p>complaints works!</p>
+<h3 class="mb-3">Complaints</h3>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+<div *ngIf="loading" class="text-muted">Loading…</div>
+
+<div class="table-responsive" *ngIf="!loading">
+  <table class="table align-middle bg-body">
+    <thead>
+      <tr><th>Received</th><th>Complaint</th><th>Booking</th><th>Guest ID</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of complaints">
+        <td class="text-nowrap">{{ c.createdAt | date: 'mediumDate' }}</td>
+        <td style="min-width: 16rem">{{ c.complaintText }}</td>
+        <td>#{{ c.bookingID }}</td>
+        <td>{{ c.userID }}</td>
+        <td style="min-width: 9rem">
+          <select #statusSelect class="form-select form-select-sm" [attr.aria-label]="'Status of complaint ' + c.complaintID"
+                  (change)="changeStatus(c, +statusSelect.value, statusSelect)">
+            <option *ngFor="let s of statuses" [value]="s" [selected]="s === c.status">{{ statusNames[s] }}</option>
+          </select>
+        </td>
+        <td class="text-end">
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(c)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="complaints.length === 0"><td colspan="6" class="text-muted">No complaints.</td></tr>
+    </tbody>
+  </table>
+</div>

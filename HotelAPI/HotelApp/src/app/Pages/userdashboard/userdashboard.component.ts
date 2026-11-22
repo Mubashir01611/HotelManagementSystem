@@ -8,6 +8,7 @@ import { faTrash, faEdit } from '@fortawesome/free-solid-svg-icons';
 import { LoaderService } from '../_service/loader.service';
 import { BookingHelperService } from '../_service/bookin-helper-service.service';
 import { AuthServiceService } from '../_service/auth-service.service';
+import { bookingStatusNames } from '../_service/admin.service';
 
 @Component({
   imports: [
@@ -35,6 +36,7 @@ export class UserdashboardComponent implements OnInit {
     2: 'Suite'
   };
 
+  statusNames = bookingStatusNames;
   trash = faTrash;
   edit = faEdit;
   isLoading: boolean = false;

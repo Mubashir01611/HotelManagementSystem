@@ -44,7 +44,9 @@ export class LoginComponent {
         if (response) {
           localStorage.setItem('token', response.token);
         }
-        this.router.navigate(['/home']);
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        const fallback = this.authenticationService.isAdmin() ? '/admin' : '/home';
+        this.router.navigateByUrl(returnUrl?.startsWith('/') ? returnUrl : fallback);
         
         this.loading = false;
       },

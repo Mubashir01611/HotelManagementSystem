@@ -1,5 +1,6 @@
 ﻿using Application.Features.BookingFeatures.Command;
 using Application.Features.BookingFeatures.Query;
+using Application.DTOs.Booking;
 using HotelAPI.DTOs.Booking;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -52,6 +53,14 @@ namespace HotelAPI.Controllers
         {
             var command = new UpdateBookingCommand(updateBookingDto, updateBookingId, CurrentUserId, IsAdmin);
             var booking = await _mediator.Send(command);
+            return Ok(booking);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("UpdateStatus/{bookingId}")]
+        public async Task<IActionResult> UpdateStatus(int bookingId, UpdateBookingStatusDto dto)
+        {
+            var booking = await _mediator.Send(new UpdateBookingStatusCommand(bookingId, dto.Status));
             return Ok(booking);
         }
 

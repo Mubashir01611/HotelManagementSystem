@@ -74,7 +74,7 @@ namespace Persistence.Services
 
               return   users.Select(user => new GetUserDto
             {
-               // Id = user.UserID,
+                Id = user.UserID,
                 FullName = user.FullName,
                 PhoneNumber = user.PhoneNumber,
                 Role = user.Role,
@@ -110,8 +110,15 @@ namespace Persistence.Services
         public async Task DeleteUser(int id)
         {
             var user = await _userRepository.GetByIdAsync(id);
-            if (user == null) throw new Exception("User not found");
-              await _userRepository.DeleteAsync(user);
+            if (user == null) throw new NotFoundException("User not found");
+            try
+            {
+                await _userRepository.DeleteAsync(user);
+            }
+            catch (ApplicationException)
+            {
+                throw new ConflictException("This user has bookings, complaints or reviews and cannot be deleted.");
+            }
             
         }
     }

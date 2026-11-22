@@ -51,10 +51,27 @@ namespace Persistence.Services
             return ToDto(booking);
         }
 
-        public async Task<IEnumerable<GetBookingDto>> GetAllBookings()
+        public async Task<IEnumerable<AdminBookingDto>> GetAllBookings()
         {
-            var bookings = await _bookingRepository.GetAllAsync();
-            return bookings.Select(ToDto).ToList();
+            var bookings = await _bookingRepository.GetAllWithDetailsAsync();
+            return bookings.Select(ToAdminDto).ToList();
+        }
+
+        public async Task<AdminBookingDto> UpdateBookingStatus(int id, BookingStatus status)
+        {
+            if (!System.Enum.IsDefined(status))
+                throw new BadRequestException("Unknown booking status.");
+
+            var booking = await _bookingRepository.GetBookingWithDetailsAsync(id)
+                ?? throw new NotFoundException($"Booking {id} not found.");
+
+            booking.Status = status;
+            if (status == BookingStatus.Cancelled)
+                await _bookingRepository.UpdateAsync(booking);
+            else if (!await _bookingRepository.SaveIfRoomFreeAsync(booking))
+                throw new ConflictException("Another booking now holds this room for these dates.");
+
+            return ToAdminDto(booking);
         }
 
         public async Task<GetBookingByNameDto> GetBookingById(int bookingId, int requesterId, bool requesterIsAdmin)
@@ -133,13 +150,29 @@ namespace Persistence.Services
             CreatedAt = booking.CreatedAt
         };
 
+        private static AdminBookingDto ToAdminDto(Bookings booking) => new()
+        {
+            BookingIntegerId = booking.BookingID,
+            UserID = booking.UserID,
+            GuestName = booking.User.FullName,
+            GuestEmail = booking.User.Email,
+            RoomID = booking.RoomID,
+            RoomNumber = booking.Room.RoomNumber,
+            RoomType = booking.Room.RoomType,
+            CheckInDate = booking.CheckInDate,
+            CheckOutDate = booking.CheckOutDate,
+            Status = booking.Status,
+            TotalAmount = booking.TotalAmount,
+            CreatedAt = booking.CreatedAt
+        };
+
         private static GetBookingByNameDto ToDetailDto(Bookings booking) => new()
         {
             id = booking.BookingUid,
             bookingIntegerId = booking.BookingID,
             UserID = booking.UserID,
             RoomID = booking.RoomID,
-            RoomNumber = Convert.ToInt32(booking.Room.RoomNumber),
+            RoomNumber = booking.Room.RoomNumber,
             PricePerNight = booking.Room.PricePerNight,
             RoomType = booking.Room.RoomType,
             CheckInDate = booking.CheckInDate,

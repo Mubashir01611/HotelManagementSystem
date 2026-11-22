@@ -1,15 +1,32 @@
-<div class="layout-fixed sidebar-expand-lg sidebar-open bg-body-tertiary">
-    <div class="app-wrapper">
+<h3 class="mb-4">Overview</h3>
 
-        <app-header></app-header>
+<div *ngIf="loading" class="text-muted">Loading…</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
 
-        <div class="admin-body">
-            <app-sidebar></app-sidebar>
-
-            <main class="admin-content">
-                <!-- Yahan admin pages load honge -->
-                <router-outlet></router-outlet>
-            </main>
+<ng-container *ngIf="!loading && !error">
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4" *ngFor="let stat of stats">
+      <a class="card h-100 text-decoration-none" [routerLink]="stat.link">
+        <div class="card-body">
+          <div class="text-muted small">{{ stat.label }}</div>
+          <div class="fs-3 fw-semibold text-body">{{ stat.value }}</div>
         </div>
+      </a>
     </div>
-</div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6" *ngFor="let group of [{ title: 'Arriving today', items: arrivals }, { title: 'Departing today', items: departures }]">
+      <div class="card h-100">
+        <div class="card-header fw-semibold">{{ group.title }}</div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between" *ngFor="let b of group.items">
+            <span>{{ b.guestName }} · Room {{ b.roomNumber }}</span>
+            <span class="text-muted">{{ statusNames[b.status] }}</span>
+          </li>
+          <li class="list-group-item text-muted" *ngIf="group.items.length === 0">Nobody today.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</ng-container>
