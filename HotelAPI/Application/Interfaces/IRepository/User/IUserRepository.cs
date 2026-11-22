@@ -1,4 +1,4 @@
-﻿using HotelAPI.IRepository.Base; 
+﻿using HotelAPI.IRepository.Base;
 
 namespace HotelAPI.IRepository.User
 {
@@ -7,5 +7,7 @@ namespace HotelAPI.IRepository.User
         Task<bool> UserExists(string username);
         Task<Users> GetbyName(string fullName);
         Task<Users> GetbyEmail(string fullEmail);
+        Task<IEnumerable<Users>> GetAllIncludingDeletedAsync();
+        Task<Users?> GetByIdIncludingDeletedAsync(int id);
     }
 }

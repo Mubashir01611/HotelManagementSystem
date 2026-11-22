@@ -68,9 +68,11 @@ namespace Persistence.Services
             };
         }
 
-        public async Task<IEnumerable<GetUserDto>> GetAllUsers()
+        public async Task<IEnumerable<GetUserDto>> GetAllUsers(bool includeDeleted)
         {
-            var users = await _userRepository.GetAllAsync();
+            var users = includeDeleted
+                ? await _userRepository.GetAllIncludingDeletedAsync()
+                : await _userRepository.GetAllAsync();
 
               return   users.Select(user => new GetUserDto
             {
@@ -80,6 +82,8 @@ namespace Persistence.Services
                 Role = user.Role,
                 Email = user.Email,
                 CreatedAt = user.CreatedAt,
+                IsDeleted = user.IsDeleted,
+                DeletedAt = user.DeletedAt,
             });
 
         }
@@ -111,15 +115,25 @@ namespace Persistence.Services
         {
             var user = await _userRepository.GetByIdAsync(id);
             if (user == null) throw new NotFoundException("User not found");
-            try
-            {
-                await _userRepository.DeleteAsync(user);
-            }
-            catch (ApplicationException)
-            {
-                throw new ConflictException("This user has bookings, complaints or reviews and cannot be deleted.");
-            }
-            
+
+            user.IsDeleted = true;
+            user.DeletedAt = DateTime.UtcNow;
+            await _userRepository.UpdateAsync(user);
+        }
+
+        public async Task RestoreUser(int id)
+        {
+            var user = await _userRepository.GetByIdIncludingDeletedAsync(id)
+                ?? throw new NotFoundException("User not found");
+            if (!user.IsDeleted) return;
+
+            // Login looks users up by name, so a restored user must not clash with an active one.
+            if (await _userRepository.UserExists(user.FullName))
+                throw new ConflictException($"An active user named '{user.FullName}' already exists. Rename or delete that account first.");
+
+            user.IsDeleted = false;
+            user.DeletedAt = null;
+            await _userRepository.UpdateAsync(user);
         }
     }
 }

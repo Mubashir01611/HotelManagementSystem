@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Application.Interfaces.IServices;
+﻿using Application.Interfaces.IServices;
 using HotelAPI.DTOs.User;
 using MediatR;
 
@@ -11,6 +6,8 @@ namespace Application.Features.UserFeatures.Query
 {
     public class GetAllUsersQuery : IRequest<IEnumerable<GetUserDto>>
     {
+        public bool IncludeDeleted { get; init; }
+
         public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, IEnumerable<GetUserDto>>
         {
             private readonly IUserService _userService;
@@ -20,9 +17,8 @@ namespace Application.Features.UserFeatures.Query
             }
             public async Task<IEnumerable<GetUserDto>> Handle(GetAllUsersQuery request, CancellationToken cancellationToken)
             {
-                return await _userService.GetAllUsers();
+                return await _userService.GetAllUsers(request.IncludeDeleted);
             }
         }
-
     }
 }

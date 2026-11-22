@@ -28,6 +28,7 @@ namespace HotelAPI.Repository.Booking
         public async Task<IEnumerable<Bookings>> GetAllWithDetailsAsync()
         {
             return await _context.Bookings
+                .IgnoreQueryFilters()
                 .Include(b => b.User)
                 .Include(b => b.Room)
                 .OrderByDescending(b => b.CheckInDate)
@@ -36,7 +37,8 @@ namespace HotelAPI.Repository.Booking
         public async Task<Bookings?> GetBookingWithDetailsAsync(int bookingId)
         {
             return await _context.Bookings
-                .Include(b => b.User) // Include user data if needed
+                .IgnoreQueryFilters()
+                .Include(b => b.User)
                 .Include(b => b.Room)
                 .SingleOrDefaultAsync(b => b.BookingID == bookingId);
         }

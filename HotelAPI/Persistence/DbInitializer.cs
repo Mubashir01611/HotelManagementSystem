@@ -15,7 +15,8 @@ namespace Persistence
             // Ensure database is created and migrated
             await context.Database.MigrateAsync();
 
-            var adminExists = await userRepository.UserExists("Hotel Admin");
+            // Include soft-deleted rows so a deleted seed admin is not silently re-created as a duplicate.
+            var adminExists = await context.Users.IgnoreQueryFilters().AnyAsync(u => u.FullName == "Hotel Admin");
             if (adminExists)
                 return;
 

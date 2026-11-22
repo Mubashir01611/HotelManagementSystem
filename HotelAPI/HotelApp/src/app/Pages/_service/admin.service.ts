@@ -24,6 +24,7 @@ export interface AdminBooking {
   userID: number;
   guestName: string;
   guestEmail: string;
+  guestDeleted: boolean;
   roomID: number;
   roomNumber: string;
   roomType: number;
@@ -41,6 +42,8 @@ export interface AdminUser {
   role: number;
   phoneNumber: string;
   createdAt: string;
+  isDeleted: boolean;
+  deletedAt: string | null;
 }
 
 export interface AdminComplaint {
@@ -73,8 +76,11 @@ export class AdminService {
     return this.http.put<AdminBooking>(this.api + 'Booking/UpdateStatus/' + id, { status });
   }
 
-  getUsers() { return values<AdminUser>(this.http.get(this.api + 'User/GetUsers')); }
+  getUsers(includeDeleted = false) {
+    return values<AdminUser>(this.http.get(this.api + 'User/GetUsers', { params: { includeDeleted } }));
+  }
   deleteUser(id: number) { return this.http.delete(this.api + 'User/DeleteUser', { params: { id }, responseType: 'text' }); }
+  restoreUser(id: number) { return this.http.put(this.api + 'User/RestoreUser', null, { params: { id }, responseType: 'text' }); }
 
   getComplaints() { return values<AdminComplaint>(this.http.get(this.api + 'Complaint/GetComplaint')); }
   updateComplaint(c: AdminComplaint) {

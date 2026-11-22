@@ -7,9 +7,10 @@ namespace Application.Interfaces.IServices
     {
         Task<GetUserDto> AddUser(CreateUserDto userDto);
         Task<GetUserDto> Login(LoginDto loginDto);
-        Task<IEnumerable<GetUserDto>> GetAllUsers();
+        Task<IEnumerable<GetUserDto>> GetAllUsers(bool includeDeleted);
         Task<GetUserDto> GetUserById(int id);
         Task<GetUserDto> UpdateUser(int id, UpdateUserDto userDto);
         Task DeleteUser(int id);
+        Task RestoreUser(int id);
     }
 }

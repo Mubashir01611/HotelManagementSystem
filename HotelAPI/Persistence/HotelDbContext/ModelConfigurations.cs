@@ -8,6 +8,10 @@ namespace HotelAPI.DBC
     {
         public static void Configure(this ModelBuilder modelBuilder)
         {
+            // Hides soft-deleted users from every query. Queries that read booking/complaint history
+            // with the guest included must call IgnoreQueryFilters(), or those rows disappear too.
+            modelBuilder.Entity<Users>().HasQueryFilter(u => !u.IsDeleted);
+
             modelBuilder.Entity<Users>()
                 .HasMany(x => x.Bookings)
                 .WithOne(x => x.User)

@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Security.Claims;
+using System.Text;
 using Hangfire;
 using HotelAPI.DBC;
 using HotelAPI.Extensions;
@@ -23,6 +24,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenKey))
+        };
+        // Tokens stay valid for hours, so reject them as soon as their user is soft-deleted.
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = async context =>
+            {
+                var users = context.HttpContext.RequestServices.GetRequiredService<IUserRepository>();
+                var id = context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (!int.TryParse(id, out var userId) || await users.GetByIdAsync(userId) == null)
+                    context.Fail("User no longer exists.");
+            }
         };
     });
 builder.Services.AddAuthorization(options =>

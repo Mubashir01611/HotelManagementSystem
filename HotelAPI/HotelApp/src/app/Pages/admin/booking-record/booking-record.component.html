@@ -27,7 +27,10 @@
       <tr *ngFor="let b of visible">
         <td class="text-muted">{{ b.bookingIntegerId }}</td>
         <td>
-          <div>{{ b.guestName }}</div>
+          <div>
+            {{ b.guestName }}
+            <span *ngIf="b.guestDeleted" class="badge text-bg-secondary ms-1">Deleted user</span>
+          </div>
           <div class="small text-muted">{{ b.guestEmail }}</div>
         </td>
         <td>{{ b.roomNumber }} <span class="small text-muted">{{ roomTypeNames[b.roomType] }}</span></td>

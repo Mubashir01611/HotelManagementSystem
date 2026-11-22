@@ -13,5 +13,7 @@ namespace HotelAPI.DTOs.User
         public string Token { get; set; }
 
         public DateTime CreatedAt { get; set; }
+        public bool IsDeleted { get; set; }
+        public DateTime? DeletedAt { get; set; }
     }
 }

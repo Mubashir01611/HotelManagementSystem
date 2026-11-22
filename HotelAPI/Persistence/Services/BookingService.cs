@@ -156,6 +156,7 @@ namespace Persistence.Services
             UserID = booking.UserID,
             GuestName = booking.User.FullName,
             GuestEmail = booking.User.Email,
+            GuestDeleted = booking.User.IsDeleted,
             RoomID = booking.RoomID,
             RoomNumber = booking.Room.RoomNumber,
             RoomType = booking.Room.RoomType,

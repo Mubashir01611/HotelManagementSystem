@@ -36,9 +36,9 @@ namespace HotelAPI.Controllers
         }
         [Authorize(Roles ="Admin")]
         [HttpGet("GetUsers")]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> Get([FromQuery] bool includeDeleted = false)
         {
-            var query = new GetAllUsersQuery();
+            var query = new GetAllUsersQuery { IncludeDeleted = includeDeleted };
             var users = await _mediator.Send(query);
             return Ok(users);
         }
@@ -68,6 +68,14 @@ namespace HotelAPI.Controllers
             if (id == CurrentUserId) return BadRequest("You cannot delete your own account.");
             await _mediator.Send(new DeleteUserCommand { Id = id });
             return Ok("User Deleted Successfully");
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("RestoreUser")]
+        public async Task<IActionResult> Restore(int id)
+        {
+            await _mediator.Send(new RestoreUserCommand { Id = id });
+            return Ok("User restored");
         }
     }
 }

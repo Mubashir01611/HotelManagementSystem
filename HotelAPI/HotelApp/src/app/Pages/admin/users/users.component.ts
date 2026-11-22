@@ -15,6 +15,7 @@ export class UsersComponent implements OnInit {
   loading = true;
   error = '';
   search = '';
+  showDeleted = false;
   currentUserId: number;
   roleNames = ['Admin', 'Receptionist', 'Customer'];
 
@@ -23,7 +24,12 @@ export class UsersComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.admin.getUsers().subscribe({
+    this.load();
+  }
+
+  load() {
+    this.loading = true;
+    this.admin.getUsers(this.showDeleted).subscribe({
       next: users => {
         this.users = users.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
         this.loading = false;
@@ -40,10 +46,19 @@ export class UsersComponent implements OnInit {
   }
 
   remove(user: AdminUser) {
-    if (!confirm(`Delete ${user.fullName}? This cannot be undone.`)) return;
+    if (!confirm(`Delete ${user.fullName}? They will no longer be able to log in. Their booking history is kept and you can restore them later.`)) return;
+    this.error = '';
     this.admin.deleteUser(user.id).subscribe({
-      next: () => this.users = this.users.filter(u => u.id !== user.id),
+      next: () => this.load(),
       error: err => this.error = apiError(err, 'Could not delete the user.')
+    });
+  }
+
+  restore(user: AdminUser) {
+    this.error = '';
+    this.admin.restoreUser(user.id).subscribe({
+      next: () => this.load(),
+      error: err => this.error = apiError(err, 'Could not restore the user.')
     });
   }
 }

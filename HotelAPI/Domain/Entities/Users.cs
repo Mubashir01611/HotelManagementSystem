@@ -28,6 +28,10 @@ public class Users
 
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 
+    // Soft delete: the row is kept so bookings, complaints and revenue history stay intact.
+    public bool IsDeleted { get; set; }
+    public DateTime? DeletedAt { get; set; }
+
     // Navigation Property: A user can have multiple bookings, complaints and single review
     public ICollection<Bookings> Bookings { get; set; }
     public ICollection<Complaints> Complaints { get; set; }

@@ -29,5 +29,15 @@ namespace HotelAPI.Repository.User
         {
             return await _context.Users.SingleOrDefaultAsync(x => x.Email.ToLower() == fullEmail.ToLower());
         }
+
+        public async Task<IEnumerable<Users>> GetAllIncludingDeletedAsync()
+        {
+            return await _context.Users.IgnoreQueryFilters().ToListAsync();
+        }
+
+        public async Task<Users?> GetByIdIncludingDeletedAsync(int id)
+        {
+            return await _context.Users.IgnoreQueryFilters().SingleOrDefaultAsync(u => u.UserID == id);
+        }
     }
 }
