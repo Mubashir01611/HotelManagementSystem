@@ -53,6 +53,11 @@ export class BookingComponent {
       this.roomNumber = state.room.roomNumber;
       this.bookingModel.roomType = state.room.roomType;
       this.pricePerNight = state.room.pricePerNight;
+      if (state.dates) {
+        this.bookingModel.checkInDate = state.dates.checkIn;
+        this.bookingModel.checkOutDate = state.dates.checkOut;
+        this.calculateAmount();
+      }
     } else {
       // Fallback to query params if state is not available (e.g. on direct navigation)
       this.route.queryParams.subscribe(params => {

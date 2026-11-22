@@ -6,5 +6,8 @@ namespace HotelAPI.IRepository.Booking
     {
         Task<IEnumerable<Bookings>> GetBookingsForUserAsync(int userId);
         Task<Bookings?> GetBookingWithDetailsAsync(int bookingId);
+
+        // Inserts or updates the booking unless another non-cancelled booking overlaps its dates.
+        Task<bool> SaveIfRoomFreeAsync(Bookings booking);
     }
 }

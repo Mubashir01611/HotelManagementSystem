@@ -18,6 +18,9 @@ export class RoomsComponent implements OnInit {
   rooms: any[] = [];
   loading = false;
   error = '';
+  search = { checkIn: '', checkOut: '' };
+  searchedDates: { checkIn: string, checkOut: string } | null = null;
+  today = new Date().toISOString().slice(0, 10);
 
   constructor(private appservice: AppserviceService, private router: Router) { }
 
@@ -63,6 +66,32 @@ getRoomTypeName(room: any): string {
     });
   }
 
+  searchAvailable() {
+    this.error = '';
+    if (!this.search.checkIn || !this.search.checkOut || this.search.checkOut <= this.search.checkIn) {
+      this.error = 'Choose a check-out date after the check-in date.';
+      return;
+    }
+    this.loading = true;
+    this.appservice.getAvailableRooms(this.search.checkIn, this.search.checkOut).subscribe({
+      next: (data: any) => {
+        this.rooms = data.$values || [];
+        this.searchedDates = { ...this.search };
+        this.loading = false;
+      },
+      error: err => {
+        this.error = err?.error?.detail || 'Failed to search rooms.';
+        this.loading = false;
+      }
+    });
+  }
+
+  clearSearch() {
+    this.search = { checkIn: '', checkOut: '' };
+    this.searchedDates = null;
+    this.getAllRooms();
+  }
+
   bookNow(room: any) {
     this.router.navigate(['/booking'], {
       state: {
@@ -71,7 +100,8 @@ getRoomTypeName(room: any): string {
           roomNumber: room.roomNumber,
           roomType: room.roomType,
           pricePerNight: room.pricePerNight
-        }
+        },
+        dates: this.searchedDates
       }
     });
   }

@@ -38,6 +38,14 @@ namespace HotelAPI.Controllers
         }
 
         [AllowAnonymous]
+        [HttpGet("Available")]
+        public async Task<IActionResult> GetAvailableRooms([FromQuery] DateTime checkIn, [FromQuery] DateTime checkOut)
+        {
+            var rooms = await _mediator.Send(new GetAvailableRoomsQuery(checkIn, checkOut));
+            return Ok(rooms);
+        }
+
+        [AllowAnonymous]
         [HttpPost("RoomDetail")]
         public async Task<IActionResult> GetByIdRoom(int id)
         {

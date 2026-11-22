@@ -11,6 +11,7 @@ namespace Application.Interfaces.IServices
     {
         Task<GetRoomDto> AddRoom(CreateRoomDto createRoomDto);
         Task<IEnumerable<GetRoomDto>> GetAllRooms();
+        Task<IEnumerable<GetRoomDto>> GetAvailableRooms(DateTime checkIn, DateTime checkOut);
             Task<GetRoomDto> GetRoomById(int id);
         Task<GetRoomDto> UpdateRoom(int id, UpdateRoomDto updateRoomDto);
         Task DeleteRoom(int id);

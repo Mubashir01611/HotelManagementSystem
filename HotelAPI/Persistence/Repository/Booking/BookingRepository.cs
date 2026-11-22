@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using HotelAPI.DBC;
 using HotelAPI.DTOs.Booking;
+using HotelAPI.Enum;
 using HotelAPI.IRepository.Booking;
 using HotelAPI.IRepository.User;
 using HotelAPI.Repository.Base;
@@ -32,6 +33,27 @@ namespace HotelAPI.Repository.Booking
                 .SingleOrDefaultAsync(b => b.BookingID == bookingId);
         }
 
+        public async Task<bool> SaveIfRoomFreeAsync(Bookings booking)
+        {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            // Locking the room row serializes concurrent bookings for the same room until commit.
+            await _context.Database.ExecuteSqlInterpolatedAsync(
+                $"SELECT RoomID FROM Rooms WITH (UPDLOCK, ROWLOCK) WHERE RoomID = {booking.RoomID}");
+
+            var overlaps = await _context.Bookings.AnyAsync(b =>
+                b.RoomID == booking.RoomID &&
+                b.BookingID != booking.BookingID &&
+                b.Status != BookingStatus.Cancelled &&
+                b.CheckInDate < booking.CheckOutDate &&
+                booking.CheckInDate < b.CheckOutDate);
+            if (overlaps) return false;
+
+            if (booking.BookingID == 0) _context.Bookings.Add(booking);
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+            return true;
+        }
 
     }
 }

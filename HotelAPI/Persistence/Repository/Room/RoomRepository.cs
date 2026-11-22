@@ -14,13 +14,15 @@ namespace HotelAPI.Repository.Room
             _context = context;
         }
 
-        public async Task<bool> IsRoomAvailableAsync(int roomId, DateTime checkIn, DateTime checkOut)
+        public async Task<IEnumerable<Rooms>> GetAvailableRoomsAsync(DateTime checkIn, DateTime checkOut)
         {
-            return !await _context.Bookings
-                .AnyAsync(b => b.RoomID == roomId &&
-                    b.Status != Enum.BookingStatus.Cancelled &&
-                    b.CheckOutDate > checkIn &&
-                    b.CheckInDate < checkOut);
+            return await _context.Rooms
+                .Where(r => r.Status == Enum.RoomStatus.Available &&
+                    !r.Bookings.Any(b =>
+                        b.Status != Enum.BookingStatus.Cancelled &&
+                        b.CheckInDate < checkOut &&
+                        checkIn < b.CheckOutDate))
+                .ToListAsync();
         }
     }
 }

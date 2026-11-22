@@ -19,6 +19,10 @@ export class AppserviceService {
     return this.http.get<any[]>(this.apiEndpoint + 'Room/GetRooms');
   }
 
+  getAvailableRooms(checkIn: string, checkOut: string) {
+    return this.http.get<any>(this.apiEndpoint + 'Room/Available', { params: { checkIn, checkOut } });
+  }
+
   getMyBookings() {
     return this.http.get<any>(this.apiEndpoint + 'Booking/MyBookings');
   }

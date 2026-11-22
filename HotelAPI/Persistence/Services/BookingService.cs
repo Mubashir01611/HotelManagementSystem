@@ -11,6 +11,8 @@ namespace Persistence.Services
 {
     public class BookingService : IBookingService
     {
+        private const string RoomTakenMessage = "Room is already booked for the selected dates.";
+
         private readonly IBookingRepository _bookingRepository;
         private readonly IUserRepository _userRepository;
         private readonly IRoomRepository _roomRepository;
@@ -30,7 +32,7 @@ namespace Persistence.Services
             var room = await _roomRepository.GetByIdAsync(createBookingDto.RoomID)
                 ?? throw new NotFoundException($"Room {createBookingDto.RoomID} not found.");
             if (room.Status != RoomStatus.Available)
-                throw new ConflictException("Room is not available.");
+                throw new ConflictException("Room is not open for booking.");
 
             ValidateDates(createBookingDto.CheckInDate, createBookingDto.CheckOutDate);
 
@@ -38,13 +40,13 @@ namespace Persistence.Services
             {
                 UserID = userId,
                 RoomID = room.RoomID,
-                CheckInDate = createBookingDto.CheckInDate,
-                CheckOutDate = createBookingDto.CheckOutDate,
+                CheckInDate = createBookingDto.CheckInDate.Date,
+                CheckOutDate = createBookingDto.CheckOutDate.Date,
                 TotalAmount = CalculateTotal(createBookingDto.CheckInDate, createBookingDto.CheckOutDate, room.PricePerNight)
             };
 
-            room.Status = RoomStatus.Booked;
-            await _bookingRepository.AddAsync(booking);
+            if (!await _bookingRepository.SaveIfRoomFreeAsync(booking))
+                throw new ConflictException(RoomTakenMessage);
 
             return ToDto(booking);
         }
@@ -75,11 +77,12 @@ namespace Persistence.Services
             var checkInUnchanged = bookingDto.CheckInDate.Date == booking.CheckInDate.Date;
             ValidateDates(bookingDto.CheckInDate, bookingDto.CheckOutDate, allowPastCheckIn: checkInUnchanged);
 
-            booking.CheckInDate = bookingDto.CheckInDate;
-            booking.CheckOutDate = bookingDto.CheckOutDate;
+            booking.CheckInDate = bookingDto.CheckInDate.Date;
+            booking.CheckOutDate = bookingDto.CheckOutDate.Date;
             booking.TotalAmount = CalculateTotal(bookingDto.CheckInDate, bookingDto.CheckOutDate, booking.Room.PricePerNight);
 
-            await _bookingRepository.UpdateAsync(booking);
+            if (!await _bookingRepository.SaveIfRoomFreeAsync(booking))
+                throw new ConflictException(RoomTakenMessage);
             return ToDetailDto(booking);
         }
 
@@ -88,7 +91,6 @@ namespace Persistence.Services
             var booking = await GetAccessibleBooking(id, requesterId, requesterIsAdmin);
             EnsureCustomerCanChange(booking, requesterIsAdmin);
 
-            booking.Room.Status = RoomStatus.Available;
             await _bookingRepository.DeleteAsync(booking);
         }
 

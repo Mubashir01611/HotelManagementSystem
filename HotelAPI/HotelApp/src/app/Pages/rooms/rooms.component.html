@@ -1,11 +1,28 @@
 
 <div class="container mt-4">
   <h2>Available Rooms</h2>
+  <form class="row g-2 align-items-end mb-4" (ngSubmit)="searchAvailable()">
+    <div class="col-sm-4">
+      <label class="form-label" for="searchCheckIn">Check-in</label>
+      <input id="searchCheckIn" type="date" class="form-control" name="checkIn" [min]="today" [(ngModel)]="search.checkIn" />
+    </div>
+    <div class="col-sm-4">
+      <label class="form-label" for="searchCheckOut">Check-out</label>
+      <input id="searchCheckOut" type="date" class="form-control" name="checkOut" [min]="search.checkIn || today" [(ngModel)]="search.checkOut" />
+    </div>
+    <div class="col-sm-4 d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Check availability</button>
+      <button *ngIf="searchedDates" type="button" class="btn btn-outline-secondary" (click)="clearSearch()">Show all</button>
+    </div>
+  </form>
+  <p *ngIf="searchedDates" class="text-muted">
+    {{ rooms.length }} room(s) free from {{ searchedDates.checkIn }} to {{ searchedDates.checkOut }}.
+  </p>
   <div *ngIf="loading" class="text-center">
     <span class="spinner-border"></span> Loading rooms...
   </div>
   <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
-  <div *ngIf="rooms.length > 6; else noRooms">
+  <div *ngIf="rooms.length > 0; else noRooms">
     <div class="row">
       <div class="col-md-4 mb-4" *ngFor="let room of rooms">
         <div class="card h-100">
@@ -15,7 +32,7 @@
             <p class="card-text">
               <strong>Type:</strong> {{getRoomTypeName(room) }}<br>
               <strong>Price/Night:</strong> PKR{{ room.pricePerNight }}<br>
-              <strong>Status:</strong> {{ room.status === 0 ? 'Available' : 'Unavailable' }}<br>
+              <strong>Status:</strong> {{ room.status === 0 ? 'Open for booking' : 'Under maintenance' }}<br>
               <strong>Details:</strong> {{ room.roomDetails }}
             </p>
             <div class="d-flex justify-content-between align-items-center">
