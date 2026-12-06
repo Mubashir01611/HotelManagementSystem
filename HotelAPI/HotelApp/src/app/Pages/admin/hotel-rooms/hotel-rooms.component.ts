@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AdminRoom, AdminService, apiError, RoomStatus, roomTypeNames } from '../../_service/admin.service';
+import { DialogService } from '../../../shared/dialog/dialog.service';
 
 type RoomForm = Omit<AdminRoom, 'id'> & { id: number | null };
 
@@ -20,7 +21,7 @@ export class HotelRoomsComponent implements OnInit {
   roomTypeNames = roomTypeNames;
   RoomStatus = RoomStatus;
 
-  constructor(private admin: AdminService) { }
+  constructor(private admin: AdminService, private dialog: DialogService) { }
 
   ngOnInit() {
     this.load();
@@ -72,8 +73,12 @@ export class HotelRoomsComponent implements OnInit {
     });
   }
 
-  remove(room: AdminRoom) {
-    if (!confirm(`Delete room ${room.roomNumber}? This cannot be undone.`)) return;
+  async remove(room: AdminRoom) {
+    const confirmed = await this.dialog.confirm({
+      title: `Delete room ${room.roomNumber}?`,
+      message: 'This cannot be undone. Rooms that have bookings cannot be deleted; put them under maintenance instead.',
+    });
+    if (!confirmed) return;
     this.admin.deleteRoom(room.id).subscribe({
       next: () => this.rooms = this.rooms.filter(r => r.id !== room.id),
       error: err => this.error = apiError(err, 'Could not delete the room.')

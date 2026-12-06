@@ -24,31 +24,73 @@ namespace Persistence.Services
             _roomRepository = roomRepository;
         }
 
-        public async Task<GetBookingDto> AddBooking(CreateBookingDto createBookingDto, int userId)
+        public async Task<GetBookingDto> AddBooking(CreateBookingDto createBookingDto, int userId, int createdByUserId, BookingStatus initialStatus)
         {
+            if (initialStatus is not (BookingStatus.Pending or BookingStatus.confirmed))
+                throw new BadRequestException("A new booking can only start as Pending or Confirmed.");
             if (await _userRepository.GetByIdAsync(userId) == null)
                 throw new NotFoundException("User not found.");
 
-            var room = await _roomRepository.GetByIdAsync(createBookingDto.RoomID)
-                ?? throw new NotFoundException($"Room {createBookingDto.RoomID} not found.");
-            if (room.Status != RoomStatus.Available)
-                throw new ConflictException("Room is not open for booking.");
+            if (createBookingDto.RoomID == 0 && createBookingDto.RoomType is { } roomType)
+                return await AddBookingForRoomType(createBookingDto, roomType, userId, createdByUserId, initialStatus);
 
-            ValidateDates(createBookingDto.CheckInDate, createBookingDto.CheckOutDate);
-
-            var booking = new Bookings
-            {
-                UserID = userId,
-                RoomID = room.RoomID,
-                CheckInDate = createBookingDto.CheckInDate.Date,
-                CheckOutDate = createBookingDto.CheckOutDate.Date,
-                TotalAmount = CalculateTotal(createBookingDto.CheckInDate, createBookingDto.CheckOutDate, room.PricePerNight)
-            };
+            var room = await GetBookableRoom(createBookingDto);
+            var booking = NewBooking(room, createBookingDto, userId, createdByUserId, initialStatus);
 
             if (!await _bookingRepository.SaveIfRoomFreeAsync(booking))
                 throw new ConflictException(RoomTakenMessage);
 
             return ToDto(booking);
+        }
+
+        // Guest books a category: take the cheapest free room of that type. If a concurrent booking grabs it
+        // first, SaveIfRoomFreeAsync says no and we try the next one.
+        private async Task<GetBookingDto> AddBookingForRoomType(CreateBookingDto dto, RoomType roomType, int userId, int createdByUserId, BookingStatus initialStatus)
+        {
+            ValidateDates(dto.CheckInDate, dto.CheckOutDate);
+
+            var candidates = (await _roomRepository.GetAvailableRoomsAsync(dto.CheckInDate.Date, dto.CheckOutDate.Date))
+                .Where(r => r.RoomType == roomType)
+                .OrderBy(r => r.PricePerNight).ThenBy(r => r.RoomNumber)
+                .ToList();
+
+            foreach (var room in candidates)
+            {
+                var booking = NewBooking(room, dto, userId, createdByUserId, initialStatus);
+                if (await _bookingRepository.SaveIfRoomFreeAsync(booking))
+                    return ToDto(booking);
+            }
+            throw new ConflictException($"No {roomType} rooms are available for the selected dates.");
+        }
+
+        private static Bookings NewBooking(Rooms room, CreateBookingDto dto, int userId, int createdByUserId, BookingStatus status) => new()
+        {
+            UserID = userId,
+            RoomID = room.RoomID,
+            CheckInDate = dto.CheckInDate.Date,
+            CheckOutDate = dto.CheckOutDate.Date,
+            Status = status,
+            TotalAmount = CalculateTotal(dto.CheckInDate, dto.CheckOutDate, room.PricePerNight),
+            CreatedByUserId = createdByUserId
+        };
+
+        // Non-locking pre-check; SaveIfRoomFreeAsync still makes the final, locked decision.
+        public async Task EnsureCanBook(CreateBookingDto createBookingDto)
+        {
+            await GetBookableRoom(createBookingDto);
+            var free = await _roomRepository.GetAvailableRoomsAsync(createBookingDto.CheckInDate.Date, createBookingDto.CheckOutDate.Date);
+            if (!free.Any(r => r.RoomID == createBookingDto.RoomID))
+                throw new ConflictException(RoomTakenMessage);
+        }
+
+        private async Task<Rooms> GetBookableRoom(CreateBookingDto createBookingDto)
+        {
+            var room = await _roomRepository.GetByIdAsync(createBookingDto.RoomID)
+                ?? throw new NotFoundException($"Room {createBookingDto.RoomID} not found.");
+            if (room.Status != RoomStatus.Available)
+                throw new ConflictException("Room is not open for booking.");
+            ValidateDates(createBookingDto.CheckInDate, createBookingDto.CheckOutDate);
+            return room;
         }
 
         public async Task<IEnumerable<AdminBookingDto>> GetAllBookings()
@@ -157,6 +199,8 @@ namespace Persistence.Services
             GuestName = booking.User.FullName,
             GuestEmail = booking.User.Email,
             GuestDeleted = booking.User.IsDeleted,
+            CreatedByUserId = booking.CreatedByUserId,
+            CreatedByName = booking.CreatedBy?.FullName,
             RoomID = booking.RoomID,
             RoomNumber = booking.Room.RoomNumber,
             RoomType = booking.Room.RoomType,

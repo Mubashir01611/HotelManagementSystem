@@ -19,6 +19,13 @@ export class AppserviceService {
     return this.http.get<any[]>(this.apiEndpoint + 'Room/GetRooms');
   }
 
+  // One entry per room type with how many of its rooms are free; dates are optional (defaults to tonight).
+  getRoomCategories(checkIn?: string, checkOut?: string) {
+    const params: { [key: string]: string } = {};
+    if (checkIn && checkOut) { params['checkIn'] = checkIn; params['checkOut'] = checkOut; }
+    return this.http.get<any>(this.apiEndpoint + 'Room/Categories', { params });
+  }
+
   getAvailableRooms(checkIn: string, checkOut: string) {
     return this.http.get<any>(this.apiEndpoint + 'Room/Available', { params: { checkIn, checkOut } });
   }

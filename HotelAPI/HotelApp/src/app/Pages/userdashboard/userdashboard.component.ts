@@ -8,7 +8,8 @@ import { faTrash, faEdit } from '@fortawesome/free-solid-svg-icons';
 import { LoaderService } from '../_service/loader.service';
 import { BookingHelperService } from '../_service/bookin-helper-service.service';
 import { AuthServiceService } from '../_service/auth-service.service';
-import { bookingStatusNames } from '../_service/admin.service';
+import { apiError, BookingStatus, bookingStatusNames } from '../_service/admin.service';
+import { DialogService } from '../../shared/dialog/dialog.service';
 
 @Component({
   imports: [
@@ -41,6 +42,15 @@ export class UserdashboardComponent implements OnInit {
   edit = faEdit;
   isLoading: boolean = false;
   bookings: any[] = [];
+  showCancelled = false;
+
+  get cancelledCount(): number {
+    return this.bookings.filter(b => b.status === BookingStatus.Cancelled).length;
+  }
+
+  get visibleBookings(): any[] {
+    return this.showCancelled ? this.bookings : this.bookings.filter(b => b.status !== BookingStatus.Cancelled);
+  }
 
   selectedRoomId: number = 0;
   roomNumber: string = '';
@@ -52,6 +62,7 @@ export class UserdashboardComponent implements OnInit {
     private loaderService: LoaderService,
     private authService: AuthServiceService,
     private bookingHelperService: BookingHelperService,
+    private dialog: DialogService,
   ) { }
 
   ngOnInit() {
@@ -67,9 +78,8 @@ export class UserdashboardComponent implements OnInit {
         },
         error: err => {
           this.bookings = [];
-          alert('Failed to load bookings');
-          console.error('Failed to load bookings:', err);
           this.loaderService.hide();
+          this.dialog.notify({ title: 'Could not load bookings', message: apiError(err, 'Please refresh the page and try again.'), tone: 'error' });
         }
       });
     }
@@ -81,16 +91,25 @@ export class UserdashboardComponent implements OnInit {
     this.showModal = false;
   }
 
-  DeleteMyBooking(bookingIntegerId: number) {
+  async DeleteMyBooking(bookingIntegerId: number) {
+    const booking = this.bookings.find(b => b.bookingIntegerId === bookingIntegerId);
+    const confirmed = await this.dialog.confirm({
+      title: 'Cancel this booking?',
+      message: booking
+        ? `Room ${booking.roomNumber}, ${new Date(booking.checkInDate).toDateString()} to ${new Date(booking.checkOutDate).toDateString()}. This cannot be undone.`
+        : 'This cannot be undone.',
+      confirmText: 'Cancel booking',
+      cancelText: 'Keep booking',
+    });
+    if (!confirmed) return;
+
     this.appservice.deleteBooking(bookingIntegerId).subscribe({
-      next: (data: any) => {
-        // Update bookings array instead of reload
+      next: () => {
         this.bookings = this.bookings.filter(b => b.bookingIntegerId !== bookingIntegerId);
-        alert("Booking deleted successfully.");
+        this.dialog.notify({ title: 'Booking cancelled', message: 'Your booking has been cancelled.', tone: 'success' });
       },
       error: (err: any) => {
-        alert("Failed to delete booking.");
-        console.error(err);
+        this.dialog.notify({ title: 'Could not cancel booking', message: apiError(err, 'Please try again.'), tone: 'error' });
       }
     });
   }
@@ -106,42 +125,34 @@ export class UserdashboardComponent implements OnInit {
         data.checkOutDate = data.checkOutDate ? data.checkOutDate.substring(0, 10) : '';
         data.totalAmount = data.totalAmount ? data.totalAmount : 0;
         data.pricePerNight = data.pricePerNight || 0;
+        this.bookingHelperService.dateError = '';
         this.selectedBooking = data;
         this.showModal = true;
         this.loaderService.hide();
+      },
+      error: (err: any) => {
+        this.loaderService.hide();
+        this.dialog.notify({ title: 'Could not open booking', message: apiError(err, 'Please try again.'), tone: 'error' });
       }
     });
+  }
+
+  get editDateError(): string {
+    return this.bookingHelperService.dateError;
   }
 
   updateBookingDetail(id: number, model: any) {
     this.appservice.updateBooking(id, model).subscribe({
       next: (data: any) => {
-        console.log("Updated Booking Data:", data);
-
-        const checkIn = model.checkInDate.substring(0, 10);
-        const checkOut = model.checkOutDate.substring(0, 10);
-
-        const totalRent = this.bookingHelperService.calculateAmount(
-          new Date(checkIn),
-          new Date(checkOut),
-          model.pricePerNight
-        );
-
-        data.totalAmount = totalRent;
-        this.selectedBooking.totalAmount = totalRent;
-
-        // ✅ Update bookings array instead of reload
         const idx = this.bookings.findIndex(b => b.bookingIntegerId === id);
         if (idx !== -1) {
           this.bookings[idx] = { ...this.bookings[idx], ...data };
         }
-
         this.showModal = false;
-        alert("Booking updated successfully.");
+        this.dialog.notify({ title: 'Booking updated', message: 'Your new dates have been saved.', tone: 'success' });
       },
       error: (err: any) => {
-        alert("Failed to update booking.");
-        console.error(err);
+        this.dialog.notify({ title: 'Could not update booking', message: apiError(err, 'Please try again.'), tone: 'error' });
       }
     });
   }

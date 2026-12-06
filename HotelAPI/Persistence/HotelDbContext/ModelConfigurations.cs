@@ -37,6 +37,12 @@ namespace HotelAPI.DBC
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Bookings>()
+                .HasOne(b => b.CreatedBy)
+                .WithMany()
+                .HasForeignKey(b => b.CreatedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Bookings>()
                 .HasOne(b => b.Payment)
                 .WithOne(p => p.Booking)
                 .HasForeignKey<Payments>(p => p.BookingID)

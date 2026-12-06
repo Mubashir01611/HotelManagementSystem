@@ -50,6 +50,36 @@ namespace Persistence.Services
             return rooms.Select(ToDto).ToList();
         }
 
+        public async Task<IEnumerable<RoomCategoryDto>> GetRoomCategories(DateTime? checkIn, DateTime? checkOut)
+        {
+            if (checkIn.HasValue != checkOut.HasValue)
+                throw new BadRequestException("Provide both check-in and check-out dates, or neither.");
+
+            // With no dates, availability means "free tonight".
+            var from = (checkIn ?? DateTime.Today).Date;
+            var to = (checkOut ?? DateTime.Today.AddDays(1)).Date;
+            if (to <= from)
+                throw new BadRequestException("Check-out date must be after check-in date.");
+            if (from < DateTime.Today)
+                throw new BadRequestException("Check-in date cannot be in the past.");
+
+            var bookable = (await _roomRepository.GetAllAsync()).Where(r => r.Status == RoomStatus.Available).ToList();
+            var freeIds = (await _roomRepository.GetAvailableRoomsAsync(from, to)).Select(r => r.RoomID).ToHashSet();
+
+            // Always one entry per room type, so adding rooms changes the counts, never the number of cards.
+            return System.Enum.GetValues<RoomType>().Select(type =>
+            {
+                var ofType = bookable.Where(r => r.RoomType == type).ToList();
+                return new RoomCategoryDto
+                {
+                    RoomType = type,
+                    PricePerNight = ofType.Count == 0 ? 0 : ofType.Min(r => r.PricePerNight),
+                    TotalRooms = ofType.Count,
+                    AvailableRooms = ofType.Count(r => freeIds.Contains(r.RoomID))
+                };
+            }).ToList();
+        }
+
         // Bookings now block rooms by date; Booked is kept in the enum only so stored ints keep their meaning.
         private static void RejectLegacyBookedStatus(RoomStatus status)
         {

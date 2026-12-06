@@ -3,6 +3,7 @@
 using Application.Interfaces.IBackgroundService;
 using Application.Interfaces.IServices;
 using HotelAPI.DTOs.Booking;
+using HotelAPI.Enum;
 using MediatR;
 
 namespace Application.Features.BookingFeatures.Command
@@ -31,7 +32,7 @@ namespace Application.Features.BookingFeatures.Command
 
             public async Task<GetBookingDto> Handle(CreateBookingCommand request, CancellationToken cancellationToken)
             {
-                var newBooking = await _bookingService.AddBooking(request.CreateBooking, request.UserId);
+                var newBooking = await _bookingService.AddBooking(request.CreateBooking, request.UserId, request.UserId, BookingStatus.Pending);
                 _backgroundJobService.EnqueueBookingConfirmationEmail(newBooking.id);
                 return newBooking;
             }

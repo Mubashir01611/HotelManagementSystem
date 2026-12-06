@@ -4,10 +4,12 @@ import { FormsModule } from '@angular/forms';
 import {
   AdminBooking, AdminService, apiError, BookingStatus, bookingStatusNames, roomTypeNames
 } from '../../_service/admin.service';
+import { DialogService } from '../../../shared/dialog/dialog.service';
+import { NewBookingFormComponent } from './new-booking-form/new-booking-form.component';
 
 @Component({
   selector: 'app-booking-record',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, NewBookingFormComponent],
   templateUrl: './booking-record.component.html',
   styleUrl: './booking-record.component.css'
 })
@@ -20,14 +22,34 @@ export class BookingRecordComponent implements OnInit {
   statusNames = bookingStatusNames;
   roomTypeNames = roomTypeNames;
   statuses = bookingStatusNames.map((_, i) => i as BookingStatus);
+  showNewBooking = false;
 
-  constructor(private admin: AdminService) { }
+  constructor(private admin: AdminService, private dialog: DialogService) { }
 
   ngOnInit() {
+    this.load();
+  }
+
+  load() {
+    this.loading = true;
     this.admin.getBookings().subscribe({
       next: bookings => { this.bookings = bookings; this.loading = false; },
       error: err => { this.error = apiError(err, 'Could not load bookings.'); this.loading = false; }
     });
+  }
+
+  onBookingCreated(result: { bookingId: number; guestName: string }) {
+    this.showNewBooking = false;
+    this.load();
+    this.dialog.notify({
+      title: 'Booking created',
+      message: `Booking #${result.bookingId} was created for ${result.guestName}.`,
+      tone: 'success',
+    });
+  }
+
+  bookedByStaff(booking: AdminBooking): boolean {
+    return booking.createdByUserId !== null && booking.createdByUserId !== booking.userID;
   }
 
   get visible(): AdminBooking[] {
@@ -41,8 +63,20 @@ export class BookingRecordComponent implements OnInit {
     return this.bookings.filter(b => b.status === status).length;
   }
 
-  changeStatus(booking: AdminBooking, status: BookingStatus, select: HTMLSelectElement) {
+  async changeStatus(booking: AdminBooking, status: BookingStatus, select: HTMLSelectElement) {
     this.error = '';
+    if (status === BookingStatus.Cancelled) {
+      const confirmed = await this.dialog.confirm({
+        title: `Cancel booking #${booking.bookingIntegerId}?`,
+        message: `${booking.guestName}'s stay in room ${booking.roomNumber} will be cancelled and the dates released for other guests.`,
+        confirmText: 'Cancel booking',
+        cancelText: 'Keep booking',
+      });
+      if (!confirmed) {
+        select.value = String(booking.status);
+        return;
+      }
+    }
     this.admin.updateBookingStatus(booking.bookingIntegerId, status).subscribe({
       next: updated => booking.status = updated.status,
       error: err => {

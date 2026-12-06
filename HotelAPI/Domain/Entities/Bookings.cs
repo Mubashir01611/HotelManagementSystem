@@ -34,6 +34,10 @@ public class Bookings
 
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 
+    // Who placed the booking: the guest themselves, or a staff member booking on their behalf. Null for bookings made before this was tracked.
+    public int? CreatedByUserId { get; set; }
+    public Users? CreatedBy { get; set; }
+
     // Navigation Property: A booking has one payment
     public Payments Payment { get; set; }
 }

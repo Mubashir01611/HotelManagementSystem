@@ -31,6 +31,7 @@ namespace HotelAPI.Repository.Booking
                 .IgnoreQueryFilters()
                 .Include(b => b.User)
                 .Include(b => b.Room)
+                .Include(b => b.CreatedBy)
                 .OrderByDescending(b => b.CheckInDate)
                 .ToListAsync();
         }

@@ -28,7 +28,6 @@ export class BookingHelperService {
     if (checkIn < today || checkOut < today) {
       this.dateError = "Dates cannot be in the past.";
       this.bookingModel.totalAmount = 0;
-      alert(this.dateError);
       return;
     }
 
@@ -41,15 +40,5 @@ export class BookingHelperService {
     const diffDays = (checkOut.getTime() - checkIn.getTime()) / (1000 * 3600 * 24);
     this.bookingModel.totalAmount = diffDays * pricePerNight;
     return this.bookingModel.totalAmount;
-  }
-
-  validateDates() {
-    const checkIn = new Date(this.bookingModel.checkInDate);
-    const checkOut = new Date(this.bookingModel.checkOutDate);
-    if (checkIn >= checkOut) {
-      alert('Check-out date must be after check-in date.');
-      return false;
-    }
-    return true;
   }
 }

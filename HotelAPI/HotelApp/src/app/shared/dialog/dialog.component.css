@@ -1,0 +1,109 @@
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  background: rgba(15, 23, 42, 0.55);
+  animation: dialog-fade 150ms ease-out;
+}
+
+.dialog-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 1091;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.dialog-panel {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 24px 20px;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+  text-align: center;
+  animation: dialog-pop 180ms ease-out;
+}
+
+.dialog-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  font-size: 26px;
+}
+
+.dialog-icon[data-tone='danger'],
+.dialog-icon[data-tone='error'] {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.dialog-icon[data-tone='primary'],
+.dialog-icon[data-tone='info'] {
+  color: #175cd3;
+  background: #d1e9ff;
+}
+
+.dialog-icon[data-tone='success'] {
+  color: #067647;
+  background: #d1fadf;
+}
+
+.dialog-title {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.dialog-message {
+  margin: 0 0 22px;
+  color: var(--bs-secondary-color, #6c757d);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.dialog-actions .btn {
+  min-width: 110px;
+}
+
+@media (max-width: 420px) {
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .btn {
+    width: 100%;
+  }
+}
+
+@keyframes dialog-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-backdrop,
+  .dialog-panel {
+    animation: none;
+  }
+}

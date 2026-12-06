@@ -1,6 +1,7 @@
-
 <div class="container mt-4">
-  <h2>Available Rooms</h2>
+  <h2>Our Rooms</h2>
+  <p class="text-muted">Pick a room type and your dates. We assign you a room when you book.</p>
+
   <form class="row g-2 align-items-end mb-4" (ngSubmit)="searchAvailable()">
     <div class="col-sm-4">
       <label class="form-label" for="searchCheckIn">Check-in</label>
@@ -12,44 +13,47 @@
     </div>
     <div class="col-sm-4 d-flex gap-2">
       <button type="submit" class="btn btn-primary">Check availability</button>
-      <button *ngIf="searchedDates" type="button" class="btn btn-outline-secondary" (click)="clearSearch()">Show all</button>
+      <button *ngIf="searchedDates" type="button" class="btn btn-outline-secondary" (click)="clearSearch()">Clear dates</button>
     </div>
   </form>
-  <p *ngIf="searchedDates" class="text-muted">
-    {{ rooms.length }} room(s) free from {{ searchedDates.checkIn }} to {{ searchedDates.checkOut }}.
+
+  <p class="text-muted small" *ngIf="!loading && categories.length">
+    <ng-container *ngIf="searchedDates; else tonight">
+      Availability from {{ searchedDates.checkIn }} to {{ searchedDates.checkOut }}.
+    </ng-container>
+    <ng-template #tonight>Showing availability for tonight. Pick dates to check your stay.</ng-template>
   </p>
-  <div *ngIf="loading" class="text-center">
+
+  <div *ngIf="loading" class="text-center my-4">
     <span class="spinner-border"></span> Loading rooms...
   </div>
   <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
-  <div *ngIf="rooms.length > 0; else noRooms">
-    <div class="row">
-      <div class="col-md-4 mb-4" *ngFor="let room of rooms">
-        <div class="card h-100">
-          <img [src]="getRoomImage(room)" alt="Room Image" class="card-img-top" width="100%" height="225" />
-          <div class="card-body">
-            <h5 class="card-title">Room #{{ room.roomNumber }}</h5>
-            <p class="card-text">
-              <strong>Type:</strong> {{getRoomTypeName(room) }}<br>
-              <strong>Price/Night:</strong> PKR{{ room.pricePerNight }}<br>
-              <strong>Status:</strong> {{ room.status === 0 ? 'Open for booking' : 'Under maintenance' }}<br>
-              <strong>Details:</strong> {{ room.roomDetails }}
-            </p>
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="btn-group">
-                <!-- <button  type="button" class="btn btn-sm btn-outline-secondary">Detail</button> -->
-                <button (click)="bookNow(room)"
-  type="button" class="btn btn-sm btn-outline-secondary">
-                  Book Now
-                </button>
-              </div>
+
+  <div class="row" *ngIf="categories.length > 0">
+    <div class="col-md-4 mb-4" *ngFor="let category of categories">
+      <div class="card h-100 category-card" [class.sold-out]="isSoldOut(category)">
+        <div class="image-wrap">
+          <img [src]="info(category).image" [alt]="info(category).name" class="card-img-top" />
+        </div>
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ info(category).name }}</h5>
+          <p class="card-text text-muted mb-2">{{ info(category).tagline }}</p>
+          <ul class="list-inline features mb-3">
+            <li class="list-inline-item" *ngFor="let feature of info(category).features">{{ feature }}</li>
+          </ul>
+          <div class="mt-auto d-flex justify-content-between align-items-end">
+            <div *ngIf="category.totalRooms > 0">
+              <span class="text-muted small">From</span><br>
+              <span class="price">PKR {{ category.pricePerNight | number:'1.0-0' }}</span>
+              <span class="text-muted small"> / night</span>
             </div>
+            <button *ngIf="!isAdmin" type="button" class="btn btn-primary"
+                    [disabled]="isSoldOut(category)" (click)="bookNow(category)">
+              {{ isSoldOut(category) ? (category.totalRooms === 0 ? 'Unavailable' : 'Fully booked') : 'Book Now' }}
+            </button>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <ng-template #noRooms>
-    <div class="alert alert-info">No rooms available.</div>
-  </ng-template>
 </div>

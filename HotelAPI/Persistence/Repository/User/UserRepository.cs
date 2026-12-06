@@ -39,5 +39,15 @@ namespace HotelAPI.Repository.User
         {
             return await _context.Users.IgnoreQueryFilters().SingleOrDefaultAsync(u => u.UserID == id);
         }
+
+        // One UPDATE statement, so the whole selection is deleted together; already-deleted users are skipped by the query filter.
+        public async Task<int> SoftDeleteManyAsync(IReadOnlyCollection<int> ids, DateTime deletedAt)
+        {
+            return await _context.Users
+                .Where(u => ids.Contains(u.UserID))
+                .ExecuteUpdateAsync(set => set
+                    .SetProperty(u => u.IsDeleted, true)
+                    .SetProperty(u => u.DeletedAt, deletedAt));
+        }
     }
 }

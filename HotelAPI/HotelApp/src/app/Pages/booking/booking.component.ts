@@ -25,8 +25,6 @@ export class BookingComponent {
   };
   loading = false;
 
-  selectedRoomId: number = 0;
-  roomNumber: string = '';
   pricePerNight: number = 0;
   calculatedAmount: number = 0;
   bookingSuccess: boolean = false;
@@ -46,24 +44,20 @@ export class BookingComponent {
       this.bookingModel.email = payload.email || '';
     }
 
-    // Get room info from navigation state
+    // The guest picks a room type; the server assigns a free room of that type when the booking is saved.
     const state = window.history.state;
-    if (state && state.room) {
-      this.selectedRoomId = state.room.id;
-      this.roomNumber = state.room.roomNumber;
-      this.bookingModel.roomType = state.room.roomType;
-      this.pricePerNight = state.room.pricePerNight;
+    if (state && state.category) {
+      this.bookingModel.roomType = state.category.roomType;
+      this.pricePerNight = state.category.pricePerNight;
       if (state.dates) {
         this.bookingModel.checkInDate = state.dates.checkIn;
         this.bookingModel.checkOutDate = state.dates.checkOut;
         this.calculateAmount();
       }
     } else {
-      // Fallback to query params if state is not available (e.g. on direct navigation)
+      // Direct navigation (no router state): fall back to query params.
       this.route.queryParams.subscribe(params => {
-        this.selectedRoomId = +params['roomId'] || 0;
-        this.roomNumber = params['roomNumber'] || '';
-        this.bookingModel.roomType = params['roomType'] || '';
+        this.bookingModel.roomType = params['roomType'] ?? '';
         this.pricePerNight = +params['pricePerNight'] || 0;
       });
     }
@@ -101,15 +95,6 @@ export class BookingComponent {
 
 
 
-  validateDates() {
-    const checkIn = new Date(this.bookingModel.checkInDate);
-    const checkOut = new Date(this.bookingModel.checkOutDate);
-    if (checkIn >= checkOut) {
-      alert('Check-out date must be after check-in date.');
-      return false;
-    }
-    return true;
-  }
   onSubmit() {
     this.loading = true;
     this.bookingSuccess = false; // Reset success message
@@ -126,13 +111,13 @@ export class BookingComponent {
     const bookingPayload = {
       id: 0,
       userID: userId,
-      roomID: this.selectedRoomId,
+      roomID: 0,
+      roomType: Number(this.bookingModel.roomType),
       checkInDate: this.bookingModel.checkInDate,
       checkOutDate: this.bookingModel.checkOutDate,
       status: 0,
       totalAmount: this.calculatedAmount
     };
-    debugger;
     this.appservice.booking(bookingPayload).subscribe({
       next: (response: any) => {
         this.loading = false;
@@ -146,7 +131,7 @@ export class BookingComponent {
         if (error?.error?.detail || error?.error?.message) {
           this.dateError = error.error.detail || error.error.message;
         } else if (error?.status === 409) {
-          this.dateError = 'Room is already booked for the selected dates.';
+          this.dateError = 'No rooms of this type are available for the selected dates.';
         } else {
           this.dateError = 'Booking failed. Please try again.';
         }

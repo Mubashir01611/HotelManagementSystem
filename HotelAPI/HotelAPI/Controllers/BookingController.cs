@@ -20,6 +20,8 @@ namespace HotelAPI.Controllers
         [HttpPost("AddBooking")]
         public async Task<IActionResult> Add(CreateBookingDto bookingDto)
         {
+            if (IsAdmin)
+                return Problem(detail: "Admins create bookings from Admin → Bookings → New booking, so the stay is recorded under the guest's name.", statusCode: StatusCodes.Status400BadRequest);
             var command = new CreateBookingCommand(bookingDto, CurrentUserId);
             var booking = await _mediator.Send(command);
             return Ok(booking);
@@ -53,6 +55,14 @@ namespace HotelAPI.Controllers
         {
             var command = new UpdateBookingCommand(updateBookingDto, updateBookingId, CurrentUserId, IsAdmin);
             var booking = await _mediator.Send(command);
+            return Ok(booking);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost("AdminCreate")]
+        public async Task<IActionResult> AdminCreate(AdminCreateBookingDto dto)
+        {
+            var booking = await _mediator.Send(new AdminCreateBookingCommand(dto, CurrentUserId));
             return Ok(booking);
         }
 

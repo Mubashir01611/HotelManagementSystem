@@ -3,7 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule, NgModel } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 import { LoaderService } from './Pages/_service/loader.service'; 
-import { LoaderComponent } from './shared/loader/loader.component'; 
+import { LoaderComponent } from './shared/loader/loader.component';
+import { DialogComponent } from './shared/dialog/dialog.component';
 
  @Component({
   selector: 'app-root',
@@ -12,7 +13,8 @@ import { LoaderComponent } from './shared/loader/loader.component';
     CommonModule,
     FormsModule,
     RouterOutlet,
-    LoaderComponent
+    LoaderComponent,
+    DialogComponent
    ],
     templateUrl: './app.component.html',
   styleUrl: './app.component.css',

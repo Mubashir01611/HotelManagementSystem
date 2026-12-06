@@ -71,6 +71,16 @@ namespace HotelAPI.Controllers
         }
 
         [Authorize(Roles = "Admin")]
+        [HttpPost("DeleteUsers")]
+        public async Task<IActionResult> DeleteMany(DeleteUsersDto dto)
+        {
+            var ids = dto.Ids.Distinct().ToList();
+            if (ids.Contains(CurrentUserId)) return BadRequest("You cannot delete your own account.");
+            var deleted = await _mediator.Send(new DeleteUsersCommand { Ids = ids });
+            return Ok(new { deleted });
+        }
+
+        [Authorize(Roles = "Admin")]
         [HttpPut("RestoreUser")]
         public async Task<IActionResult> Restore(int id)
         {

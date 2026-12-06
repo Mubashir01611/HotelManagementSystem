@@ -1,5 +1,6 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
+using Application.DTOs.Booking;
 using Application.DTOs.User;
 using Application.Exceptions;
 using Application.Interfaces;
@@ -119,6 +120,40 @@ namespace Persistence.Services
             user.IsDeleted = true;
             user.DeletedAt = DateTime.UtcNow;
             await _userRepository.UpdateAsync(user);
+        }
+
+        public async Task<int> CreateGuest(NewGuestDto guest)
+        {
+            var fullName = guest.FullName.Trim().ToLower();
+            var email = guest.Email.Trim().ToLower();
+            if (await _userRepository.UserExists(fullName))
+                throw new ConflictException($"A guest named '{guest.FullName.Trim()}' already exists. Choose them under \"Existing guest\" instead.");
+            if (await _userRepository.GetbyEmail(email) != null)
+                throw new ConflictException($"A guest with the email {email} already exists. Choose them under \"Existing guest\" instead.");
+
+            // Staff-created guests get an unguessable password; they cannot log in until a password reset flow exists.
+            using var hmac = new HMACSHA512();
+            var user = new Users
+            {
+                FullName = fullName,
+                Email = email,
+                PhoneNumber = guest.PhoneNumber?.Trim() ?? "",
+                Role = UserRole.Customer,
+                PasswordHash = hmac.ComputeHash(RandomNumberGenerator.GetBytes(32)),
+                PasswordSalt = hmac.Key,
+            };
+            await _userRepository.AddAsync(user);
+            return user.UserID;
+        }
+
+        public async Task<int> DeleteUsers(IReadOnlyCollection<int> ids)
+        {
+            if (ids.Count == 0)
+                throw new BadRequestException("Select at least one user to delete.");
+            if (ids.Count > 500)
+                throw new BadRequestException("You can delete at most 500 users at once.");
+
+            return await _userRepository.SoftDeleteManyAsync(ids, DateTime.UtcNow);
         }
 
         public async Task RestoreUser(int id)

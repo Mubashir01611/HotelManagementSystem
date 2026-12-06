@@ -1,7 +1,13 @@
 <div class="container mt-4">
-  <h2>Your Bookings</h2>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+    <h2 class="mb-0">Your Bookings</h2>
+    <div class="form-check form-switch mb-0" *ngIf="cancelledCount > 0">
+      <input class="form-check-input" type="checkbox" role="switch" id="showCancelled" [(ngModel)]="showCancelled" />
+      <label class="form-check-label" for="showCancelled">Show cancelled ({{ cancelledCount }})</label>
+    </div>
+  </div>
 
-  <table class="table table-bordered table-striped" *ngIf="bookings && bookings.length > 0; else noBookings">
+  <table class="table table-bordered table-striped" *ngIf="visibleBookings.length > 0; else noBookings">
     <thead>
       <tr>
         <!-- <th>Booking ID</th> -->
@@ -16,7 +22,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let booking of bookings">
+      <tr *ngFor="let booking of visibleBookings" [class.text-muted]="booking.status === 4">
         <!-- <td>{{ booking.id }}</td> -->
         <td>{{ booking.roomNumber }}</td>
         <td>{{ roomTypeMap[booking.roomType] }}</td>
@@ -37,7 +43,9 @@
   </table>
 
   <ng-template #noBookings>
-    <div class="alert alert-info mt-3">You have no bookings yet.</div>
+    <div class="alert alert-info mt-3">
+      {{ cancelledCount > 0 ? 'You have no active bookings. Switch on "Show cancelled" to see past cancellations.' : 'You have no bookings yet.' }}
+    </div>
   </ng-template>
 
 </div>
@@ -47,7 +55,7 @@
   <div class="modal-dialog modal-dialog-centered" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Modal title</h5>
+        <h5 class="modal-title">Edit booking</h5>
         <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close">
         </button>
       </div>
@@ -84,13 +92,14 @@
             <label class="col-form-label">Total Amount</label>
             <input type="number" class="form-control" [value]="selectedBooking.totalAmount"  name="totalAmount" readonly>
           </div>
+          <div class="alert alert-warning mt-3 mb-0 py-2" role="alert" *ngIf="editDateError">{{ editDateError }}</div>
 
 
         </form>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
-        <button type="button" class="btn btn-primary" (click)="updateBookingDetail(selectedBooking.bookingIntegerId,selectedBooking)">Save</button>
+        <button type="button" class="btn btn-primary" [disabled]="!!editDateError" (click)="updateBookingDetail(selectedBooking.bookingIntegerId,selectedBooking)">Save</button>
       </div>
     </div>    
   </div>

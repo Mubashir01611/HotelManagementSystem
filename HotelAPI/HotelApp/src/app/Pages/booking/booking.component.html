@@ -14,13 +14,9 @@
       <label>Email</label><span class="text-danger">*</span>
       <input class="form-control" [(ngModel)]="bookingModel.email" name="email"   />
     </div>
-    <div class="mb-3">
-    <label>Room Number</label><span class="text-danger">*</span>
-    <input class="form-control" [value]="roomNumber" readonly />
-  </div>
    <div class="mb-3">
-    <label for="roomType" class="form-label">Room Type</label><span class="text-danger">*</span>
-    <select class="form-select" id="roomType" name="roomType" [(ngModel)]="bookingModel.roomType" readonly>
+    <label for="roomType" class="form-label">Room Type</label>
+    <select class="form-select" id="roomType" name="roomType" [(ngModel)]="bookingModel.roomType" disabled>
       <option value="" disabled>Select a room type</option>
       <option value="0">Single</option>
       <option value="1">Double</option>
@@ -37,8 +33,9 @@
       <input type="date" class="form-control" [(ngModel)]="bookingModel.checkOutDate" name="checkOutDate"  (change)="calculateAmount()" />
     </div>
     <div class="mb-3">  
-      <label>Total Amount</label>
+      <label>Estimated Total (PKR)</label>
       <input class="form-control" [value]="calculatedAmount" readonly />
+      <div class="form-text">PKR {{ pricePerNight }} per night. Your room number is assigned when you book.</div>
     </div>
   <button  type="submit" class="btn btn-primary" [disabled]="!bookingForm.form.valid || !!dateError || loading">
     <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { AdminComplaint, AdminService, apiError, ComplaintStatus, complaintStatusNames } from '../../_service/admin.service';
+import { DialogService } from '../../../shared/dialog/dialog.service';
 
 @Component({
   selector: 'app-complaints',
@@ -15,7 +16,7 @@ export class ComplaintsComponent implements OnInit {
   statusNames = complaintStatusNames;
   statuses = [ComplaintStatus.Pending, ComplaintStatus.InProcess, ComplaintStatus.Resolved];
 
-  constructor(private admin: AdminService) { }
+  constructor(private admin: AdminService, private dialog: DialogService) { }
 
   ngOnInit() {
     this.admin.getComplaints().subscribe({
@@ -38,8 +39,12 @@ export class ComplaintsComponent implements OnInit {
     });
   }
 
-  remove(complaint: AdminComplaint) {
-    if (!confirm('Delete this complaint?')) return;
+  async remove(complaint: AdminComplaint) {
+    const confirmed = await this.dialog.confirm({
+      title: 'Delete complaint?',
+      message: `The complaint on booking #${complaint.bookingID} will be permanently removed.`,
+    });
+    if (!confirmed) return;
     this.admin.deleteComplaint(complaint.complaintID).subscribe({
       next: () => this.complaints = this.complaints.filter(c => c.complaintID !== complaint.complaintID),
       error: err => this.error = apiError(err, 'Could not delete the complaint.')

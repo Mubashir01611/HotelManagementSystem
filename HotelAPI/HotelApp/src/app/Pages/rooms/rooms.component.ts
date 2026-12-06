@@ -3,6 +3,10 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { AppserviceService } from '../_service/appservice.service';
+import { AuthServiceService } from '../_service/auth-service.service';
+
+// Static presentation for each room type; the numbers (price, rooms left) come from the API.
+interface CategoryInfo { name: string; image: string; tagline: string; features: string[]; }
 
 @Component({
   selector: 'app-rooms',
@@ -15,55 +19,53 @@ import { AppserviceService } from '../_service/appservice.service';
   styleUrl: './rooms.component.css'
 })
 export class RoomsComponent implements OnInit {
-  rooms: any[] = [];
+  categories: any[] = [];
   loading = false;
   error = '';
   search = { checkIn: '', checkOut: '' };
   searchedDates: { checkIn: string, checkOut: string } | null = null;
   today = new Date().toISOString().slice(0, 10);
 
-  constructor(private appservice: AppserviceService, private router: Router) { }
+  isAdmin: boolean;
+
+  readonly categoryInfo: { [roomType: number]: CategoryInfo } = {
+    0: { name: 'Single Room', image: '/assets/room1.jpg', tagline: 'Cozy and quiet, ideal for solo travelers',
+         features: ['Twin bed', 'Work desk', '1 guest'] },
+    1: { name: 'Double Room', image: '/assets/room9.jpg', tagline: 'Spacious comfort for couples or friends',
+         features: ['Queen or twin beds', 'Balcony options', '2 guests'] },
+    2: { name: 'Suite', image: '/assets/room8.jpg', tagline: 'Our most luxurious rooms with a separate living area',
+         features: ['King bed', 'Living room', 'Premium amenities'] }
+  };
+
+  constructor(private appservice: AppserviceService, private router: Router, auth: AuthServiceService) {
+    this.isAdmin = auth.isLoggedIn() && auth.isAdmin();
+  }
 
   ngOnInit() {
-    this.getAllRooms();
+    this.loadCategories();
   }
-roomImages: { [key: string]: string } = {
-  '101': '/assets/room1.jpg',
-  '102': '/assets/room4.jpg',
-  '103': '/assets/room3.jpg',
-  '201': '/assets/room9.jpg',
-  '202': '/assets/room2.jpg',
-  '203': '/assets/room6.jpg',
-  '301': '/assets/room5.jpg',
-  '302': '/assets/room7.jpg',
-  '303': '/assets/room8.jpg'
-};
 
-getRoomImage(room: any): string {
-  return this.roomImages[room.roomNumber] || '/assets/default-room.jpg';
-}
-roomTypeMap: { [key: number]: string } = {
-  0: 'Single',
-  1: 'Double',
-  2: 'Suite'
-};
-getRoomTypeName(room: any): string {
-  return this.roomTypeMap[room.roomType] || 'Unknown';
-}
-  getAllRooms() {
+  loadCategories(checkIn?: string, checkOut?: string) {
     this.loading = true;
-    this.appservice.getAllRooms().subscribe({
+    this.appservice.getRoomCategories(checkIn, checkOut).subscribe({
       next: (data: any) => {
-              console.log('Rooms API response:', data);
-
-      this.rooms = data.$values || []; // <-- Use $values property
+        this.categories = Array.isArray(data) ? data : (data.$values || []);
+        this.searchedDates = checkIn && checkOut ? { checkIn, checkOut } : null;
         this.loading = false;
       },
       error: err => {
-        this.error = 'Failed to load rooms.';
+        this.error = err?.error?.detail || 'Failed to load rooms.';
         this.loading = false;
       }
     });
+  }
+
+  info(category: any): CategoryInfo {
+    return this.categoryInfo[category.roomType] ?? { name: 'Room', image: '/assets/default-room.jpg', tagline: '', features: [] };
+  }
+
+  isSoldOut(category: any): boolean {
+    return category.availableRooms === 0;
   }
 
   searchAvailable() {
@@ -72,34 +74,22 @@ getRoomTypeName(room: any): string {
       this.error = 'Choose a check-out date after the check-in date.';
       return;
     }
-    this.loading = true;
-    this.appservice.getAvailableRooms(this.search.checkIn, this.search.checkOut).subscribe({
-      next: (data: any) => {
-        this.rooms = data.$values || [];
-        this.searchedDates = { ...this.search };
-        this.loading = false;
-      },
-      error: err => {
-        this.error = err?.error?.detail || 'Failed to search rooms.';
-        this.loading = false;
-      }
-    });
+    this.loadCategories(this.search.checkIn, this.search.checkOut);
   }
 
   clearSearch() {
     this.search = { checkIn: '', checkOut: '' };
-    this.searchedDates = null;
-    this.getAllRooms();
+    this.error = '';
+    this.loadCategories();
   }
 
-  bookNow(room: any) {
+  bookNow(category: any) {
+    if (this.isSoldOut(category)) return;
     this.router.navigate(['/booking'], {
       state: {
-        room: {
-          id: room.id,
-          roomNumber: room.roomNumber,
-          roomType: room.roomType,
-          pricePerNight: room.pricePerNight
+        category: {
+          roomType: category.roomType,
+          pricePerNight: category.pricePerNight
         },
         dates: this.searchedDates
       }

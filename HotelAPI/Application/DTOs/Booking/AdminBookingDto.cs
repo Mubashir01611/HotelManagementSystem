@@ -9,6 +9,8 @@ namespace Application.DTOs.Booking
         public string GuestName { get; set; } = "";
         public string GuestEmail { get; set; } = "";
         public bool GuestDeleted { get; set; }
+        public int? CreatedByUserId { get; set; }
+        public string? CreatedByName { get; set; }
         public int RoomID { get; set; }
         public string RoomNumber { get; set; } = "";
         public RoomType RoomType { get; set; }

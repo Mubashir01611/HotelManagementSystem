@@ -25,6 +25,8 @@ export interface AdminBooking {
   guestName: string;
   guestEmail: string;
   guestDeleted: boolean;
+  createdByUserId: number | null;
+  createdByName: string | null;
   roomID: number;
   roomNumber: string;
   roomType: number;
@@ -33,6 +35,21 @@ export interface AdminBooking {
   status: BookingStatus;
   totalAmount: number | null;
   createdAt: string;
+}
+
+export interface NewGuest {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+}
+
+export interface AdminCreateBooking {
+  userId: number | null;
+  newGuest: NewGuest | null;
+  roomID: number;
+  checkInDate: string;
+  checkOutDate: string;
+  status: BookingStatus;
 }
 
 export interface AdminUser {
@@ -72,6 +89,12 @@ export class AdminService {
   deleteRoom(id: number) { return this.http.delete(this.api + 'Room/DeleteRoom', { params: { id }, responseType: 'text' }); }
 
   getBookings() { return values<AdminBooking>(this.http.get(this.api + 'Booking/GetBooking')); }
+  getAvailableRooms(checkIn: string, checkOut: string) {
+    return values<AdminRoom>(this.http.get(this.api + 'Room/Available', { params: { checkIn, checkOut } }));
+  }
+  createBooking(booking: AdminCreateBooking) {
+    return this.http.post<{ bookingIntegerId: number }>(this.api + 'Booking/AdminCreate', booking);
+  }
   updateBookingStatus(id: number, status: BookingStatus) {
     return this.http.put<AdminBooking>(this.api + 'Booking/UpdateStatus/' + id, { status });
   }
@@ -80,6 +103,7 @@ export class AdminService {
     return values<AdminUser>(this.http.get(this.api + 'User/GetUsers', { params: { includeDeleted } }));
   }
   deleteUser(id: number) { return this.http.delete(this.api + 'User/DeleteUser', { params: { id }, responseType: 'text' }); }
+  deleteUsers(ids: number[]) { return this.http.post<{ deleted: number }>(this.api + 'User/DeleteUsers', { ids }); }
   restoreUser(id: number) { return this.http.put(this.api + 'User/RestoreUser', null, { params: { id }, responseType: 'text' }); }
 
   getComplaints() { return values<AdminComplaint>(this.http.get(this.api + 'Complaint/GetComplaint')); }

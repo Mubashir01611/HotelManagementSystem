@@ -9,5 +9,6 @@ namespace HotelAPI.IRepository.User
         Task<Users> GetbyEmail(string fullEmail);
         Task<IEnumerable<Users>> GetAllIncludingDeletedAsync();
         Task<Users?> GetByIdIncludingDeletedAsync(int id);
+        Task<int> SoftDeleteManyAsync(IReadOnlyCollection<int> ids, DateTime deletedAt);
     }
 }

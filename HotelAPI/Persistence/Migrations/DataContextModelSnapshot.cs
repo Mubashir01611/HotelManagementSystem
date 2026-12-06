@@ -42,6 +42,9 @@ namespace HotelAPI.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
                     b.Property<int>("RoomID")
                         .HasColumnType("int");
 
@@ -55,6 +58,8 @@ namespace HotelAPI.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("BookingID");
+
+                    b.HasIndex("CreatedByUserId");
 
                     b.HasIndex("RoomID");
 
@@ -277,6 +282,11 @@ namespace HotelAPI.Migrations
 
             modelBuilder.Entity("Bookings", b =>
                 {
+                    b.HasOne("Users", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Rooms", "Room")
                         .WithMany("Bookings")
                         .HasForeignKey("RoomID")
@@ -288,6 +298,8 @@ namespace HotelAPI.Migrations
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("CreatedBy");
 
                     b.Navigation("Room");
 

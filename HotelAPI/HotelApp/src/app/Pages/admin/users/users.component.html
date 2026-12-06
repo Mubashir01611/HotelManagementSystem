@@ -11,19 +11,43 @@
   </div>
 </div>
 
+<div *ngIf="selected.size > 0"
+     class="d-flex flex-wrap align-items-center gap-2 mb-3 px-3 py-2 rounded border bg-body-secondary"
+     role="region" aria-label="Bulk actions">
+  <span class="fw-semibold">{{ selected.size }} selected</span>
+  <button type="button" class="btn btn-sm btn-link text-decoration-none" (click)="clearSelection()">Clear</button>
+  <button type="button" class="btn btn-sm btn-danger ms-auto" (click)="deleteSelected()" [disabled]="deleting">
+    <span *ngIf="deleting" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+    Delete selected
+  </button>
+</div>
+
 <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
 <div *ngIf="loading" class="text-muted">Loading…</div>
 
 <div class="table-responsive" *ngIf="!loading">
   <table class="table table-hover align-middle bg-body">
     <thead>
-      <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th><th></th></tr>
+      <tr>
+        <th style="width: 2.5rem">
+          <input class="form-check-input" type="checkbox" aria-label="Select all users shown"
+                 [checked]="allVisibleSelected" [indeterminate]="someVisibleSelected"
+                 (change)="toggleAllVisible($any($event.target).checked)" />
+        </th>
+        <th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th><th></th>
+      </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let u of visible" [class.text-muted]="u.isDeleted">
+      <tr *ngFor="let u of visible" [class.text-muted]="u.isDeleted" [class.table-active]="selected.has(u.id)">
+        <td>
+          <input *ngIf="canSelect(u)" class="form-check-input" type="checkbox"
+                 [attr.aria-label]="'Select ' + u.fullName"
+                 [checked]="selected.has(u.id)" (change)="toggle(u, $any($event.target).checked)" />
+        </td>
         <td class="text-capitalize">
           {{ u.fullName }}
           <span *ngIf="u.isDeleted" class="badge text-bg-secondary ms-1" [title]="'Deleted ' + (u.deletedAt | date: 'medium')">Deleted</span>
+          <span *ngIf="u.id === currentUserId" class="badge text-bg-info ms-1">You</span>
         </td>
         <td>{{ u.email }}</td>
         <td>{{ u.phoneNumber }}</td>
@@ -41,7 +65,7 @@
           </ng-template>
         </td>
       </tr>
-      <tr *ngIf="visible.length === 0"><td colspan="6" class="text-muted">No users match.</td></tr>
+      <tr *ngIf="visible.length === 0"><td colspan="7" class="text-muted">No users match.</td></tr>
     </tbody>
   </table>
 </div>

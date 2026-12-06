@@ -1,4 +1,5 @@
-﻿using Application.DTOs.User;
+﻿using Application.DTOs.Booking;
+using Application.DTOs.User;
 using HotelAPI.DTOs.User;
 
 namespace Application.Interfaces.IServices
@@ -12,5 +13,7 @@ namespace Application.Interfaces.IServices
         Task<GetUserDto> UpdateUser(int id, UpdateUserDto userDto);
         Task DeleteUser(int id);
         Task RestoreUser(int id);
+        Task<int> DeleteUsers(IReadOnlyCollection<int> ids);
+        Task<int> CreateGuest(NewGuestDto guest);
     }
 }

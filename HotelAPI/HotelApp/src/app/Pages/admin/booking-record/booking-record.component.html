@@ -1,4 +1,10 @@
-<h3 class="mb-3">Bookings</h3>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Bookings</h3>
+  <button type="button" class="btn btn-primary" (click)="showNewBooking = true" [disabled]="showNewBooking">New booking</button>
+</div>
+
+<app-new-booking-form *ngIf="showNewBooking"
+                      (created)="onBookingCreated($event)" (cancelled)="showNewBooking = false"></app-new-booking-form>
 
 <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
 
@@ -32,6 +38,7 @@
             <span *ngIf="b.guestDeleted" class="badge text-bg-secondary ms-1">Deleted user</span>
           </div>
           <div class="small text-muted">{{ b.guestEmail }}</div>
+          <div *ngIf="bookedByStaff(b)" class="small text-primary-emphasis text-capitalize">Booked by {{ b.createdByName ?? 'staff' }}</div>
         </td>
         <td>{{ b.roomNumber }} <span class="small text-muted">{{ roomTypeNames[b.roomType] }}</span></td>
         <td>{{ b.checkInDate | date: 'mediumDate' }}</td>
