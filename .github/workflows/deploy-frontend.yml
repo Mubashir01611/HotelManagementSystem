@@ -36,6 +36,8 @@ jobs:
         env:
           API_URL: ${{ vars.API_URL }}
         run: |
+          # Strip whitespace/newlines a pasted variable value may carry.
+          API_URL="$(printf '%s' "$API_URL" | tr -d '[:space:]')"
           if [ -z "$API_URL" ]; then
             echo "::error::Set the repository variable API_URL (Settings > Secrets and variables > Actions > Variables), e.g. https://your-api-host/api/"
             exit 1
