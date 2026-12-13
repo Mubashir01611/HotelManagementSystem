@@ -89,12 +89,18 @@ builder.Services.AddHangfire(x =>
 builder.Services.AddHangfireServer();
 
 
+// Outside Development only the configured frontend origins may call the API (Cors:AllowedOrigins, origin only - no path).
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
+        if (builder.Environment.IsDevelopment())
+            policy.AllowAnyOrigin();
+        else
+            policy.WithOrigins(allowedOrigins);
+
+        policy.AllowAnyMethod()
               .AllowAnyHeader();
     });
 });

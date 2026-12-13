@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
@@ -10,7 +11,7 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 export class AuthServiceService {
   private jwtHelper = new JwtHelperService();
 
-  private apiEndpoint = 'http://localhost:5263/api/';
+  private apiEndpoint = environment.apiUrl;
 
   constructor(
     private http: HttpClient,

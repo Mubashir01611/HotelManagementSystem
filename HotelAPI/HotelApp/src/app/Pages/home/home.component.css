@@ -1,7 +1,7 @@
 .home-section {
     position: relative;
     height: 60vh;
-    background: url('/assets/resort1.jpg') center center/cover no-repeat;
+    background: center center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;

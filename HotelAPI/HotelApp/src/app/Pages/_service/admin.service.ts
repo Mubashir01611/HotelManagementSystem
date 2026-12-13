@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 
@@ -77,7 +78,7 @@ const values = <T>(source: Observable<any>): Observable<T[]> => source.pipe(map(
 
 @Injectable({ providedIn: 'root' })
 export class AdminService {
-  private api = 'http://localhost:5263/api/';
+  private api = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { environment } from '../../../environments/environment';
 
 import { HttpClient } from '@angular/common/http';
 
@@ -6,8 +7,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class AppserviceService {
-  // TODO: Move to environment.ts
-  private apiEndpoint = 'http://localhost:5263/api/';
+  private apiEndpoint = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 

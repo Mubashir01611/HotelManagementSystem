@@ -29,11 +29,11 @@ export class RoomsComponent implements OnInit {
   isAdmin: boolean;
 
   readonly categoryInfo: { [roomType: number]: CategoryInfo } = {
-    0: { name: 'Single Room', image: '/assets/room1.jpg', tagline: 'Cozy and quiet, ideal for solo travelers',
+    0: { name: 'Single Room', image: 'assets/room1.jpg', tagline: 'Cozy and quiet, ideal for solo travelers',
          features: ['Twin bed', 'Work desk', '1 guest'] },
-    1: { name: 'Double Room', image: '/assets/room9.jpg', tagline: 'Spacious comfort for couples or friends',
+    1: { name: 'Double Room', image: 'assets/room9.jpg', tagline: 'Spacious comfort for couples or friends',
          features: ['Queen or twin beds', 'Balcony options', '2 guests'] },
-    2: { name: 'Suite', image: '/assets/room8.jpg', tagline: 'Our most luxurious rooms with a separate living area',
+    2: { name: 'Suite', image: 'assets/room8.jpg', tagline: 'Our most luxurious rooms with a separate living area',
          features: ['King bed', 'Living room', 'Premium amenities'] }
   };
 
@@ -61,7 +61,7 @@ export class RoomsComponent implements OnInit {
   }
 
   info(category: any): CategoryInfo {
-    return this.categoryInfo[category.roomType] ?? { name: 'Room', image: '/assets/default-room.jpg', tagline: '', features: [] };
+    return this.categoryInfo[category.roomType] ?? { name: 'Room', image: 'assets/default-room.jpg', tagline: '', features: [] };
   }
 
   isSoldOut(category: any): boolean {
