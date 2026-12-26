@@ -7,6 +7,16 @@
     </div>
   </div>
 
+  <ng-container *ngIf="loaded">
+  <!-- Could not load: one inline message with a retry, nothing else -->
+  <div class="mh-card state-card" *ngIf="loadError; else bookingsView" role="alert">
+    <span class="state-card__icon is-error"><fa-icon [icon]="warn"></fa-icon></span>
+    <h3>We couldn't load your bookings</h3>
+    <p>{{ loadError }}</p>
+    <button type="button" class="mh-btn mh-btn-primary" (click)="loadBookings()">Try again</button>
+  </div>
+
+  <ng-template #bookingsView>
   <table class="table table-bordered table-striped" *ngIf="visibleBookings.length > 0; else noBookings">
     <thead>
       <tr>
@@ -43,10 +53,21 @@
   </table>
 
   <ng-template #noBookings>
-    <div class="alert alert-info mt-3">
-      {{ cancelledCount > 0 ? 'You have no active bookings. Switch on "Show cancelled" to see past cancellations.' : 'You have no bookings yet.' }}
+    <div class="mh-card state-card">
+      <span class="state-card__icon"><fa-icon [icon]="bed"></fa-icon></span>
+      <ng-container *ngIf="cancelledCount > 0; else firstStay">
+        <h3>No active bookings</h3>
+        <p>Switch on "Show cancelled" above to see your past cancellations, or plan a new stay.</p>
+      </ng-container>
+      <ng-template #firstStay>
+        <h3>You have no bookings yet</h3>
+        <p>When you book a room, it will appear here. You can change your dates or cancel at any time.</p>
+      </ng-template>
+      <a routerLink="/room" class="mh-btn mh-btn-primary">Browse rooms</a>
     </div>
   </ng-template>
+  </ng-template>
+  </ng-container>
 
 </div>
 

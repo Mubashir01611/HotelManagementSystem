@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faTrash, faEdit } from '@fortawesome/free-solid-svg-icons';
+import { faTrash, faEdit, faBed, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { LoaderService } from '../_service/loader.service';
 import { BookingHelperService } from '../_service/bookin-helper-service.service';
 import { AuthServiceService } from '../_service/auth-service.service';
@@ -40,6 +40,8 @@ export class UserdashboardComponent implements OnInit {
   statusNames = bookingStatusNames;
   trash = faTrash;
   edit = faEdit;
+  bed = faBed;
+  warn = faTriangleExclamation;
   isLoading: boolean = false;
   bookings: any[] = [];
   showCancelled = false;
@@ -65,24 +67,37 @@ export class UserdashboardComponent implements OnInit {
     private dialog: DialogService,
   ) { }
 
+  // Exactly one of these states is shown: loading, loadError, the bookings table, or the empty state.
+  loaded = false;
+  loadError = '';
+
   ngOnInit() {
     const payload = this.authService.getUserPayload();
     if (payload) {
       this.bookingModel.email = payload.email || '';
-      this.loaderService.show();
-      this.appservice.getMyBookings().subscribe({
-        next: (data: any) => {
-          console.log("Bookings:", data);
-          this.bookings = data?.$values || [];
-          this.loaderService.hide();
-        },
-        error: err => {
-          this.bookings = [];
-          this.loaderService.hide();
-          this.dialog.notify({ title: 'Could not load bookings', message: apiError(err, 'Please refresh the page and try again.'), tone: 'error' });
-        }
-      });
+      this.loadBookings();
     }
+  }
+
+  loadBookings() {
+    this.loaded = false;
+    this.loadError = '';
+    this.loaderService.show();
+    this.appservice.getMyBookings().subscribe({
+      next: (data: any) => {
+        this.bookings = Array.isArray(data) ? data : (data?.$values || []);
+        this.loaded = true;
+        this.loaderService.hide();
+      },
+      error: err => {
+        this.bookings = [];
+        this.loaderService.hide();
+        // A 401 means the session expired; the auth interceptor already sent the user to sign in.
+        if (err?.status === 401) return;
+        this.loadError = apiError(err, 'Something went wrong on our side. Please try again in a moment.');
+        this.loaded = true;
+      }
+    });
   }
 
   showModal = false;

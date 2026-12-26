@@ -29,7 +29,23 @@ export class AuthServiceService {
 
   isLoggedIn(): boolean {
     const token = localStorage.getItem('token');
-    return token != null && !this.jwtHelper.isTokenExpired(token);
+    if (!token || token === 'null' || token === 'undefined') return false;
+    try {
+      return !this.jwtHelper.isTokenExpired(token);
+    } catch {
+      return false; // malformed token
+    }
+  }
+
+  /** True when a token is stored but no longer valid (expired or malformed). */
+  hasStaleToken(): boolean {
+    return !!localStorage.getItem('token') && !this.isLoggedIn();
+  }
+
+  /** Drops an expired session and sends the user to sign in, returning them to `returnUrl` afterwards. */
+  expireSession(returnUrl: string): void {
+    localStorage.removeItem('token');
+    this.router.navigate(['/login'], { queryParams: { returnUrl, expired: 1 } });
   }
 
   getDecodedToken(): any {

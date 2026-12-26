@@ -1,22 +1,20 @@
-import { CanActivateFn ,Router} from '@angular/router';
-import { inject } from '@angular/core'; 
+import { CanActivateFn, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { AuthServiceService } from '../_service/auth-service.service';
 
-// This guard checks if the user is authenticated before allowing access to certain routes
-// If the user is not authenticated, they are redirected to the login page
+// Lets signed-in users through. A missing token goes to sign in; an expired one is cleared
+// first so the sign-in page can say the session expired.
 export const authGuard: CanActivateFn = (route, state) => {
- const isLoggedIn = !!localStorage.getItem('token'); // Check if user is logged in
-  const router = inject(Router); // Inject the Router service
-  console.log('AuthGuard: isLoggedIn =', isLoggedIn);
-if (!isLoggedIn) {
-    console.log('AuthGuard: Redirecting to login');
-    try {
-      router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
-    } catch (error) {
-      console.error('AuthGuard: Error during redirection', error);
-    }
+  const auth = inject(AuthServiceService);
+  const router = inject(Router);
+
+  if (auth.isLoggedIn()) {
+    return true;
+  }
+  if (auth.hasStaleToken()) {
+    auth.expireSession(state.url);
     return false;
   }
-  console.log('AuthGuard: Access granted');
-
-  return true; // Allow access if authenticated
+  router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
+  return false;
 };
