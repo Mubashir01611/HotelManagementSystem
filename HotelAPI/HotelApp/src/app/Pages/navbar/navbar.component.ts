@@ -1,15 +1,16 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { isPlatformBrowser } from '@angular/common';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faBars, faHotel, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { AuthServiceService } from '../_service/auth-service.service';
 
 @Component({
   selector: 'app-navbar',
   imports: [
     CommonModule,
-    RouterModule
+    RouterModule,
+    FontAwesomeModule,
   ],
   standalone: true,
   templateUrl: './navbar.component.html',
@@ -18,6 +19,11 @@ import { AuthServiceService } from '../_service/auth-service.service';
 export class NavbarComponent implements OnInit {
   isLoggedIn = false;
   isAdmin = false;
+  menuOpen = false;
+
+  readonly faHotel = faHotel;
+  readonly faBars = faBars;
+  readonly faXmark = faXmark;
 
   constructor(
     private router: Router,
@@ -26,19 +32,24 @@ export class NavbarComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-     if (isPlatformBrowser(this.platformId)) {
-    const token = localStorage.getItem('token');
-    this.isLoggedIn = !!token && token !== 'null' && token !== 'undefined' && token.trim() !== '';
-    this.isAdmin = this.isLoggedIn && this.auth.isAdmin();
+    if (isPlatformBrowser(this.platformId)) {
+      // An expired token counts as signed out, so the menu never offers pages the API would reject.
+      this.isLoggedIn = this.auth.isLoggedIn();
+      this.isAdmin = this.isLoggedIn && this.auth.isAdmin();
+    }
   }
+
+  closeMenu() {
+    this.menuOpen = false;
   }
 
   logout() {
     if (isPlatformBrowser(this.platformId)) {
       localStorage.removeItem('token');
-      this.isLoggedIn = false;
-
     }
+    this.isLoggedIn = false;
+    this.isAdmin = false;
+    this.closeMenu();
     this.router.navigate(['/home']);
   }
 }

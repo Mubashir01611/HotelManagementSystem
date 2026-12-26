@@ -1,59 +1,73 @@
-<div class="container mt-4">
-  <h2>Our Rooms</h2>
-  <p class="text-muted">Pick a room type and your dates. We assign you a room when you book.</p>
+<section class="mh-page-head">
+  <div class="container">
+    <p class="mh-eyebrow">Rooms and suites</p>
+    <h1>Choose your room</h1>
+    <p>Pick a room type and your dates. We assign you a specific room when you book.</p>
+  </div>
+</section>
 
-  <form class="row g-2 align-items-end mb-4" (ngSubmit)="searchAvailable()">
-    <div class="col-sm-4">
-      <label class="form-label" for="searchCheckIn">Check-in</label>
-      <input id="searchCheckIn" type="date" class="form-control" name="checkIn" [min]="today" [(ngModel)]="search.checkIn" />
+<section class="container rooms">
+  <form class="search mh-card" (ngSubmit)="searchAvailable()" aria-label="Check availability">
+    <div>
+      <label class="mh-label" for="searchCheckIn">Check-in</label>
+      <input id="searchCheckIn" type="date" class="mh-input" name="checkIn" [min]="today" [(ngModel)]="search.checkIn" />
     </div>
-    <div class="col-sm-4">
-      <label class="form-label" for="searchCheckOut">Check-out</label>
-      <input id="searchCheckOut" type="date" class="form-control" name="checkOut" [min]="search.checkIn || today" [(ngModel)]="search.checkOut" />
+    <div>
+      <label class="mh-label" for="searchCheckOut">Check-out</label>
+      <input id="searchCheckOut" type="date" class="mh-input" name="checkOut" [min]="search.checkIn || today" [(ngModel)]="search.checkOut" />
     </div>
-    <div class="col-sm-4 d-flex gap-2">
-      <button type="submit" class="btn btn-primary">Check availability</button>
-      <button *ngIf="searchedDates" type="button" class="btn btn-outline-secondary" (click)="clearSearch()">Clear dates</button>
+    <div class="search__actions">
+      <button type="submit" class="mh-btn mh-btn-primary">
+        <fa-icon [icon]="faMagnifyingGlass"></fa-icon> Check availability
+      </button>
+      <button *ngIf="searchedDates" type="button" class="mh-btn mh-btn-outline" (click)="clearSearch()">Clear</button>
     </div>
   </form>
 
-  <p class="text-muted small" *ngIf="!loading && categories.length">
-    <ng-container *ngIf="searchedDates; else tonight">
-      Availability from {{ searchedDates.checkIn }} to {{ searchedDates.checkOut }}.
-    </ng-container>
-    <ng-template #tonight>Showing availability for tonight. Pick dates to check your stay.</ng-template>
+  <div class="mh-alert mh-alert-error mb-4" *ngIf="error" role="alert">{{ error }}</div>
+
+  <p class="rooms__status" *ngIf="!loading && categories.length">
+    <fa-icon [icon]="faCalendar"></fa-icon>
+    <span *ngIf="searchedDates; else tonight">Showing availability from <strong>{{ searchedDates.checkIn | date:'mediumDate' }}</strong> to <strong>{{ searchedDates.checkOut | date:'mediumDate' }}</strong>.</span>
+    <ng-template #tonight><span>Showing availability for tonight. Pick dates to check your stay.</span></ng-template>
   </p>
 
-  <div *ngIf="loading" class="text-center my-4">
-    <span class="spinner-border"></span> Loading rooms...
+  <div *ngIf="loading" class="rooms__loading">
+    <span class="spinner-border spinner-border-sm"></span> Loading rooms…
   </div>
-  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
 
-  <div class="row" *ngIf="categories.length > 0">
-    <div class="col-md-4 mb-4" *ngFor="let category of categories">
-      <div class="card h-100 category-card" [class.sold-out]="isSoldOut(category)">
-        <div class="image-wrap">
-          <img [src]="info(category).image" [alt]="info(category).name" class="card-img-top" />
+  <div class="row g-4" *ngIf="!loading && categories.length > 0">
+    <div class="col-md-6 col-lg-4" *ngFor="let category of categories">
+      <article class="mh-room-card" [class.is-sold-out]="isSoldOut(category)">
+        <div class="mh-room-card__media">
+          <img [src]="info(category).image" [alt]="info(category).name" />
+          <span class="mh-room-card__badge" *ngIf="category.totalRooms > 0"
+                [class.is-out]="isSoldOut(category)"
+                [class.is-low]="!isSoldOut(category) && category.availableRooms <= 2">
+            {{ isSoldOut(category) ? 'Fully booked' : category.availableRooms + ' available' }}
+          </span>
         </div>
-        <div class="card-body d-flex flex-column">
-          <h5 class="card-title">{{ info(category).name }}</h5>
-          <p class="card-text text-muted mb-2">{{ info(category).tagline }}</p>
-          <ul class="list-inline features mb-3">
-            <li class="list-inline-item" *ngFor="let feature of info(category).features">{{ feature }}</li>
+        <div class="mh-room-card__body">
+          <h3>{{ info(category).name }}</h3>
+          <p class="mh-room-card__tagline">{{ info(category).tagline }}</p>
+          <ul class="mh-room-card__features">
+            <li *ngFor="let feature of info(category).features">
+              <fa-icon [icon]="faCheck"></fa-icon>{{ feature }}
+            </li>
           </ul>
-          <div class="mt-auto d-flex justify-content-between align-items-end">
-            <div *ngIf="category.totalRooms > 0">
-              <span class="text-muted small">From</span><br>
-              <span class="price">PKR {{ category.pricePerNight | number:'1.0-0' }}</span>
-              <span class="text-muted small"> / night</span>
+          <div class="mh-room-card__footer">
+            <div *ngIf="category.totalRooms > 0; else unavailable">
+              <span class="mh-price-label">From</span>
+              <span class="mh-price">PKR {{ category.pricePerNight | number:'1.0-0' }} <small>/ night</small></span>
             </div>
-            <button *ngIf="!isAdmin" type="button" class="btn btn-primary"
+            <ng-template #unavailable><span class="mh-price-label">Currently unavailable</span></ng-template>
+            <button *ngIf="!isAdmin" type="button" class="mh-btn mh-btn-primary mh-btn-sm"
                     [disabled]="isSoldOut(category)" (click)="bookNow(category)">
-              {{ isSoldOut(category) ? (category.totalRooms === 0 ? 'Unavailable' : 'Fully booked') : 'Book Now' }}
+              {{ isSoldOut(category) ? (category.totalRooms === 0 ? 'Unavailable' : 'Fully booked') : 'Book now' }}
             </button>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </div>
-</div>
+</section>

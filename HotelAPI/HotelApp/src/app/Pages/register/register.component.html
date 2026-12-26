@@ -1,51 +1,75 @@
-<div class="container-fluid">
-
-    <div class="row">
-        <div class="col-md-12">
-            <h1>Welcome to MyHotel</h1>
-            <p>Register to Experience luxury and comfort like never before.</p>
-        </div>
+<div class="mh-auth">
+  <aside class="mh-auth__visual" style="background-image: url('assets/resort2.jpg')">
+    <a class="mh-brand mh-brand--light" routerLink="/home">
+      <span class="mh-brand__mark"><fa-icon [icon]="faHotel"></fa-icon></span>
+      MyHotel
+    </a>
+    <div>
+      <h2>Book faster with an account.</h2>
+      <p>Create a free account to reserve rooms, manage your dates and keep track of every stay.</p>
     </div>
+  </aside>
 
-    <div class="container" id="container">
-        <div class="form-container sign-in-container">
-            <form #registerForm="ngForm" (ngSubmit)="onRegister()" class="form" action="#">
-                <h1>Sign Up 👋</h1>
+  <main class="mh-auth__panel">
+    <div class="mh-auth__form">
+      <div class="mh-auth__top">
+        <a class="mh-brand" routerLink="/home">
+          <span class="mh-brand__mark"><fa-icon [icon]="faHotel"></fa-icon></span>
+          MyHotel
+        </a>
+        <a class="mh-auth__back" routerLink="/home"><fa-icon [icon]="faArrowLeft"></fa-icon> Back to home</a>
+      </div>
 
-                <input type="text" name="userName" placeholder="📧 Name" [(ngModel)]="registerModel.fullName"
-                      />
+      <h1>Create your account</h1>
+      <p class="mh-auth__sub">It only takes a minute.</p>
 
-
-                <input type="email" name="email" placeholder="📨 Email " [(ngModel)]="registerModel.email"   />
-                 <div style="position:relative;">
-
-                     <input [type]="showPassword ? 'text' : 'password'" name="password" placeholder="🔒 Password"
-                     [(ngModel)]="registerModel.password" required style="padding-right: 4.5rem;" />
-                     <span style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;"
-                     (click)="togglePassword()">
-                     {{ showPassword ? '🙈' : '👁️' }}
-                    </span>
-                </div>
-
-
-                <input type="text" name="phoneNumber" placeholder="📞 Phone Number"
-                    [(ngModel)]="registerModel.phoneNumber"   />
-
-                 <span *ngIf="registerError" style="color:red;">Registration failed. Please try again.</span>
-
-
-                <span>Already have an Account?<a [routerLink]="'/login'">Login here</a> </span>
-
-                <button type="submit" [disabled]="!registerForm.form.valid || loading"
-                    class="btn btn-warning w-100 mt-3 d-flex align-items-center justify-content-center"
-                    style="height: 42px; position:relative;">
-
-                    <span *ngIf="loading" class="d-flex align-items-center">
-                        <span class="spinner-border spinner-border-md text-light mt-3 me2"></span>
-                        <!-- <span class=" mt-3">Signing in...</span> -->
-                    </span>
-                    <span class="mt-2" *ngIf="!loading">Sign Up</span>
-                </button>            </form>
+      <form #registerForm="ngForm" (ngSubmit)="onRegister()" novalidate>
+        <div class="mh-field">
+          <label class="mh-label" for="fullName">Full name</label>
+          <input id="fullName" type="text" class="mh-input" name="fullName" autocomplete="name" maxlength="100"
+                 placeholder="e.g. Sara Ahmed" [(ngModel)]="registerModel.fullName" required />
+          <p class="mh-hint mb-0">You will use this name to sign in.</p>
         </div>
+
+        <div class="mh-field">
+          <label class="mh-label" for="email">Email</label>
+          <input id="email" type="email" class="mh-input" name="email" autocomplete="email" maxlength="100"
+                 placeholder="you@example.com" [(ngModel)]="registerModel.email" #emailCtrl="ngModel" required email />
+          <p class="mh-error-text mb-0" *ngIf="emailCtrl.touched && emailCtrl.errors?.['email']">Enter a valid email address.</p>
+        </div>
+
+        <div class="mh-field">
+          <label class="mh-label" for="phoneNumber">Phone number <span class="mh-optional">(optional)</span></label>
+          <input id="phoneNumber" type="tel" class="mh-input" name="phoneNumber" autocomplete="tel" maxlength="15"
+                 placeholder="03xx xxxxxxx" [(ngModel)]="registerModel.phoneNumber" />
+        </div>
+
+        <div class="mh-field">
+          <label class="mh-label" for="password">Password</label>
+          <div class="mh-password">
+            <input id="password" [type]="showPassword ? 'text' : 'password'" class="mh-input" name="password"
+                   autocomplete="new-password" placeholder="At least 6 characters"
+                   [(ngModel)]="registerModel.password" #passwordCtrl="ngModel" required minlength="6" />
+            <button type="button" class="mh-password-toggle" (click)="togglePassword()"
+                    [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                    [attr.aria-pressed]="showPassword">
+              <fa-icon [icon]="showPassword ? faEyeSlash : faEye"></fa-icon>
+            </button>
+          </div>
+          <p class="mh-error-text mb-0" *ngIf="passwordCtrl.touched && passwordCtrl.errors?.['minlength']">
+            Password must be at least 6 characters.
+          </p>
+        </div>
+
+        <div class="mh-alert mh-alert-error mb-3" *ngIf="registerError" role="alert">{{ registerError }}</div>
+
+        <button type="submit" class="mh-btn mh-btn-primary mh-btn-block mt-2" [disabled]="!registerForm.form.valid || loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+          {{ loading ? 'Creating account…' : 'Create account' }}
+        </button>
+      </form>
+
+      <p class="mh-auth__switch">Already have an account? <a routerLink="/login">Sign in</a></p>
     </div>
+  </main>
 </div>

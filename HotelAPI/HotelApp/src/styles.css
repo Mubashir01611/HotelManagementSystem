@@ -5,3 +5,277 @@
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 body.dialog-open { overflow: hidden; }
+
+/* ==========================================================================
+   Public site design system (prefix: mh-)
+   Minimal and modern: white surfaces, slate text, one teal accent.
+   Scoped to the public pages so the admin dashboard keeps its own look.
+   ========================================================================== */
+:root {
+  --mh-ink: #0f172a;
+  --mh-body: #334155;
+  --mh-muted: #64748b;
+  --mh-line: #e2e8f0;
+  --mh-line-strong: #cbd5e1;
+  --mh-surface: #f8fafc;
+  --mh-accent: #0f766e;
+  --mh-accent-hover: #115e59;
+  --mh-accent-soft: #f0fdfa;
+  --mh-radius: 12px;
+  --mh-radius-sm: 8px;
+  --mh-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+  --mh-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.mh-site,
+.mh-auth {
+  font-family: var(--mh-font);
+  color: var(--mh-body);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+.mh-site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.mh-site > main { flex: 1; }
+
+.mh-site :is(h1, h2, h3, h4, h5),
+.mh-auth :is(h1, h2, h3) {
+  font-family: var(--mh-font);
+  color: var(--mh-ink);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Buttons */
+.mh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--mh-radius-sm);
+  font-family: var(--mh-font);
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.mh-btn:focus-visible { outline: 3px solid rgba(15, 118, 110, .35); outline-offset: 2px; }
+.mh-btn:disabled { opacity: .5; cursor: not-allowed; }
+.mh-btn-primary { background: var(--mh-accent); color: #fff; }
+.mh-btn-primary:hover:not(:disabled) { background: var(--mh-accent-hover); color: #fff; }
+.mh-btn-outline { background: #fff; border-color: var(--mh-line-strong); color: var(--mh-ink); }
+.mh-btn-outline:hover:not(:disabled) { background: var(--mh-surface); color: var(--mh-ink); }
+.mh-btn-light { background: #fff; color: var(--mh-ink); }
+.mh-btn-light:hover:not(:disabled) { background: #f1f5f9; color: var(--mh-ink); }
+.mh-btn-ghost { background: transparent; color: var(--mh-ink); }
+.mh-btn-ghost:hover:not(:disabled) { background: var(--mh-surface); color: var(--mh-ink); }
+.mh-btn-sm { height: 38px; padding: 0 1rem; font-size: .875rem; }
+.mh-btn-block { width: 100%; }
+
+/* Form fields */
+.mh-field { margin-bottom: 1.125rem; }
+.mh-label {
+  display: block;
+  margin-bottom: .375rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--mh-ink);
+}
+.mh-label .mh-optional { color: var(--mh-muted); font-weight: 400; }
+.mh-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 .875rem;
+  border: 1px solid var(--mh-line-strong);
+  border-radius: var(--mh-radius-sm);
+  background: #fff;
+  color: var(--mh-ink);
+  font-family: var(--mh-font);
+  font-size: .9375rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.mh-input::placeholder { color: #94a3b8; }
+.mh-input:focus { outline: none; border-color: var(--mh-accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, .15); }
+.mh-input[readonly] { background: var(--mh-surface); color: var(--mh-muted); }
+.mh-input.ng-invalid.ng-touched { border-color: #f87171; }
+.mh-hint { margin-top: .375rem; font-size: .8125rem; color: var(--mh-muted); }
+.mh-error-text { margin-top: .375rem; font-size: .8125rem; color: #b91c1c; }
+
+.mh-password { position: relative; }
+.mh-password .mh-input { padding-right: 3rem; }
+.mh-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mh-muted);
+  cursor: pointer;
+}
+.mh-password-toggle:hover { color: var(--mh-ink); background: var(--mh-surface); }
+.mh-password-toggle:focus-visible { outline: 2px solid var(--mh-accent); }
+
+/* Alerts */
+.mh-alert {
+  padding: .75rem 1rem;
+  border: 1px solid;
+  border-radius: var(--mh-radius-sm);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.mh-alert-error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.mh-alert-info { background: var(--mh-accent-soft); border-color: #99f6e4; color: var(--mh-accent-hover); }
+
+/* Layout helpers */
+.mh-section { padding: 5rem 0; }
+.mh-section-alt { background: var(--mh-surface); }
+.mh-eyebrow {
+  margin-bottom: .75rem;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--mh-accent);
+}
+.mh-section-head { max-width: 640px; margin-bottom: 2.5rem; }
+.mh-section-head h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: .75rem; }
+.mh-section-head p { margin: 0; font-size: 1.0625rem; color: var(--mh-muted); }
+
+.mh-page-head {
+  padding: 3.5rem 0 3rem;
+  background: var(--mh-surface);
+  border-bottom: 1px solid var(--mh-line);
+}
+.mh-page-head h1 { font-size: clamp(1.875rem, 3.5vw, 2.5rem); margin-bottom: .5rem; }
+.mh-page-head p { max-width: 560px; margin: 0; font-size: 1.0625rem; color: var(--mh-muted); }
+
+.mh-card {
+  background: #fff;
+  border: 1px solid var(--mh-line);
+  border-radius: var(--mh-radius);
+}
+
+/* Room category card, shared by the home and rooms pages */
+.mh-room-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--mh-line);
+  border-radius: var(--mh-radius);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.mh-room-card:not(.is-sold-out):hover { box-shadow: var(--mh-shadow); transform: translateY(-2px); }
+.mh-room-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--mh-surface); }
+.mh-room-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.mh-room-card.is-sold-out .mh-room-card__media img { filter: grayscale(1); opacity: .6; }
+.mh-room-card__badge {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  padding: .25rem .625rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .95);
+  color: var(--mh-ink);
+  font-size: .75rem;
+  font-weight: 500;
+}
+.mh-room-card__badge.is-low { color: #b45309; }
+.mh-room-card__badge.is-out { color: #b91c1c; }
+.mh-room-card__body { flex: 1; display: flex; flex-direction: column; padding: 1.5rem; }
+.mh-room-card__body h3 { margin-bottom: .375rem; font-size: 1.25rem; }
+.mh-room-card__tagline { margin-bottom: 1rem; color: var(--mh-muted); font-size: .9375rem; }
+.mh-room-card__features { display: grid; gap: .5rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: .875rem; }
+.mh-room-card__features li { display: flex; align-items: center; gap: .5rem; }
+.mh-room-card__features fa-icon { color: var(--mh-accent); font-size: .75rem; }
+.mh-room-card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--mh-line);
+}
+.mh-price-label { display: block; font-size: .75rem; color: var(--mh-muted); }
+.mh-price { font-size: 1.25rem; font-weight: 600; color: var(--mh-ink); letter-spacing: -0.01em; }
+.mh-price small { font-size: .8125rem; font-weight: 400; color: var(--mh-muted); }
+
+/* Sign in / sign up pages */
+.mh-auth { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+@media (min-width: 992px) { .mh-auth { grid-template-columns: 1.05fr 1fr; } }
+.mh-auth__visual {
+  position: relative;
+  display: none;
+  padding: 2.5rem;
+  background: center / cover no-repeat;
+  color: #fff;
+}
+@media (min-width: 992px) { .mh-auth__visual { display: flex; flex-direction: column; justify-content: space-between; } }
+.mh-auth__visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, .25) 0%, rgba(15, 23, 42, .75) 100%);
+}
+.mh-auth__visual > * { position: relative; }
+.mh-auth__visual h2 { max-width: 440px; margin-bottom: .75rem; color: #fff; font-size: 2rem; line-height: 1.2; }
+.mh-auth__visual p { max-width: 440px; margin: 0; color: rgba(255, 255, 255, .85); font-size: 1rem; }
+.mh-auth__panel { display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.5rem; }
+.mh-auth__form { width: 100%; max-width: 400px; }
+.mh-auth__form h1 { margin-bottom: .5rem; font-size: 1.75rem; }
+.mh-auth__sub { margin-bottom: 2rem; color: var(--mh-muted); }
+.mh-auth__switch { margin: 1.5rem 0 0; text-align: center; font-size: .875rem; color: var(--mh-muted); }
+.mh-auth__switch a,
+.mh-link { color: var(--mh-accent); font-weight: 500; text-decoration: none; }
+.mh-auth__switch a:hover,
+.mh-link:hover { color: var(--mh-accent-hover); text-decoration: underline; }
+.mh-auth__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; }
+@media (min-width: 992px) { .mh-auth__top .mh-brand { display: none; } .mh-auth__top { justify-content: flex-end; } }
+.mh-auth__back { display: inline-flex; align-items: center; gap: .5rem; color: var(--mh-muted); font-size: .875rem; text-decoration: none; }
+.mh-auth__back:hover { color: var(--mh-ink); }
+
+/* Brand mark, used in the navbar, footer and auth pages */
+.mh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  color: var(--mh-ink);
+  font-family: var(--mh-font);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.mh-brand:hover { color: var(--mh-ink); }
+.mh-brand__mark {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--mh-accent);
+  color: #fff;
+  font-size: .875rem;
+}
+.mh-brand--light, .mh-brand--light:hover { color: #fff; }
+.mh-brand--light .mh-brand__mark { background: #fff; color: var(--mh-accent); }

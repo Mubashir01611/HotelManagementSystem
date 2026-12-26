@@ -1,51 +1,146 @@
-<section class="home-section" style="background-image: url('assets/resort1.jpg')">
-    <div class="overlay"></div>
-    <div class="home-content">
-      <h1 class="fade-in">Welcome to MyHotel</h1>
-      <p class="fade-in delay-1">
-        Experience comfort, luxury, and unforgettable moments.
-      </p>
-      <a routerLink="/booking" class="btn fade-in delay-2">Book Your Stay</a>
-    </div>
-  </section>
-  <section class="section2">
-
-
-<h1>Board Members</h1>
-<div class="Card-container">
-
-  <div class="card mb-3" >
-<div class="row no-gutters">
-  <div class="col-md-4">
-    <img src="assets/mubashir.png" class="card-img" alt="mubashir">
+<!-- Hero -->
+<section class="hero" style="background-image: url('assets/hotel.jpg')">
+  <div class="container hero__content">
+    <p class="mh-eyebrow hero__eyebrow">Welcome to MyHotel</p>
+    <h1>A calm place to stay, booked in minutes.</h1>
+    <p class="hero__lead">
+      Comfortable rooms, thoughtful service and simple online booking.
+      Pick your dates and we will take care of the rest.
+    </p>
   </div>
-  <div class="col-md-8">
-    <div class="card-body">
-      <h5 class="card-title">Muhammad Mubashir</h5>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small class="text-muted"> CEO</small></p>
-    </div>
-  </div>
-</div>
-</div>
-  <div class="card mb-3 " >
-<div class="row no-gutters">
-  <div class="col-md-4">
-    <img src="assets/mubashr2.png" class="card-img" alt="hanif">
-  </div>
-  <div class="col-md-8">
-    <div class="card-body">
-      <h5 class="card-title">Muhammad Hanif</h5>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small class="text-muted">Founder </small></p>
-    </div>
-  </div>
-</div>
-</div>
-
-</div>
-
 </section>
 
+<!-- Availability search -->
+<div class="container">
+  <form class="search mh-card" (ngSubmit)="checkAvailability()" aria-label="Check availability">
+    <div class="search__field">
+      <label class="mh-label" for="homeCheckIn">Check-in</label>
+      <input id="homeCheckIn" type="date" class="mh-input" name="checkIn" [min]="today" [(ngModel)]="search.checkIn" />
+    </div>
+    <div class="search__field">
+      <label class="mh-label" for="homeCheckOut">Check-out</label>
+      <input id="homeCheckOut" type="date" class="mh-input" name="checkOut" [min]="search.checkIn || today" [(ngModel)]="search.checkOut" />
+    </div>
+    <button type="submit" class="mh-btn mh-btn-primary search__submit">
+      <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
+      Check availability
+    </button>
+    <p class="mh-error-text search__error" *ngIf="searchError" role="alert">{{ searchError }}</p>
+  </form>
+</div>
 
-  
+<!-- Rooms -->
+<section class="mh-section">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+      <div class="mh-section-head mb-0">
+        <p class="mh-eyebrow">Rooms and suites</p>
+        <h2>Find the room that fits your stay</h2>
+        <p>Three room types, each designed for rest. Your room number is assigned when you book.</p>
+      </div>
+      <a routerLink="/room" class="mh-btn mh-btn-outline">
+        View all rooms <fa-icon [icon]="faArrowRight"></fa-icon>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" *ngFor="let category of categories">
+        <article class="mh-room-card">
+          <div class="mh-room-card__media">
+            <img [src]="category.info.image" [alt]="category.info.name" loading="lazy" />
+          </div>
+          <div class="mh-room-card__body">
+            <h3>{{ category.info.name }}</h3>
+            <p class="mh-room-card__tagline">{{ category.info.tagline }}</p>
+            <ul class="mh-room-card__features">
+              <li *ngFor="let feature of category.info.features">
+                <fa-icon [icon]="faCheck"></fa-icon>{{ feature }}
+              </li>
+            </ul>
+            <div class="mh-room-card__footer">
+              <div *ngIf="category.price; else noPrice">
+                <span class="mh-price-label">From</span>
+                <span class="mh-price">PKR {{ category.price | number:'1.0-0' }} <small>/ night</small></span>
+              </div>
+              <ng-template #noPrice><span class="mh-price-label">See rates and availability</span></ng-template>
+              <a routerLink="/room" class="mh-link">Details <fa-icon [icon]="faArrowRight"></fa-icon></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Amenities -->
+<section class="mh-section mh-section-alt">
+  <div class="container">
+    <div class="mh-section-head">
+      <p class="mh-eyebrow">Amenities</p>
+      <h2>Everything you need, nothing you don't</h2>
+      <p>Thoughtful extras that make every stay easier.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4" *ngFor="let amenity of amenities">
+        <div class="amenity">
+          <span class="amenity__icon"><fa-icon [icon]="amenity.icon"></fa-icon></span>
+          <div>
+            <h3>{{ amenity.title }}</h3>
+            <p>{{ amenity.text }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How booking works -->
+<section class="mh-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <img class="split__image" src="assets/receptionists.jpg" alt="Front desk team helping guests" loading="lazy" />
+      </div>
+      <div class="col-lg-6">
+        <p class="mh-eyebrow">Book with confidence</p>
+        <h2 class="split__title">Your whole stay, managed in one place</h2>
+        <ol class="steps">
+          <li>
+            <span class="steps__num">1</span>
+            <div>
+              <h3>Choose a room and your dates</h3>
+              <p>See live availability for each room type before you book.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__num">2</span>
+            <div>
+              <h3>Book in a few clicks</h3>
+              <p>We assign your room automatically and show the total up front.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__num">3</span>
+            <div>
+              <h3>Change plans any time</h3>
+              <p>Update your dates or cancel from your bookings page.</p>
+            </div>
+          </li>
+        </ol>
+        <a routerLink="/room" class="mh-btn mh-btn-primary">Browse rooms</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="cta">
+  <div class="container cta__inner">
+    <div>
+      <h2>Ready when you are.</h2>
+      <p>Check availability for your dates and reserve your room today.</p>
+    </div>
+    <a routerLink="/room" class="mh-btn mh-btn-light">Book your stay</a>
+  </div>
+</section>

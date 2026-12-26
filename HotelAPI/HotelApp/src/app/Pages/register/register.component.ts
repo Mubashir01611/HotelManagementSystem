@@ -2,8 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faArrowLeft, faEye, faEyeSlash, faHotel } from '@fortawesome/free-solid-svg-icons';
 import { AuthServiceService } from '../_service/auth-service.service';
-import { error } from 'node:console';
+import { apiError } from '../_service/admin.service';
 
 @Component({
   selector: 'app-register',
@@ -12,7 +14,8 @@ import { error } from 'node:console';
   imports: [
     CommonModule,
     FormsModule,
-    RouterModule
+    RouterModule,
+    FontAwesomeModule,
   ],
 })
 export class RegisterComponent {
@@ -24,7 +27,13 @@ export class RegisterComponent {
   };
   showPassword = false;
   loading = false;
-  registerError = false;
+  registerError = '';
+
+  readonly faArrowLeft = faArrowLeft;
+  readonly faEye = faEye;
+  readonly faEyeSlash = faEyeSlash;
+  readonly faHotel = faHotel;
+
   constructor(private authenticationService: AuthServiceService, private router: Router, private route: ActivatedRoute) { }
 
   togglePassword() {
@@ -33,32 +42,21 @@ export class RegisterComponent {
 
   onRegister() {
     this.loading = true;
-    this.registerError = false;
+    this.registerError = '';
 
-    debugger
     this.authenticationService.register(this.registerModel).subscribe({
-
       next: (response: any) => {
-
-        console.log('Registration response:', response);
-  localStorage.setItem('token', response.token || response.data || response);
+        localStorage.setItem('token', response.token || response.data || response);
         const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/home';
 
         this.router.navigateByUrl(returnUrl);
         this.loading = false;
       },
-
-
       error: error => {
-        console.error('Registration Unsuccessfull', error)
-
-        this.registerError = true;
+        console.error('Registration failed', error);
+        this.registerError = apiError(error, 'We could not create your account. Please try again.');
         this.loading = false;
       },
     });
   }
 }
-
-
-
-

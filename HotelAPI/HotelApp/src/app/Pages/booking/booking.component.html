@@ -1,52 +1,87 @@
-<div class="container mt-4 ">
- 
-
-    <h1 class="mb-4 text-center">Hotel Booking Portal</h1>
-    <p class="lead text-center">
-      Please fill out the form below to book your stay with us. We look forward to welcoming you!
-    </p>
-     <form class="col-md-4 m-auto w-50" #bookingForm="ngForm" (ngSubmit)="onSubmit()">
-    <div class="mb-3 ">
-      <label>Name</label><span class="text-danger">*</span>
-      <input class="form-control" [(ngModel)]="bookingModel.name" name="name"    />
-    </div>
-    <div class="mb-3">
-      <label>Email</label><span class="text-danger">*</span>
-      <input class="form-control" [(ngModel)]="bookingModel.email" name="email"   />
-    </div>
-   <div class="mb-3">
-    <label for="roomType" class="form-label">Room Type</label>
-    <select class="form-select" id="roomType" name="roomType" [(ngModel)]="bookingModel.roomType" disabled>
-      <option value="" disabled>Select a room type</option>
-      <option value="0">Single</option>
-      <option value="1">Double</option>
-      <option value="2">Suite</option>
-    </select>
+<section class="mh-page-head">
+  <div class="container">
+    <a routerLink="/room" class="back-link"><fa-icon [icon]="faArrowLeft"></fa-icon> Back to rooms</a>
+    <h1>Complete your booking</h1>
+    <p>Confirm your dates and we will reserve a room for you.</p>
   </div>
-    <div class="mb-3">
-      <label>Check-In Date</label><span class="text-danger">*</span>
-      <input type="date" class="form-control" [(ngModel)]="bookingModel.checkInDate" name="checkInDate"  (change)="calculateAmount()" />
-    </div>
-  
-    <div class="mb-3">
-      <label>Check-Out Date</label><span class="text-danger">*</span>
-      <input type="date" class="form-control" [(ngModel)]="bookingModel.checkOutDate" name="checkOutDate"  (change)="calculateAmount()" />
-    </div>
-    <div class="mb-3">  
-      <label>Estimated Total (PKR)</label>
-      <input class="form-control" [value]="calculatedAmount" readonly />
-      <div class="form-text">PKR {{ pricePerNight }} per night. Your room number is assigned when you book.</div>
-    </div>
-  <button  type="submit" class="btn btn-primary" [disabled]="!bookingForm.form.valid || !!dateError || loading">
-    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
-    Book Now
-  </button>
-  
-  </form>
+</section>
 
-<div class="alert alert-info mt-4" *ngIf="bookingSuccess && !dateError">
-  Thank you for booking with us! We have received your reservation and will contact you soon.
-</div>
-<div class="alert alert-warning mt-2 w-50 m-auto" *ngIf="!bookingSuccess && dateError">
-  {{ dateError }}
-</div>
+<section class="container booking">
+  <!-- Reached without choosing a room -->
+  <div class="mh-card empty" *ngIf="!hasRoom; else bookingView">
+    <span class="empty__icon"><fa-icon [icon]="faBed"></fa-icon></span>
+    <h2>Choose a room first</h2>
+    <p>Pick a room type on the rooms page, then come back here to confirm your dates.</p>
+    <a routerLink="/room" class="mh-btn mh-btn-primary">Browse rooms</a>
+  </div>
+
+  <ng-template #bookingView>
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-7">
+        <form class="mh-card panel" #bookingForm="ngForm" (ngSubmit)="onSubmit()">
+          <h2 class="panel__title">Guest details</h2>
+          <div class="row g-3 mb-2">
+            <div class="col-sm-6">
+              <label class="mh-label" for="guestName">Name</label>
+              <input id="guestName" class="mh-input" [value]="bookingModel.name" readonly />
+            </div>
+            <div class="col-sm-6">
+              <label class="mh-label" for="guestEmail">Email</label>
+              <input id="guestEmail" class="mh-input" [value]="bookingModel.email" readonly />
+            </div>
+          </div>
+          <p class="mh-hint mb-0">These details come from your account.</p>
+
+          <hr class="panel__divider" />
+
+          <h2 class="panel__title">Your stay</h2>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="mh-label" for="checkIn">Check-in</label>
+              <input id="checkIn" type="date" class="mh-input" name="checkInDate" required [min]="today"
+                     [(ngModel)]="bookingModel.checkInDate" (change)="calculateAmount()" />
+            </div>
+            <div class="col-sm-6">
+              <label class="mh-label" for="checkOut">Check-out</label>
+              <input id="checkOut" type="date" class="mh-input" name="checkOutDate" required
+                     [min]="bookingModel.checkInDate || today"
+                     [(ngModel)]="bookingModel.checkOutDate" (change)="calculateAmount()" />
+            </div>
+          </div>
+
+          <div class="mh-alert mh-alert-error mt-4" *ngIf="dateError" role="alert">{{ dateError }}</div>
+
+          <button type="submit" class="mh-btn mh-btn-primary mh-btn-block mt-4"
+                  [disabled]="!bookingForm.form.valid || !!dateError || loading || !calculatedAmount">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+            {{ loading ? 'Booking…' : 'Confirm booking' }}
+          </button>
+          <p class="mh-hint text-center mt-3 mb-0">You can change your dates or cancel later from My bookings.</p>
+        </form>
+      </div>
+
+      <div class="col-lg-5">
+        <aside class="mh-card summary">
+          <img class="summary__image" [src]="room.image" [alt]="room.name" />
+          <div class="summary__body">
+            <h2>{{ room.name }}</h2>
+            <p class="summary__tagline">{{ room.tagline }}</p>
+
+            <dl class="summary__rows">
+              <div><dt>Check-in</dt><dd>{{ bookingModel.checkInDate ? (bookingModel.checkInDate | date:'EEE, d MMM y') : '—' }}</dd></div>
+              <div><dt>Check-out</dt><dd>{{ bookingModel.checkOutDate ? (bookingModel.checkOutDate | date:'EEE, d MMM y') : '—' }}</dd></div>
+              <div><dt>Price per night</dt><dd>PKR {{ pricePerNight | number:'1.0-0' }}</dd></div>
+              <div><dt>Nights</dt><dd>{{ nights || '—' }}</dd></div>
+            </dl>
+
+            <div class="summary__total">
+              <span>Total</span>
+              <strong>PKR {{ calculatedAmount | number:'1.0-0' }}</strong>
+            </div>
+            <p class="mh-hint mb-0">Your room number is assigned when you confirm.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </ng-template>
+</section>

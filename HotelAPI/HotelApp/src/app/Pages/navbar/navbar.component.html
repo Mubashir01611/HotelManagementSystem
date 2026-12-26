@@ -1,56 +1,37 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark position-sticky top-0 ">
-  <div class="container">
-    <!-- Left: Logo -->
-    <a class="navbar-brand d-flex align-items-center" routerLink="/">
-      <!-- <img src="/assets/bedlogo.png"  width="30" height="30" class="me-2" /> -->
-      <strong>MyHotel</strong>
+<header class="mh-nav">
+  <nav class="container mh-nav__inner" aria-label="Main">
+    <a class="mh-brand" routerLink="/home" (click)="closeMenu()">
+      <span class="mh-brand__mark"><fa-icon [icon]="faHotel"></fa-icon></span>
+      MyHotel
     </a>
 
-    <!-- Toggle Button for Small Screens -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+    <button class="mh-nav__toggle" type="button" (click)="menuOpen = !menuOpen"
+            [attr.aria-expanded]="menuOpen" aria-controls="mainMenu"
+            [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'">
+      <fa-icon [icon]="menuOpen ? faXmark : faBars"></fa-icon>
     </button>
 
-    <!-- Collapsible Content -->
-    <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
-      <!-- Center: Navigation Links -->
-      <ul class="navbar-nav mx-auto">
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/home">Home</a>
+    <div class="mh-nav__menu" id="mainMenu" [class.is-open]="menuOpen">
+      <ul class="mh-nav__links">
+        <li><a routerLink="/home" routerLinkActive="is-active" (click)="closeMenu()">Home</a></li>
+        <li><a routerLink="/room" routerLinkActive="is-active" (click)="closeMenu()">Rooms</a></li>
+        <li *ngIf="isLoggedIn && !isAdmin">
+          <a routerLink="/userdashboard" routerLinkActive="is-active" (click)="closeMenu()">My bookings</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/room">Rooms</a>
+        <li *ngIf="isAdmin">
+          <a routerLink="/admin" (click)="closeMenu()">Admin</a>
         </li>
-      
-        <li class="nav-item" *ngIf="!isAdmin">
-          <a class="nav-link" routerLink="/booking">Booking</a>
-        </li>
-
-        <li class="nav-item" *ngIf="isLoggedIn && !isAdmin">
-            <a class="nav-link" routerLink="/userdashboard">Booking Dashboard</a>
-          </li>
-        <li class="nav-item" *ngIf="isAdmin">
-            <a class="nav-link" routerLink="/admin">Admin</a>
-          </li>
-
-        
       </ul>
 
-
-      <div class="d-flex">
-        <button *ngIf="!isLoggedIn" class="btn btn-outline-light btn-sm me-2" routerLink="/login">
-          LogIn
-        </button>
-
-        <button *ngIf="!isLoggedIn" class="btn btn-outline-light btn-sm" routerLink="/register">
-          Register
-        </button>
-
-        <button *ngIf="isLoggedIn" class="btn btn-outline-light btn-sm" (click)="logout()">
-          Logout
-        </button>
+      <div class="mh-nav__actions">
+        <ng-container *ngIf="!isLoggedIn; else signedIn">
+          <a class="mh-btn mh-btn-ghost mh-btn-sm" routerLink="/login" (click)="closeMenu()">Sign in</a>
+          <a class="mh-btn mh-btn-primary mh-btn-sm" routerLink="/register" (click)="closeMenu()">Create account</a>
+        </ng-container>
+        <ng-template #signedIn>
+          <button type="button" class="mh-btn mh-btn-outline mh-btn-sm" (click)="logout()">Sign out</button>
+        </ng-template>
       </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>

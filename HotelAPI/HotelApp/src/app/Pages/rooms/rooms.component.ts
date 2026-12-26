@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faCalendar, faCheck, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { AppserviceService } from '../_service/appservice.service';
 import { AuthServiceService } from '../_service/auth-service.service';
-
-// Static presentation for each room type; the numbers (price, rooms left) come from the API.
-interface CategoryInfo { name: string; image: string; tagline: string; features: string[]; }
+import { RoomCategoryInfo, roomCategoryInfo } from '../../shared/room-categories';
 
 @Component({
   selector: 'app-rooms',
@@ -14,6 +14,7 @@ interface CategoryInfo { name: string; image: string; tagline: string; features:
     CommonModule,
     RouterModule,
     FormsModule,
+    FontAwesomeModule,
   ],
   templateUrl: './rooms.component.html',
   styleUrl: './rooms.component.css'
@@ -28,21 +29,30 @@ export class RoomsComponent implements OnInit {
 
   isAdmin: boolean;
 
-  readonly categoryInfo: { [roomType: number]: CategoryInfo } = {
-    0: { name: 'Single Room', image: 'assets/room1.jpg', tagline: 'Cozy and quiet, ideal for solo travelers',
-         features: ['Twin bed', 'Work desk', '1 guest'] },
-    1: { name: 'Double Room', image: 'assets/room9.jpg', tagline: 'Spacious comfort for couples or friends',
-         features: ['Queen or twin beds', 'Balcony options', '2 guests'] },
-    2: { name: 'Suite', image: 'assets/room8.jpg', tagline: 'Our most luxurious rooms with a separate living area',
-         features: ['King bed', 'Living room', 'Premium amenities'] }
-  };
+  readonly faCalendar = faCalendar;
+  readonly faCheck = faCheck;
+  readonly faMagnifyingGlass = faMagnifyingGlass;
 
-  constructor(private appservice: AppserviceService, private router: Router, auth: AuthServiceService) {
+  constructor(
+    private appservice: AppserviceService,
+    private router: Router,
+    private route: ActivatedRoute,
+    auth: AuthServiceService
+  ) {
     this.isAdmin = auth.isLoggedIn() && auth.isAdmin();
   }
 
   ngOnInit() {
-    this.loadCategories();
+    // The home page search links here with ?checkIn=...&checkOut=...
+    const params = this.route.snapshot.queryParamMap;
+    const checkIn = params.get('checkIn') || '';
+    const checkOut = params.get('checkOut') || '';
+    if (checkIn && checkOut && checkOut > checkIn) {
+      this.search = { checkIn, checkOut };
+      this.loadCategories(checkIn, checkOut);
+    } else {
+      this.loadCategories();
+    }
   }
 
   loadCategories(checkIn?: string, checkOut?: string) {
@@ -60,8 +70,8 @@ export class RoomsComponent implements OnInit {
     });
   }
 
-  info(category: any): CategoryInfo {
-    return this.categoryInfo[category.roomType] ?? { name: 'Room', image: 'assets/default-room.jpg', tagline: '', features: [] };
+  info(category: any): RoomCategoryInfo {
+    return roomCategoryInfo(category.roomType);
   }
 
   isSoldOut(category: any): boolean {

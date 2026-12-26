@@ -1,8 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Route, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faArrowLeft, faBed } from '@fortawesome/free-solid-svg-icons';
 import { AppserviceService } from '../_service/appservice.service';
+import { RoomCategoryInfo, roomCategoryInfo } from '../../shared/room-categories';
 
 @Component({
   selector: 'app-booking',
@@ -10,6 +13,7 @@ import { AppserviceService } from '../_service/appservice.service';
     CommonModule,
     RouterModule,
     FormsModule,
+    FontAwesomeModule,
   ],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.css'
@@ -27,7 +31,20 @@ export class BookingComponent {
 
   pricePerNight: number = 0;
   calculatedAmount: number = 0;
+  nights = 0;
   bookingSuccess: boolean = false;
+  readonly today = new Date().toISOString().slice(0, 10);
+
+  readonly faArrowLeft = faArrowLeft;
+  readonly faBed = faBed;
+
+  get hasRoom(): boolean {
+    return this.bookingModel.roomType !== '' && this.bookingModel.roomType != null;
+  }
+
+  get room(): RoomCategoryInfo {
+    return roomCategoryInfo(this.bookingModel.roomType);
+  }
 
   constructor(
     private route: ActivatedRoute,
@@ -76,21 +93,25 @@ export class BookingComponent {
 
     if (!this.bookingModel.checkInDate || !this.bookingModel.checkOutDate) {
       this.calculatedAmount = 0;
+      this.nights = 0;
       return;
     }
 
     if (checkIn < today || checkOut < today) {
       this.dateError = 'Dates cannot be in the past.';
       this.calculatedAmount = 0;
+      this.nights = 0;
       return;
     }
     if (checkOut <= checkIn) {
       this.dateError = 'Check-out date must be after check-in date.';
       this.calculatedAmount = 0;
+      this.nights = 0;
       return;
     }
     const diffDays = (checkOut.getTime() - checkIn.getTime()) / (1000 * 3600 * 24);
-    this.calculatedAmount = diffDays * this.pricePerNight;
+    this.nights = Math.round(diffDays);
+    this.calculatedAmount = this.nights * this.pricePerNight;
   }
 
 
