@@ -29,9 +29,10 @@
 
       <form #loginForm="ngForm" (ngSubmit)="onLogin()" novalidate>
         <div class="mh-field">
-          <label class="mh-label" for="userName">Full name</label>
-          <input id="userName" type="text" class="mh-input" name="userName" autocomplete="username"
-                 placeholder="The name you registered with" [(ngModel)]="loginModel.userName" required />
+          <label class="mh-label" for="email">Email</label>
+          <input id="email" type="email" class="mh-input" name="email" autocomplete="username" inputmode="email"
+                 placeholder="you@example.com" [(ngModel)]="loginModel.email" #emailCtrl="ngModel" required email />
+          <p class="mh-error-text mb-0" *ngIf="emailCtrl.touched && emailCtrl.errors?.['email']">Enter a valid email address.</p>
         </div>
 
         <div class="mh-field">
@@ -49,7 +50,7 @@
         </div>
 
         <div class="mh-alert mh-alert-error mb-3" *ngIf="loginError" role="alert">
-          Incorrect name or password. Please try again.
+          Incorrect email or password. Please try again.
         </div>
 
         <button type="submit" class="mh-btn mh-btn-primary mh-btn-block mt-2" [disabled]="!loginForm.form.valid || loading">

@@ -9,8 +9,8 @@ namespace Application.DTOs.User
 {
     public class LoginDto
     {
-         [Required]
-        public string UserName { get; set; }
+        [Required, EmailAddress]
+        public string Email { get; set; }
 
         [Required]
         public string UserPassword { get; set; }

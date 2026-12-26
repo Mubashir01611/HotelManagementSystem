@@ -15,19 +15,16 @@ namespace HotelAPI.Repository.User
         }
       
 
-        public async Task<bool> UserExists(string username)
+        public async Task<bool> EmailExists(string email)
         {
-            return await _context.Users.AnyAsync(x => x.FullName == username.ToLower());
-
+            var normalized = email.Trim().ToLower();
+            return await _context.Users.AnyAsync(x => x.Email.ToLower() == normalized);
         }
 
-        public async Task<Users> GetbyName(string fullName)
+        public async Task<List<Users>> GetActiveByEmailAsync(string email)
         {
-            return await _context.Users.SingleOrDefaultAsync(x => x.FullName.ToLower() == fullName.ToLower());
-        }
-        public async Task<Users> GetbyEmail(string fullEmail)
-        {
-            return await _context.Users.SingleOrDefaultAsync(x => x.Email.ToLower() == fullEmail.ToLower());
+            var normalized = email.Trim().ToLower();
+            return await _context.Users.Where(x => x.Email.ToLower() == normalized).ToListAsync();
         }
 
         public async Task<IEnumerable<Users>> GetAllIncludingDeletedAsync()

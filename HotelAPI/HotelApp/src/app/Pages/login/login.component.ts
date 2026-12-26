@@ -21,7 +21,7 @@ import { AuthServiceService } from '../_service/auth-service.service';
 export class LoginComponent {
 
   loginModel: any = {
-    "userName": "",
+    "email": "",
     "userPassword": ""
   };
   showPassword = false;

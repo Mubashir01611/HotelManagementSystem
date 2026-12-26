@@ -25,17 +25,18 @@
 
       <form #registerForm="ngForm" (ngSubmit)="onRegister()" novalidate>
         <div class="mh-field">
-          <label class="mh-label" for="fullName">Full name</label>
-          <input id="fullName" type="text" class="mh-input" name="fullName" autocomplete="name" maxlength="100"
-                 placeholder="e.g. Sara Ahmed" [(ngModel)]="registerModel.fullName" required />
-          <p class="mh-hint mb-0">You will use this name to sign in.</p>
+          <label class="mh-label" for="email">Email</label>
+          <input id="email" type="email" class="mh-input" name="email" autocomplete="username" inputmode="email" maxlength="100"
+                 placeholder="you@example.com" [(ngModel)]="registerModel.email" #emailCtrl="ngModel" required email />
+          <p class="mh-error-text mb-0" *ngIf="emailCtrl.touched && emailCtrl.errors?.['email']">Enter a valid email address.</p>
+          <p class="mh-hint mb-0" *ngIf="!(emailCtrl.touched && emailCtrl.errors?.['email'])">You will use this email to sign in.</p>
         </div>
 
         <div class="mh-field">
-          <label class="mh-label" for="email">Email</label>
-          <input id="email" type="email" class="mh-input" name="email" autocomplete="email" maxlength="100"
-                 placeholder="you@example.com" [(ngModel)]="registerModel.email" #emailCtrl="ngModel" required email />
-          <p class="mh-error-text mb-0" *ngIf="emailCtrl.touched && emailCtrl.errors?.['email']">Enter a valid email address.</p>
+          <label class="mh-label" for="fullName">Full name</label>
+          <input id="fullName" type="text" class="mh-input" name="fullName" autocomplete="name" maxlength="100"
+                 placeholder="e.g. Sara Ahmed" [(ngModel)]="registerModel.fullName" required />
+          <p class="mh-hint mb-0">Shown on your bookings.</p>
         </div>
 
         <div class="mh-field">

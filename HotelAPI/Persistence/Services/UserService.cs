@@ -27,13 +27,14 @@ namespace Persistence.Services
 
         public async Task<GetUserDto>  AddUser(CreateUserDto userDto)
         {
-            var userExists = await _userRepository.UserExists(userDto.FullName);
-            if (userExists)   throw new ConflictException("User already exists");
+            // Email is the sign-in identifier, so it must be unique among active accounts. Names may repeat.
+            if (await _userRepository.EmailExists(userDto.Email))
+                throw new ConflictException("An account with this email already exists. Sign in instead.");
             var hmac = new HMACSHA512();
             var user = new Users
             {
                 FullName = userDto.FullName.ToLower(),
-                Email = userDto.Email.ToLower(),
+                Email = userDto.Email.Trim().ToLower(),
                 PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(userDto.Password)),//mubashir123
                 PasswordSalt = hmac.Key,
                 Role = UserRole.Customer,
@@ -53,20 +54,26 @@ namespace Persistence.Services
 
         public async Task<GetUserDto> Login(LoginDto loginDto)
          {
-            var user = await _userRepository.GetbyName(loginDto.UserName);
-            if (user == null) throw new BadRequestException("Invalid username or password.");
+            // Older data can hold several accounts with one email; sign in the one whose password matches.
+            var candidates = await _userRepository.GetActiveByEmailAsync(loginDto.Email);
+            var user = candidates.FirstOrDefault(u => PasswordMatches(u, loginDto.UserPassword))
+                ?? throw new BadRequestException("Invalid email or password.");
 
-            using var hmac = new HMACSHA512(user.PasswordSalt);
-            var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(loginDto.UserPassword));
-            if (!CryptographicOperations.FixedTimeEquals(computedHash, user.PasswordHash))
-                throw new BadRequestException("Invalid username or password.");
             return new GetUserDto
             {
                 FullName = user.FullName,
+                Email = user.Email,
                 Role = user.Role,
                 //why we are returnig token here
                 Token = _tokenService.CreateToken(user)
             };
+        }
+
+        private static bool PasswordMatches(Users user, string password)
+        {
+            using var hmac = new HMACSHA512(user.PasswordSalt);
+            var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(password));
+            return CryptographicOperations.FixedTimeEquals(computedHash, user.PasswordHash);
         }
 
         public async Task<IEnumerable<GetUserDto>> GetAllUsers(bool includeDeleted)
@@ -126,9 +133,7 @@ namespace Persistence.Services
         {
             var fullName = guest.FullName.Trim().ToLower();
             var email = guest.Email.Trim().ToLower();
-            if (await _userRepository.UserExists(fullName))
-                throw new ConflictException($"A guest named '{guest.FullName.Trim()}' already exists. Choose them under \"Existing guest\" instead.");
-            if (await _userRepository.GetbyEmail(email) != null)
+            if (await _userRepository.EmailExists(email))
                 throw new ConflictException($"A guest with the email {email} already exists. Choose them under \"Existing guest\" instead.");
 
             // Staff-created guests get an unguessable password; they cannot log in until a password reset flow exists.
@@ -162,9 +167,9 @@ namespace Persistence.Services
                 ?? throw new NotFoundException("User not found");
             if (!user.IsDeleted) return;
 
-            // Login looks users up by name, so a restored user must not clash with an active one.
-            if (await _userRepository.UserExists(user.FullName))
-                throw new ConflictException($"An active user named '{user.FullName}' already exists. Rename or delete that account first.");
+            // Sign-in looks users up by email, so a restored user must not clash with an active one.
+            if (await _userRepository.EmailExists(user.Email))
+                throw new ConflictException($"An active account already uses {user.Email}. Delete or change that account first.");
 
             user.IsDeleted = false;
             user.DeletedAt = null;
