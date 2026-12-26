@@ -1,13 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AdminService, AdminUser, apiError } from '../../_service/admin.service';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faMagnifyingGlass, faRotateLeft, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { AdminService, AdminUser, apiError, initials, roleNames, roleTones } from '../../_service/admin.service';
 import { AuthServiceService } from '../../_service/auth-service.service';
 import { DialogService } from '../../../shared/dialog/dialog.service';
 
 @Component({
   selector: 'app-users',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FontAwesomeModule],
   templateUrl: './users.component.html',
   styleUrl: './users.component.css'
 })
@@ -20,7 +22,12 @@ export class UsersComponent implements OnInit {
   showDeleted = false;
   selected = new Set<number>();
   currentUserId: number;
-  roleNames = ['Admin', 'Receptionist', 'Customer'];
+  roleNames = roleNames;
+  roleTones = roleTones;
+  initials = initials;
+  readonly faSearch = faMagnifyingGlass;
+  readonly faRotateLeft = faRotateLeft;
+  readonly faTrash = faTrash;
 
   constructor(private admin: AdminService, private dialog: DialogService, auth: AuthServiceService) {
     this.currentUserId = Number(auth.getUserPayload()?.nameid);

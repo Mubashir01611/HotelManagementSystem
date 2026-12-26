@@ -1,32 +1,80 @@
-<h3 class="mb-4">Overview</h3>
+<div class="adm-page-head">
+  <div>
+    <h1>Overview</h1>
+    <p>Today at the hotel: occupancy, arrivals and what needs attention.</p>
+  </div>
+  <a routerLink="/admin/booking-record" [queryParams]="{ new: 1 }" class="mh-btn mh-btn-primary mh-btn-sm">
+    <fa-icon [icon]="faPlus"></fa-icon> New booking
+  </a>
+</div>
 
-<div *ngIf="loading" class="text-muted">Loading…</div>
-<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+<div *ngIf="error" class="mh-alert mh-alert-error mb-4" role="alert">{{ error }}</div>
+<div *ngIf="loading" class="adm-loading"><span class="spinner-border spinner-border-sm"></span> Loading dashboard…</div>
 
 <ng-container *ngIf="!loading && !error">
   <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-4" *ngFor="let stat of stats">
-      <a class="card h-100 text-decoration-none" [routerLink]="stat.link">
-        <div class="card-body">
-          <div class="text-muted small">{{ stat.label }}</div>
-          <div class="fs-3 fw-semibold text-body">{{ stat.value }}</div>
+      <a class="adm-stat" [routerLink]="stat.link">
+        <span class="adm-stat__icon" [ngClass]="stat.tone"><fa-icon [icon]="stat.icon"></fa-icon></span>
+        <div>
+          <div class="adm-stat__label">{{ stat.label }}</div>
+          <div class="adm-stat__value">{{ stat.value }}</div>
+          <div class="adm-stat__hint" *ngIf="stat.hint">{{ stat.hint }}</div>
         </div>
       </a>
     </div>
   </div>
 
-  <div class="row g-3">
-    <div class="col-lg-6" *ngFor="let group of [{ title: 'Arriving today', items: arrivals }, { title: 'Departing today', items: departures }]">
-      <div class="card h-100">
-        <div class="card-header fw-semibold">{{ group.title }}</div>
-        <ul class="list-group list-group-flush">
-          <li class="list-group-item d-flex justify-content-between" *ngFor="let b of group.items">
-            <span>{{ b.guestName }} · Room {{ b.roomNumber }}</span>
-            <span class="text-muted">{{ statusNames[b.status] }}</span>
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6" *ngFor="let group of groups">
+      <section class="adm-panel h-100">
+        <div class="adm-panel__head">
+          <h2>{{ group.title }}</h2>
+          <span class="mh-pill no-dot tone-neutral">{{ group.items.length }}</span>
+        </div>
+        <ul class="adm-list" *ngIf="group.items.length; else nobody">
+          <li *ngFor="let b of group.items">
+            <div class="adm-person">
+              <span class="adm-avatar is-sm">{{ initials(b.guestName) }}</span>
+              <div>
+                <div class="name">{{ b.guestName }}</div>
+                <div class="meta">Room {{ b.roomNumber }} · {{ roomTypeNames[b.roomType] }}</div>
+              </div>
+            </div>
+            <span class="mh-pill" [ngClass]="statusTones[b.status]">{{ statusNames[b.status] }}</span>
           </li>
-          <li class="list-group-item text-muted" *ngIf="group.items.length === 0">Nobody today.</li>
         </ul>
-      </div>
+        <ng-template #nobody><p class="adm-list-empty mb-0">{{ group.empty }}</p></ng-template>
+      </section>
     </div>
   </div>
+
+  <section class="adm-panel">
+    <div class="adm-panel__head">
+      <h2>Recent bookings</h2>
+      <a routerLink="/admin/booking-record">View all</a>
+    </div>
+    <div class="mh-table-wrap">
+      <table class="mh-table">
+        <thead>
+          <tr><th>Guest</th><th>Room</th><th>Stay</th><th class="num">Total (PKR)</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of recent">
+            <td>
+              <div class="adm-person">
+                <span class="adm-avatar is-sm">{{ initials(b.guestName) }}</span>
+                <div><span class="strong">{{ b.guestName }}</span><span class="sub">{{ b.guestEmail }}</span></div>
+              </div>
+            </td>
+            <td>{{ b.roomNumber }} <span class="sub">{{ roomTypeNames[b.roomType] }}</span></td>
+            <td class="text-nowrap">{{ b.checkInDate | date: 'd MMM' }} – {{ b.checkOutDate | date: 'd MMM y' }}</td>
+            <td class="num">{{ b.totalAmount | number }}</td>
+            <td><span class="mh-pill" [ngClass]="statusTones[b.status]">{{ statusNames[b.status] }}</span></td>
+          </tr>
+          <tr *ngIf="recent.length === 0"><td colspan="5" class="mh-table-empty">No bookings yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </ng-container>

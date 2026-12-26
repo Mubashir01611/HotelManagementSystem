@@ -4,11 +4,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faTrash, faEdit, faBed, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { faTrash, faPen, faBed, faTriangleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { LoaderService } from '../_service/loader.service';
 import { BookingHelperService } from '../_service/bookin-helper-service.service';
 import { AuthServiceService } from '../_service/auth-service.service';
-import { apiError, BookingStatus, bookingStatusNames } from '../_service/admin.service';
+import { apiError, BookingStatus, bookingStatusNames, bookingStatusTones } from '../_service/admin.service';
 import { DialogService } from '../../shared/dialog/dialog.service';
 
 @Component({
@@ -38,8 +38,10 @@ export class UserdashboardComponent implements OnInit {
   };
 
   statusNames = bookingStatusNames;
+  statusTones = bookingStatusTones;
   trash = faTrash;
-  edit = faEdit;
+  edit = faPen;
+  close = faXmark;
   bed = faBed;
   warn = faTriangleExclamation;
   isLoading: boolean = false;

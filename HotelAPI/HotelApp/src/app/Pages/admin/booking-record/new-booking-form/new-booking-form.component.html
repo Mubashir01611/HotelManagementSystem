@@ -1,98 +1,100 @@
-<form class="card card-body mb-4" (ngSubmit)="submit()" aria-labelledby="new-booking-title">
-  <h5 id="new-booking-title" class="mb-3">New booking</h5>
+<form class="adm-panel mb-4" (ngSubmit)="submit()" aria-labelledby="new-booking-title">
+  <div class="adm-panel__head">
+    <h2 id="new-booking-title">New booking</h2>
+  </div>
 
-  <div *ngIf="error" class="alert alert-danger py-2">{{ error }}</div>
+  <div class="adm-panel__body">
+    <div *ngIf="error" class="mh-alert mh-alert-error mb-4" role="alert">{{ error }}</div>
 
-  <fieldset class="mb-4">
-    <legend class="fs-6 fw-semibold mb-2">1. Guest</legend>
-    <div class="btn-group mb-3" role="group" aria-label="Guest type">
-      <input type="radio" class="btn-check" name="guestMode" id="guestExisting" value="existing" [(ngModel)]="guestMode" />
-      <label class="btn btn-sm btn-outline-primary" for="guestExisting">Existing guest</label>
-      <input type="radio" class="btn-check" name="guestMode" id="guestNew" value="new" [(ngModel)]="guestMode" />
-      <label class="btn btn-sm btn-outline-primary" for="guestNew">New guest</label>
-    </div>
+    <fieldset class="mb-4">
+      <legend class="adm-section-title"><span class="adm-step">1</span> Guest</legend>
+      <div class="adm-segmented mb-3" role="radiogroup" aria-label="Guest type">
+        <input type="radio" name="guestMode" id="guestExisting" value="existing" [(ngModel)]="guestMode" />
+        <label for="guestExisting">Existing guest</label>
+        <input type="radio" name="guestMode" id="guestNew" value="new" [(ngModel)]="guestMode" />
+        <label for="guestNew">New guest</label>
+      </div>
 
-    <div *ngIf="guestMode === 'existing'" class="row g-2">
-      <div class="col-md-5">
-        <label class="form-label small" for="guestSearch">Search by name or email</label>
-        <input id="guestSearch" type="search" class="form-control form-control-sm" name="guestSearch" [(ngModel)]="guestSearch" />
+      <div *ngIf="guestMode === 'existing'" class="row g-3">
+        <div class="col-md-5">
+          <label class="mh-label" for="guestSearch">Search by name or email</label>
+          <input id="guestSearch" type="search" class="mh-input mh-input-sm" name="guestSearch" placeholder="Start typing…" [(ngModel)]="guestSearch" />
+        </div>
+        <div class="col-md-7">
+          <label class="mh-label" for="guestSelect">Guest <span class="mh-optional">({{ matchingGuests.length }} found)</span></label>
+          <select id="guestSelect" class="mh-input" name="userId" size="5" [(ngModel)]="userId">
+            <option *ngFor="let g of matchingGuests" [ngValue]="g.id">{{ g.fullName }} · {{ g.email }}</option>
+          </select>
+        </div>
       </div>
-      <div class="col-md-7">
-        <label class="form-label small" for="guestSelect">Guest ({{ matchingGuests.length }} found)</label>
-        <select id="guestSelect" class="form-select form-select-sm" name="userId" size="5" [(ngModel)]="userId">
-          <option *ngFor="let g of matchingGuests" [ngValue]="g.id">{{ g.fullName }} · {{ g.email }}</option>
-        </select>
-      </div>
-    </div>
 
-    <div *ngIf="guestMode === 'new'" class="row g-2">
-      <div class="col-md-4">
-        <label class="form-label small" for="guestName">Full name</label>
-        <input id="guestName" class="form-control form-control-sm" name="fullName" maxlength="100" required [(ngModel)]="newGuest.fullName" />
+      <div *ngIf="guestMode === 'new'" class="row g-3">
+        <div class="col-md-4">
+          <label class="mh-label" for="guestName">Full name</label>
+          <input id="guestName" class="mh-input mh-input-sm" name="fullName" maxlength="100" required [(ngModel)]="newGuest.fullName" />
+        </div>
+        <div class="col-md-5">
+          <label class="mh-label" for="guestEmail">Email</label>
+          <input id="guestEmail" type="email" class="mh-input mh-input-sm" name="email" maxlength="100" required [(ngModel)]="newGuest.email" />
+        </div>
+        <div class="col-md-3">
+          <label class="mh-label" for="guestPhone">Phone <span class="mh-optional">(optional)</span></label>
+          <input id="guestPhone" class="mh-input mh-input-sm" name="phoneNumber" maxlength="15" [(ngModel)]="newGuest.phoneNumber" />
+        </div>
+        <div class="col-12"><p class="mh-hint mb-0">A customer account is created for this guest. They can't sign in until a password-reset feature exists.</p></div>
       </div>
-      <div class="col-md-5">
-        <label class="form-label small" for="guestEmail">Email</label>
-        <input id="guestEmail" type="email" class="form-control form-control-sm" name="email" maxlength="100" required [(ngModel)]="newGuest.email" />
-      </div>
-      <div class="col-md-3">
-        <label class="form-label small" for="guestPhone">Phone</label>
-        <input id="guestPhone" class="form-control form-control-sm" name="phoneNumber" maxlength="15" [(ngModel)]="newGuest.phoneNumber" />
-      </div>
-      <div class="col-12 form-text">A customer account is created for this guest. They can't log in until a password-reset feature exists.</div>
-    </div>
-  </fieldset>
+    </fieldset>
 
-  <fieldset class="mb-4">
-    <legend class="fs-6 fw-semibold mb-2">2. Dates and room</legend>
-    <div class="row g-2 align-items-end">
-      <div class="col-sm-6 col-lg-3">
-        <label class="form-label small" for="nbCheckIn">Check-in</label>
-        <input id="nbCheckIn" type="date" class="form-control form-control-sm" name="checkIn" [min]="today"
-               [(ngModel)]="checkIn" (ngModelChange)="onDatesChanged()" />
+    <fieldset class="mb-4">
+      <legend class="adm-section-title"><span class="adm-step">2</span> Dates and room</legend>
+      <div class="row g-3 align-items-end">
+        <div class="col-sm-6 col-lg-3">
+          <label class="mh-label" for="nbCheckIn">Check-in</label>
+          <input id="nbCheckIn" type="date" class="mh-input mh-input-sm" name="checkIn" [min]="today"
+                 [(ngModel)]="checkIn" (ngModelChange)="onDatesChanged()" />
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <label class="mh-label" for="nbCheckOut">Check-out</label>
+          <input id="nbCheckOut" type="date" class="mh-input mh-input-sm" name="checkOut" [min]="checkIn || today"
+                 [(ngModel)]="checkOut" (ngModelChange)="onDatesChanged()" />
+        </div>
+        <div class="col-lg-6">
+          <label class="mh-label" for="nbRoom">
+            Room
+            <span *ngIf="searchingRooms" class="spinner-border spinner-border-sm ms-1" aria-hidden="true"></span>
+          </label>
+          <select id="nbRoom" class="mh-input mh-input-sm" name="roomId" [(ngModel)]="roomId"
+                  [disabled]="!roomsSearched || rooms.length === 0">
+            <option [ngValue]="null" disabled>
+              {{ !roomsSearched ? 'Choose dates first' : rooms.length === 0 ? 'No rooms free for these dates' : 'Select a room' }}
+            </option>
+            <option *ngFor="let r of rooms" [ngValue]="r.id">
+              Room {{ r.roomNumber }} · {{ roomTypeNames[r.roomType] }} · PKR {{ r.pricePerNight | number }}/night
+            </option>
+          </select>
+        </div>
       </div>
-      <div class="col-sm-6 col-lg-3">
-        <label class="form-label small" for="nbCheckOut">Check-out</label>
-        <input id="nbCheckOut" type="date" class="form-control form-control-sm" name="checkOut" [min]="checkIn || today"
-               [(ngModel)]="checkOut" (ngModelChange)="onDatesChanged()" />
-      </div>
-      <div class="col-lg-6">
-        <label class="form-label small" for="nbRoom">
-          Room
-          <span *ngIf="searchingRooms" class="spinner-border spinner-border-sm ms-1" aria-hidden="true"></span>
-        </label>
-        <select id="nbRoom" class="form-select form-select-sm" name="roomId" [(ngModel)]="roomId"
-                [disabled]="!roomsSearched || rooms.length === 0">
-          <option [ngValue]="null" disabled>
-            {{ !roomsSearched ? 'Choose dates first' : rooms.length === 0 ? 'No rooms free for these dates' : 'Select a room' }}
-          </option>
-          <option *ngFor="let r of rooms" [ngValue]="r.id">
-            Room {{ r.roomNumber }} · {{ roomTypeNames[r.roomType] }} · PKR {{ r.pricePerNight | number }}/night
-          </option>
-        </select>
-      </div>
-    </div>
-  </fieldset>
+    </fieldset>
 
-  <fieldset class="mb-3">
-    <legend class="fs-6 fw-semibold mb-2">3. Status</legend>
-    <div class="form-check form-check-inline">
-      <input class="form-check-input" type="radio" name="status" id="nbConfirmed" [value]="BookingStatus.Confirmed" [(ngModel)]="status" />
-      <label class="form-check-label" for="nbConfirmed">Confirmed</label>
-    </div>
-    <div class="form-check form-check-inline">
-      <input class="form-check-input" type="radio" name="status" id="nbPending" [value]="BookingStatus.Pending" [(ngModel)]="status" />
-      <label class="form-check-label" for="nbPending">Pending</label>
-    </div>
-  </fieldset>
+    <fieldset>
+      <legend class="adm-section-title"><span class="adm-step">3</span> Status</legend>
+      <div class="adm-segmented" role="radiogroup" aria-label="Booking status">
+        <input type="radio" name="status" id="nbConfirmed" [value]="BookingStatus.Confirmed" [(ngModel)]="status" />
+        <label for="nbConfirmed">Confirmed</label>
+        <input type="radio" name="status" id="nbPending" [value]="BookingStatus.Pending" [(ngModel)]="status" />
+        <label for="nbPending">Pending</label>
+      </div>
+    </fieldset>
+  </div>
 
-  <div class="d-flex flex-wrap align-items-center gap-2 border-top pt-3">
+  <div class="adm-panel__foot">
     <div class="me-auto" *ngIf="selectedRoom && nights > 0">
-      <span class="text-muted">{{ nights }} night{{ nights === 1 ? '' : 's' }} × PKR {{ selectedRoom.pricePerNight | number }} =</span>
-      <strong> PKR {{ total | number }}</strong>
+      <span class="text-secondary">{{ nights }} night{{ nights === 1 ? '' : 's' }} × PKR {{ selectedRoom.pricePerNight | number }} =</span>
+      <strong style="color: var(--mh-ink)"> PKR {{ total | number }}</strong>
     </div>
-    <button type="button" class="btn btn-outline-secondary ms-auto" (click)="cancelled.emit()">Cancel</button>
-    <button type="submit" class="btn btn-primary" [disabled]="!canSubmit">
-      <span *ngIf="saving" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+    <button type="button" class="mh-btn mh-btn-outline mh-btn-sm ms-auto" (click)="cancelled.emit()">Cancel</button>
+    <button type="submit" class="mh-btn mh-btn-primary mh-btn-sm" [disabled]="!canSubmit">
+      <span *ngIf="saving" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
       Create booking
     </button>
   </div>

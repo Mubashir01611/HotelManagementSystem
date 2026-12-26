@@ -1,18 +1,25 @@
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-  <div class="sidebar-brand">
-    <span class="brand-text fw-light">Admin Dashboard</span>
+<aside class="adm-sidebar" aria-label="Admin navigation">
+  <div class="adm-sidebar__brand">
+    <a class="mh-brand" routerLink="/admin" (click)="navigated.emit()">
+      <span class="mh-brand__mark"><fa-icon [icon]="faHotel"></fa-icon></span>
+      MyHotel
+    </a>
+    <span class="adm-badge">Admin</span>
   </div>
-  <div class="sidebar-wrapper">
-    <nav class="mt-2" aria-label="Admin navigation">
-      <ul class="nav sidebar-menu flex-column" role="navigation">
-        <li class="nav-item" *ngFor="let link of links">
-          <a class="nav-link" [routerLink]="link.path" routerLinkActive="active"
-             [routerLinkActiveOptions]="{ exact: link.exact }" (click)="navigated.emit()">
-            <fa-icon class="nav-icon" [icon]="link.icon"></fa-icon>
-            <p>{{ link.label }}</p>
-          </a>
-        </li>
-      </ul>
-    </nav>
+
+  <nav class="adm-nav">
+    <p class="adm-nav__label">Manage</p>
+    <a *ngFor="let link of links" class="adm-nav__link" [routerLink]="link.path"
+       routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: link.exact }" (click)="navigated.emit()">
+      <fa-icon [icon]="link.icon"></fa-icon>
+      {{ link.label }}
+    </a>
+  </nav>
+
+  <div class="adm-sidebar__foot">
+    <a class="adm-nav__link" routerLink="/home">
+      <fa-icon [icon]="faExternal"></fa-icon>
+      View website
+    </a>
   </div>
 </aside>

@@ -1,15 +1,18 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faMagnifyingGlass, faPlus } from '@fortawesome/free-solid-svg-icons';
 import {
-  AdminBooking, AdminService, apiError, BookingStatus, bookingStatusNames, roomTypeNames
+  AdminBooking, AdminService, apiError, BookingStatus, bookingStatusNames, bookingStatusTones, initials, roomTypeNames
 } from '../../_service/admin.service';
 import { DialogService } from '../../../shared/dialog/dialog.service';
 import { NewBookingFormComponent } from './new-booking-form/new-booking-form.component';
 
 @Component({
   selector: 'app-booking-record',
-  imports: [CommonModule, FormsModule, NewBookingFormComponent],
+  imports: [CommonModule, FormsModule, FontAwesomeModule, NewBookingFormComponent],
   templateUrl: './booking-record.component.html',
   styleUrl: './booking-record.component.css'
 })
@@ -23,8 +26,16 @@ export class BookingRecordComponent implements OnInit {
   roomTypeNames = roomTypeNames;
   statuses = bookingStatusNames.map((_, i) => i as BookingStatus);
   showNewBooking = false;
+  statusTones = bookingStatusTones;
+  initials = initials;
+  BookingStatus = BookingStatus;
+  readonly faPlus = faPlus;
+  readonly faSearch = faMagnifyingGlass;
 
-  constructor(private admin: AdminService, private dialog: DialogService) { }
+  constructor(private admin: AdminService, private dialog: DialogService, route: ActivatedRoute) {
+    // The dashboard's "New booking" button links here with ?new=1.
+    this.showNewBooking = route.snapshot.queryParamMap.get('new') === '1';
+  }
 
   ngOnInit() {
     this.load();

@@ -11,6 +11,18 @@ export const roomTypeNames = ['Single', 'Double', 'Suite'];
 export const bookingStatusNames = ['Pending', 'Confirmed', 'Checked in', 'Checked out', 'Cancelled'];
 export const complaintStatusNames = ['Pending', 'Resolved', 'In process'];
 
+// Colour tone (a .tone-* class in styles.css) for each status, indexed like the names above.
+export const bookingStatusTones = ['tone-warning', 'tone-info', 'tone-success', 'tone-neutral', 'tone-danger'];
+export const complaintStatusTones = ['tone-warning', 'tone-success', 'tone-info'];
+export const roleNames = ['Admin', 'Receptionist', 'Customer'];
+export const roleTones = ['tone-violet', 'tone-info', 'tone-neutral'];
+
+/** Up to two initials for an avatar, e.g. "Sara Ahmed" -> "SA". */
+export function initials(name: string | null | undefined): string {
+  const parts = (name ?? '').trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() || '?';
+}
+
 export interface AdminRoom {
   id: number;
   roomNumber: string;

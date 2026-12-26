@@ -7,16 +7,14 @@ import { SidebarComponent } from '../sidebar/sidebar.component';
   selector: 'app-admin-layout',
   imports: [RouterOutlet, HeaderComponent, SidebarComponent],
   template: `
-    <div class="layout-fixed sidebar-expand-lg bg-body-tertiary" [class.sidebar-open]="sidebarOpen">
-      <div class="app-wrapper">
+    <div class="mh-admin adm-shell" [class.is-nav-open]="sidebarOpen">
+      <app-sidebar (navigated)="sidebarOpen = false"></app-sidebar>
+      <div class="adm-overlay" (click)="sidebarOpen = false"></div>
+      <div class="adm-main">
         <app-header (toggleSidebar)="sidebarOpen = !sidebarOpen"></app-header>
-        <app-sidebar (navigated)="sidebarOpen = false"></app-sidebar>
-        <main class="app-main">
-          <div class="app-content p-3 p-lg-4">
-            <router-outlet></router-outlet>
-          </div>
+        <main class="adm-content">
+          <router-outlet></router-outlet>
         </main>
-        <div class="sidebar-overlay" (click)="sidebarOpen = false"></div>
       </div>
     </div>
   `

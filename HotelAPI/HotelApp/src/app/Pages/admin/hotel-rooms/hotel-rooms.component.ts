@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faPen, faPlus, faRotateLeft, faTrash, faWrench } from '@fortawesome/free-solid-svg-icons';
 import { AdminRoom, AdminService, apiError, RoomStatus, roomTypeNames } from '../../_service/admin.service';
 import { DialogService } from '../../../shared/dialog/dialog.service';
 
@@ -8,7 +10,7 @@ type RoomForm = Omit<AdminRoom, 'id'> & { id: number | null };
 
 @Component({
   selector: 'app-hotel-rooms',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FontAwesomeModule],
   templateUrl: './hotel-rooms.component.html',
   styleUrl: './hotel-rooms.component.css'
 })
@@ -20,6 +22,14 @@ export class HotelRoomsComponent implements OnInit {
   form: RoomForm | null = null;
   roomTypeNames = roomTypeNames;
   RoomStatus = RoomStatus;
+  readonly faPen = faPen;
+  readonly faPlus = faPlus;
+  readonly faRotateLeft = faRotateLeft;
+  readonly faTrash = faTrash;
+  readonly faWrench = faWrench;
+
+  get openCount() { return this.rooms.filter(r => r.status === RoomStatus.Available).length; }
+  get maintenanceCount() { return this.rooms.filter(r => r.status === RoomStatus.UnderMaintenance).length; }
 
   constructor(private admin: AdminService, private dialog: DialogService) { }
 

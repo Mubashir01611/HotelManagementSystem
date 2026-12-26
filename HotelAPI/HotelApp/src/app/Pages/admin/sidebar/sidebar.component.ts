@@ -2,7 +2,9 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faBed, faCalendarCheck, faCommentDots, faGauge, faUsers } from '@fortawesome/free-solid-svg-icons';
+import {
+  faArrowUpRightFromSquare, faBed, faCalendarCheck, faCommentDots, faGauge, faHotel, faUsers
+} from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-sidebar',
@@ -13,6 +15,9 @@ import { faBed, faCalendarCheck, faCommentDots, faGauge, faUsers } from '@fortaw
 })
 export class SidebarComponent {
   @Output() navigated = new EventEmitter<void>();
+
+  readonly faHotel = faHotel;
+  readonly faExternal = faArrowUpRightFromSquare;
 
   links = [
     { label: 'Overview', path: '/admin', icon: faGauge, exact: true },

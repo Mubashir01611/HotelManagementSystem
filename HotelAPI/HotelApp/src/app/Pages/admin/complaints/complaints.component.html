@@ -1,30 +1,44 @@
-<h3 class="mb-3">Complaints</h3>
-
-<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
-<div *ngIf="loading" class="text-muted">Loading…</div>
-
-<div class="table-responsive" *ngIf="!loading">
-  <table class="table align-middle bg-body">
-    <thead>
-      <tr><th>Received</th><th>Complaint</th><th>Booking</th><th>Guest ID</th><th>Status</th><th></th></tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let c of complaints">
-        <td class="text-nowrap">{{ c.createdAt | date: 'mediumDate' }}</td>
-        <td style="min-width: 16rem">{{ c.complaintText }}</td>
-        <td>#{{ c.bookingID }}</td>
-        <td>{{ c.userID }}</td>
-        <td style="min-width: 9rem">
-          <select #statusSelect class="form-select form-select-sm" [attr.aria-label]="'Status of complaint ' + c.complaintID"
-                  (change)="changeStatus(c, +statusSelect.value, statusSelect)">
-            <option *ngFor="let s of statuses" [value]="s" [selected]="s === c.status">{{ statusNames[s] }}</option>
-          </select>
-        </td>
-        <td class="text-end">
-          <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(c)">Delete</button>
-        </td>
-      </tr>
-      <tr *ngIf="complaints.length === 0"><td colspan="6" class="text-muted">No complaints.</td></tr>
-    </tbody>
-  </table>
+<div class="adm-page-head">
+  <div>
+    <h1>Complaints</h1>
+    <p>
+      {{ countFor(ComplaintStatus.Pending) }} pending · {{ countFor(ComplaintStatus.InProcess) }} in process ·
+      {{ countFor(ComplaintStatus.Resolved) }} resolved
+    </p>
+  </div>
 </div>
+
+<div *ngIf="error" class="mh-alert mh-alert-error mb-4" role="alert">{{ error }}</div>
+
+<section class="adm-panel">
+  <div *ngIf="loading" class="adm-loading"><span class="spinner-border spinner-border-sm"></span> Loading complaints…</div>
+  <div class="mh-table-wrap" *ngIf="!loading">
+    <table class="mh-table">
+      <thead>
+        <tr><th>Received</th><th>Complaint</th><th>Booking</th><th>Guest</th><th>Status</th><th class="actions"><span class="visually-hidden">Actions</span></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of complaints">
+          <td class="text-nowrap">{{ c.createdAt | date: 'd MMM y' }}</td>
+          <td style="min-width: 18rem; color: var(--mh-ink)">{{ c.complaintText }}</td>
+          <td class="text-nowrap">{{ c.bookingID ? '#' + c.bookingID : '—' }}</td>
+          <td class="text-nowrap text-capitalize">{{ guestNames.get(c.userID) ?? "User #" + c.userID }}</td>
+          <td>
+            <select #statusSelect class="adm-status-select" [ngClass]="statusTones[c.status]"
+                    [attr.aria-label]="'Status of complaint ' + c.complaintID"
+                    (change)="changeStatus(c, +statusSelect.value, statusSelect)">
+              <option *ngFor="let s of statuses" [value]="s" [selected]="s === c.status">{{ statusNames[s] }}</option>
+            </select>
+          </td>
+          <td class="actions">
+            <button type="button" class="adm-btn is-icon is-danger" (click)="remove(c)"
+                    [attr.aria-label]="'Delete complaint ' + c.complaintID" title="Delete complaint">
+              <fa-icon [icon]="faTrash"></fa-icon>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="complaints.length === 0"><td colspan="6" class="mh-table-empty">No complaints yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

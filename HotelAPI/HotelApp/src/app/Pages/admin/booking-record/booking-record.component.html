@@ -1,57 +1,72 @@
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h3 class="mb-0">Bookings</h3>
-  <button type="button" class="btn btn-primary" (click)="showNewBooking = true" [disabled]="showNewBooking">New booking</button>
+<div class="adm-page-head">
+  <div>
+    <h1>Bookings</h1>
+    <p>Every reservation, from pending requests to completed stays.</p>
+  </div>
+  <button type="button" class="mh-btn mh-btn-primary mh-btn-sm" (click)="showNewBooking = true" [disabled]="showNewBooking">
+    <fa-icon [icon]="faPlus"></fa-icon> New booking
+  </button>
 </div>
 
 <app-new-booking-form *ngIf="showNewBooking"
                       (created)="onBookingCreated($event)" (cancelled)="showNewBooking = false"></app-new-booking-form>
 
-<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+<div *ngIf="error" class="mh-alert mh-alert-error mb-4" role="alert">{{ error }}</div>
 
-<div class="d-flex flex-wrap gap-2 mb-3">
-  <div class="btn-group flex-wrap" role="group" aria-label="Filter by status">
-    <button type="button" class="btn btn-sm" [ngClass]="filter === 'all' ? 'btn-dark' : 'btn-outline-dark'" (click)="filter = 'all'">
-      All ({{ bookings.length }})
-    </button>
-    <button type="button" class="btn btn-sm" *ngFor="let s of statuses"
-            [ngClass]="filter === s ? 'btn-dark' : 'btn-outline-dark'" (click)="filter = s">
-      {{ statusNames[s] }} ({{ countFor(s) }})
-    </button>
+<section class="adm-panel">
+  <div class="adm-toolbar">
+    <div class="adm-tabs" role="group" aria-label="Filter by status">
+      <button type="button" class="adm-tab" [class.is-active]="filter === 'all'" [attr.aria-pressed]="filter === 'all'" (click)="filter = 'all'">
+        All <span class="adm-tab__count">{{ bookings.length }}</span>
+      </button>
+      <button type="button" class="adm-tab" *ngFor="let s of statuses" [class.is-active]="filter === s"
+              [attr.aria-pressed]="filter === s" (click)="filter = s">
+        {{ statusNames[s] }} <span class="adm-tab__count">{{ countFor(s) }}</span>
+      </button>
+    </div>
+    <div class="adm-search">
+      <fa-icon [icon]="faSearch"></fa-icon>
+      <input type="search" class="mh-input" placeholder="Search guest, email or room" aria-label="Search guest, email or room" [(ngModel)]="search" />
+    </div>
   </div>
-  <input type="search" class="form-control form-control-sm ms-auto" style="max-width: 16rem"
-         placeholder="Search guest or room" aria-label="Search guest or room" [(ngModel)]="search" />
-</div>
 
-<div *ngIf="loading" class="text-muted">Loading…</div>
+  <div *ngIf="loading" class="adm-loading"><span class="spinner-border spinner-border-sm"></span> Loading bookings…</div>
 
-<div class="table-responsive" *ngIf="!loading">
-  <table class="table table-hover align-middle bg-body">
-    <thead>
-      <tr><th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th class="text-end">Total (PKR)</th><th>Status</th></tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let b of visible">
-        <td class="text-muted">{{ b.bookingIntegerId }}</td>
-        <td>
-          <div>
-            {{ b.guestName }}
-            <span *ngIf="b.guestDeleted" class="badge text-bg-secondary ms-1">Deleted user</span>
-          </div>
-          <div class="small text-muted">{{ b.guestEmail }}</div>
-          <div *ngIf="bookedByStaff(b)" class="small text-primary-emphasis text-capitalize">Booked by {{ b.createdByName ?? 'staff' }}</div>
-        </td>
-        <td>{{ b.roomNumber }} <span class="small text-muted">{{ roomTypeNames[b.roomType] }}</span></td>
-        <td>{{ b.checkInDate | date: 'mediumDate' }}</td>
-        <td>{{ b.checkOutDate | date: 'mediumDate' }}</td>
-        <td class="text-end">{{ b.totalAmount | number }}</td>
-        <td style="min-width: 11rem">
-          <select #statusSelect class="form-select form-select-sm" [attr.aria-label]="'Status of booking ' + b.bookingIntegerId"
-                  (change)="changeStatus(b, +statusSelect.value, statusSelect)">
-            <option *ngFor="let s of statuses" [value]="s" [selected]="s === b.status">{{ statusNames[s] }}</option>
-          </select>
-        </td>
-      </tr>
-      <tr *ngIf="visible.length === 0"><td colspan="7" class="text-muted">No bookings match.</td></tr>
-    </tbody>
-  </table>
-</div>
+  <div class="mh-table-wrap" *ngIf="!loading">
+    <table class="mh-table">
+      <thead>
+        <tr><th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th class="num">Total (PKR)</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of visible" [class.is-muted]="b.status === BookingStatus.Cancelled">
+          <td class="text-secondary">{{ b.bookingIntegerId }}</td>
+          <td>
+            <div class="adm-person">
+              <span class="adm-avatar is-sm">{{ initials(b.guestName) }}</span>
+              <div>
+                <span class="strong">{{ b.guestName }}</span>
+                <span *ngIf="b.guestDeleted" class="mh-pill no-dot tone-neutral ms-1">Deleted user</span>
+                <span class="sub">{{ b.guestEmail }}</span>
+                <span *ngIf="bookedByStaff(b)" class="sub text-capitalize" style="color: var(--mh-accent)">Booked by {{ b.createdByName ?? 'staff' }}</span>
+              </div>
+            </div>
+          </td>
+          <td><span class="strong">{{ b.roomNumber }}</span><span class="sub">{{ roomTypeNames[b.roomType] }}</span></td>
+          <td class="text-nowrap">{{ b.checkInDate | date: 'EEE, d MMM y' }}</td>
+          <td class="text-nowrap">{{ b.checkOutDate | date: 'EEE, d MMM y' }}</td>
+          <td class="num strong">{{ b.totalAmount | number }}</td>
+          <td>
+            <select #statusSelect class="adm-status-select" [ngClass]="statusTones[b.status]"
+                    [attr.aria-label]="'Status of booking ' + b.bookingIntegerId"
+                    (change)="changeStatus(b, +statusSelect.value, statusSelect)">
+              <option *ngFor="let s of statuses" [value]="s" [selected]="s === b.status">{{ statusNames[s] }}</option>
+            </select>
+          </td>
+        </tr>
+        <tr *ngIf="visible.length === 0">
+          <td colspan="7" class="mh-table-empty">{{ bookings.length ? 'No bookings match your filters.' : 'No bookings yet.' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

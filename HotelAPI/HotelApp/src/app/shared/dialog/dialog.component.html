@@ -11,12 +11,11 @@
       <p id="app-dialog-message" class="dialog-message">{{ d.message }}</p>
       <div class="dialog-actions">
         @if (d.kind === 'confirm') {
-          <button #cancelButton type="button" class="btn btn-light border" (click)="dialog.close(false)">{{ d.cancelText }}</button>
+          <button #cancelButton type="button" class="mh-btn mh-btn-outline" (click)="dialog.close(false)">{{ d.cancelText }}</button>
         }
-        <button #confirmButton type="button" class="btn"
-                [class.btn-danger]="d.tone === 'danger' || d.tone === 'error'"
-                [class.btn-primary]="d.tone === 'primary' || d.tone === 'info'"
-                [class.btn-success]="d.tone === 'success'"
+        <button #confirmButton type="button" class="mh-btn"
+                [class.mh-btn-danger]="d.tone === 'danger'"
+                [class.mh-btn-primary]="d.tone !== 'danger'"
                 (click)="dialog.close(true)">
           {{ d.confirmText }}
         </button>

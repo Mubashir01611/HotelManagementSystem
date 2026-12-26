@@ -1,127 +1,115 @@
-<div class="container mt-4">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-    <h2 class="mb-0">Your Bookings</h2>
-    <div class="form-check form-switch mb-0" *ngIf="cancelledCount > 0">
-      <input class="form-check-input" type="checkbox" role="switch" id="showCancelled" [(ngModel)]="showCancelled" />
-      <label class="form-check-label" for="showCancelled">Show cancelled ({{ cancelledCount }})</label>
-    </div>
+<section class="mh-page-head">
+  <div class="container">
+    <p class="mh-eyebrow">Your account</p>
+    <h1>My bookings</h1>
+    <p>Change the dates of a pending booking or cancel it. Confirmed stays can be changed by contacting the hotel.</p>
   </div>
+</section>
 
+<section class="container ud">
   <ng-container *ngIf="loaded">
-  <!-- Could not load: one inline message with a retry, nothing else -->
-  <div class="mh-card state-card" *ngIf="loadError; else bookingsView" role="alert">
-    <span class="state-card__icon is-error"><fa-icon [icon]="warn"></fa-icon></span>
-    <h3>We couldn't load your bookings</h3>
-    <p>{{ loadError }}</p>
-    <button type="button" class="mh-btn mh-btn-primary" (click)="loadBookings()">Try again</button>
-  </div>
-
-  <ng-template #bookingsView>
-  <table class="table table-bordered table-striped" *ngIf="visibleBookings.length > 0; else noBookings">
-    <thead>
-      <tr>
-        <!-- <th>Booking ID</th> -->
-        <th>Room Number</th>
-        <th>Room Type</th>
-        <th>Check-In</th>
-        <th>Check-Out</th>
-        <th>Total Amount</th>
-        <th>Status</th>
-        <th>Created At</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let booking of visibleBookings" [class.text-muted]="booking.status === 4">
-        <!-- <td>{{ booking.id }}</td> -->
-        <td>{{ booking.roomNumber }}</td>
-        <td>{{ roomTypeMap[booking.roomType] }}</td>
-        <td>{{ booking.checkInDate | date:'mediumDate' }}</td>
-        <td>{{ booking.checkOutDate | date:'mediumDate' }}</td>
-        <td>{{ booking.totalAmount | currency:'PKR ' }}</td>
-        <td>{{ statusNames[booking.status] }}</td>
-        <td>{{ booking.createdAt | date:'short' }}</td>
-        <td>
-          <ng-container *ngIf="booking.status === 0; else locked">
-            <fa-icon [icon]="edit" (click)="BookingDetail(booking.bookingIntegerId)"></fa-icon> |
-            <fa-icon [icon]="trash" (click)="DeleteMyBooking(booking.bookingIntegerId)"></fa-icon>
-          </ng-container>
-          <ng-template #locked><span class="text-muted small">Contact the hotel to change</span></ng-template>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <ng-template #noBookings>
-    <div class="mh-card state-card">
-      <span class="state-card__icon"><fa-icon [icon]="bed"></fa-icon></span>
-      <ng-container *ngIf="cancelledCount > 0; else firstStay">
-        <h3>No active bookings</h3>
-        <p>Switch on "Show cancelled" above to see your past cancellations, or plan a new stay.</p>
-      </ng-container>
-      <ng-template #firstStay>
-        <h3>You have no bookings yet</h3>
-        <p>When you book a room, it will appear here. You can change your dates or cancel at any time.</p>
-      </ng-template>
-      <a routerLink="/room" class="mh-btn mh-btn-primary">Browse rooms</a>
+    <!-- Could not load: one inline message with a retry, nothing else -->
+    <div class="mh-card state-card" *ngIf="loadError; else bookingsView" role="alert">
+      <span class="state-card__icon is-error"><fa-icon [icon]="warn"></fa-icon></span>
+      <h3>We couldn't load your bookings</h3>
+      <p>{{ loadError }}</p>
+      <button type="button" class="mh-btn mh-btn-primary" (click)="loadBookings()">Try again</button>
     </div>
-  </ng-template>
-  </ng-template>
+
+    <ng-template #bookingsView>
+      <div class="adm-panel" *ngIf="visibleBookings.length > 0; else noBookings">
+        <div class="adm-toolbar">
+          <span class="ud-count">{{ visibleBookings.length }} booking{{ visibleBookings.length === 1 ? '' : 's' }}</span>
+          <label class="adm-switch form-switch ms-auto" for="showCancelled" *ngIf="cancelledCount > 0">
+            <input class="form-check-input" type="checkbox" role="switch" id="showCancelled" [(ngModel)]="showCancelled" />
+            Show cancelled ({{ cancelledCount }})
+          </label>
+        </div>
+        <div class="mh-table-wrap">
+          <table class="mh-table">
+            <thead>
+              <tr><th>Room</th><th>Check-in</th><th>Check-out</th><th class="num">Total</th><th>Status</th><th>Booked on</th><th class="actions"><span class="visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let booking of visibleBookings" [class.is-muted]="booking.status === 4">
+                <td><span class="strong">{{ booking.roomNumber }}</span><span class="sub">{{ roomTypeMap[booking.roomType] }}</span></td>
+                <td class="text-nowrap">{{ booking.checkInDate | date: 'EEE, d MMM y' }}</td>
+                <td class="text-nowrap">{{ booking.checkOutDate | date: 'EEE, d MMM y' }}</td>
+                <td class="num strong text-nowrap">PKR {{ booking.totalAmount | number: '1.0-0' }}</td>
+                <td><span class="mh-pill" [ngClass]="statusTones[booking.status]">{{ statusNames[booking.status] }}</span></td>
+                <td class="text-nowrap">{{ booking.createdAt | date: 'd MMM y' }}</td>
+                <td class="actions">
+                  <ng-container *ngIf="booking.status === 0; else locked">
+                    <button type="button" class="adm-btn" (click)="BookingDetail(booking.bookingIntegerId)">
+                      <fa-icon [icon]="edit"></fa-icon> Change dates
+                    </button>
+                    <button type="button" class="adm-btn is-danger" (click)="DeleteMyBooking(booking.bookingIntegerId)">
+                      <fa-icon [icon]="trash"></fa-icon> Cancel
+                    </button>
+                  </ng-container>
+                  <ng-template #locked><span class="ud-locked">{{ booking.status === 4 ? 'Cancelled' : 'Contact the hotel to change' }}</span></ng-template>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ng-template #noBookings>
+        <div class="mh-card state-card">
+          <span class="state-card__icon"><fa-icon [icon]="bed"></fa-icon></span>
+          <ng-container *ngIf="cancelledCount > 0; else firstStay">
+            <h3>No active bookings</h3>
+            <p>Your cancelled bookings are hidden.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button type="button" class="mh-btn mh-btn-outline" (click)="showCancelled = true">Show cancelled ({{ cancelledCount }})</button>
+              <a routerLink="/room" class="mh-btn mh-btn-primary">Browse rooms</a>
+            </div>
+          </ng-container>
+          <ng-template #firstStay>
+            <h3>You have no bookings yet</h3>
+            <p>When you book a room, it will appear here. You can change your dates or cancel at any time.</p>
+            <a routerLink="/room" class="mh-btn mh-btn-primary">Browse rooms</a>
+          </ng-template>
+        </div>
+      </ng-template>
+    </ng-template>
   </ng-container>
+</section>
 
-</div>
-
-<!-- Modal -->
-<div class="modal fade show d-block" tabindex="-1" *ngIf="showModal" style="background:rgba(0,0,0,0.5)">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Edit booking</h5>
-        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close">
-        </button>
+<!-- Change dates -->
+<ng-container *ngIf="showModal">
+  <div class="ud-backdrop" (click)="closeModal()"></div>
+  <div class="ud-modal-shell" role="presentation">
+    <section class="ud-modal" role="dialog" aria-modal="true" aria-labelledby="editTitle" (click)="$event.stopPropagation()">
+      <div class="ud-modal__head">
+        <h2 id="editTitle">Change dates</h2>
+        <button type="button" class="adm-btn is-icon" (click)="closeModal()" aria-label="Close"><fa-icon [icon]="close"></fa-icon></button>
       </div>
-      <div class="modal-body" *ngIf="selectedBooking">
-        <form>
-          <!-- commented by me, Till now the functionality of changing roomType is not completely added, for now things are working -->
-          <!-- <div class="form-group">
-            <label for="recipient-name" class="col-form-label">Room Type:</label>
-            <input type="text" class="form-control" [(ngModel)]="selectedBooking.roomType" name="roomType" readonly
-             >
-          </div> -->
-          <div class="form-group">
-            <label class="col-form-label">Check In:</label>
-            <input
-              type="date"
-              [(ngModel)]="selectedBooking.checkInDate"
-              name="checkInDate"
-              class="form-control"
-              (change)="calculateAmount()"
-              />
+      <form class="ud-modal__body" *ngIf="selectedBooking">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="mh-label" for="editCheckIn">Check-in</label>
+            <input id="editCheckIn" type="date" class="mh-input" name="checkInDate"
+                   [(ngModel)]="selectedBooking.checkInDate" (change)="calculateAmount()" />
           </div>
-
-          <div class="form-group">
-            <label class="col-form-label">Check Out:</label>
-            <input
-              type="date"
-              [(ngModel)]="selectedBooking.checkOutDate"
-              name="checkOutDate"
-              class="form-control"
-              (change)="calculateAmount()"
-              />
+          <div class="col-sm-6">
+            <label class="mh-label" for="editCheckOut">Check-out</label>
+            <input id="editCheckOut" type="date" class="mh-input" name="checkOutDate"
+                   [(ngModel)]="selectedBooking.checkOutDate" (change)="calculateAmount()" />
           </div>
-          <div class="form-group">
-            <label class="col-form-label">Total Amount</label>
-            <input type="number" class="form-control" [value]="selectedBooking.totalAmount"  name="totalAmount" readonly>
-          </div>
-          <div class="alert alert-warning mt-3 mb-0 py-2" role="alert" *ngIf="editDateError">{{ editDateError }}</div>
-
-
-        </form>
+        </div>
+        <div class="ud-total">
+          <span>New total</span>
+          <strong>PKR {{ selectedBooking.totalAmount | number: '1.0-0' }}</strong>
+        </div>
+        <div class="mh-alert mh-alert-error mt-3" role="alert" *ngIf="editDateError">{{ editDateError }}</div>
+      </form>
+      <div class="ud-modal__foot">
+        <button type="button" class="mh-btn mh-btn-outline mh-btn-sm" (click)="closeModal()">Close</button>
+        <button type="button" class="mh-btn mh-btn-primary mh-btn-sm" [disabled]="!!editDateError"
+                (click)="updateBookingDetail(selectedBooking.bookingIntegerId, selectedBooking)">Save dates</button>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
-        <button type="button" class="btn btn-primary" [disabled]="!!editDateError" (click)="updateBookingDetail(selectedBooking.bookingIntegerId,selectedBooking)">Save</button>
-      </div>
-    </div>    
+    </section>
   </div>
-</div>
+</ng-container>

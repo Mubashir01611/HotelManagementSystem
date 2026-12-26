@@ -15,3 +15,26 @@
   font-size: 1.125rem;
 }
 .state-card__icon.is-error { background: #fef2f2; color: #b91c1c; }
+
+.ud { padding: 2.5rem 0 5rem; }
+.ud-count { color: var(--mh-muted); font-size: .875rem; font-weight: 500; }
+.ud-locked { color: var(--mh-muted); font-size: .8125rem; }
+
+/* Change-dates modal */
+.ud-backdrop { position: fixed; inset: 0; z-index: 1080; background: rgba(15, 23, 42, .55); }
+.ud-modal-shell { position: fixed; inset: 0; z-index: 1081; display: flex; align-items: center; justify-content: center; padding: 1rem; pointer-events: none; }
+.ud-modal {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .3);
+  font-family: var(--mh-font);
+  pointer-events: auto;
+}
+.ud-modal__head { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--mh-line); }
+.ud-modal__head h2 { margin: 0; color: var(--mh-ink); font-size: 1.125rem; font-weight: 600; }
+.ud-modal__body { padding: 1.5rem; }
+.ud-modal__foot { display: flex; justify-content: flex-end; gap: .5rem; padding: 1rem 1.5rem; border-top: 1px solid var(--mh-line); background: var(--mh-surface); border-radius: 0 0 16px 16px; }
+.ud-total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--mh-line); color: var(--mh-ink); }
+.ud-total strong { font-size: 1.25rem; font-weight: 600; }

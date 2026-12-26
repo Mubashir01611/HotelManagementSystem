@@ -1,11 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { AdminComplaint, AdminService, apiError, ComplaintStatus, complaintStatusNames } from '../../_service/admin.service';
+import { catchError, forkJoin, of } from 'rxjs';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import { AdminComplaint, AdminService, AdminUser, apiError, ComplaintStatus, complaintStatusNames, complaintStatusTones } from '../../_service/admin.service';
 import { DialogService } from '../../../shared/dialog/dialog.service';
 
 @Component({
   selector: 'app-complaints',
-  imports: [CommonModule],
+  imports: [CommonModule, FontAwesomeModule],
   templateUrl: './complaints.component.html',
   styleUrl: './complaints.component.css'
 })
@@ -15,12 +18,24 @@ export class ComplaintsComponent implements OnInit {
   error = '';
   statusNames = complaintStatusNames;
   statuses = [ComplaintStatus.Pending, ComplaintStatus.InProcess, ComplaintStatus.Resolved];
+  statusTones = complaintStatusTones;
+  ComplaintStatus = ComplaintStatus;
+  readonly faTrash = faTrash;
+
+  countFor(status: ComplaintStatus) { return this.complaints.filter(c => c.status === status).length; }
 
   constructor(private admin: AdminService, private dialog: DialogService) { }
 
+  guestNames = new Map<number, string>();
+
   ngOnInit() {
-    this.admin.getComplaints().subscribe({
-      next: complaints => {
+    // Guest names are a nice-to-have: if users fail to load, the table falls back to user IDs.
+    forkJoin({
+      complaints: this.admin.getComplaints(),
+      users: this.admin.getUsers(true).pipe(catchError(() => of([] as AdminUser[]))),
+    }).subscribe({
+      next: ({ complaints, users }) => {
+        this.guestNames = new Map(users.map(u => [u.id, u.fullName]));
         this.complaints = complaints.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
         this.loading = false;
       },

@@ -1,18 +1,17 @@
-<nav class="app-header navbar navbar-expand bg-body border-bottom">
-  <div class="container-fluid">
-    <ul class="navbar-nav align-items-center">
-      <li class="nav-item d-lg-none">
-        <button type="button" class="btn btn-link nav-link" aria-label="Toggle sidebar" (click)="toggleSidebar.emit()">
-          <fa-icon [icon]="menuIcon"></fa-icon>
-        </button>
-      </li>
-      <li class="nav-item"><span class="nav-link fw-semibold">Hotel administration</span></li>
-    </ul>
-    <ul class="navbar-nav ms-auto align-items-center gap-2">
-      <li class="nav-item"><a class="nav-link" routerLink="/home">View site</a></li>
-      <li class="nav-item">
-        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="logout()">Log out</button>
-      </li>
-    </ul>
+<header class="adm-topbar">
+  <button type="button" class="adm-topbar__toggle" aria-label="Open navigation" (click)="toggleSidebar.emit()">
+    <fa-icon [icon]="menuIcon"></fa-icon>
+  </button>
+  <span class="adm-topbar__date">{{ today | date: 'EEEE, d MMMM y' }}</span>
+
+  <div class="adm-topbar__user">
+    <div class="adm-topbar__who">
+      <strong>{{ name }}</strong>
+      <span>Administrator</span>
+    </div>
+    <span class="adm-avatar" aria-hidden="true">{{ avatar }}</span>
+    <button type="button" class="adm-btn" (click)="logout()">
+      <fa-icon [icon]="signOutIcon"></fa-icon> Sign out
+    </button>
   </div>
-</nav>
+</header>
