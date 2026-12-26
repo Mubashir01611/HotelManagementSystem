@@ -16,6 +16,9 @@
 .mh-footer__links { display: grid; gap: .625rem; margin: 0; padding: 0; list-style: none; }
 .mh-footer__links a { color: #cbd5e1; text-decoration: none; }
 .mh-footer__links a:hover { color: #fff; }
+.mh-footer__contact-note { margin: 0 0 .75rem; line-height: 1.6; }
+.mh-footer__contact { display: inline-flex; align-items: center; gap: .5rem; color: #cbd5e1; text-decoration: none; word-break: break-all; }
+.mh-footer__contact:hover { color: #fff; }
 .mh-footer__bottom {
   display: flex;
   flex-wrap: wrap;

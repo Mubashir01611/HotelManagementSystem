@@ -4,12 +4,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faTrash, faPen, faBed, faTriangleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faBed, faEnvelope, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { LoaderService } from '../_service/loader.service';
-import { BookingHelperService } from '../_service/bookin-helper-service.service';
 import { AuthServiceService } from '../_service/auth-service.service';
 import { apiError, BookingStatus, bookingStatusNames, bookingStatusTones } from '../_service/admin.service';
-import { DialogService } from '../../shared/dialog/dialog.service';
+import { HOTEL_CONTACT_EMAIL, hotelMailto } from '../../shared/hotel-contact';
 
 @Component({
   imports: [
@@ -24,13 +23,6 @@ import { DialogService } from '../../shared/dialog/dialog.service';
   styleUrls: ['./userdashboard.component.css']
 })
 export class UserdashboardComponent implements OnInit {
-  bookingModel: any = {
-    roomNumber: "",
-    roomType: "",
-    checkInDate: "",
-    checkOutDate: "",
-    TotalAmount: 0,
-  };
   roomTypeMap: { [key: number]: string } = {
     0: 'Single',
     1: 'Double',
@@ -39,12 +31,9 @@ export class UserdashboardComponent implements OnInit {
 
   statusNames = bookingStatusNames;
   statusTones = bookingStatusTones;
-  trash = faTrash;
-  edit = faPen;
-  close = faXmark;
   bed = faBed;
+  mail = faEnvelope;
   warn = faTriangleExclamation;
-  isLoading: boolean = false;
   bookings: any[] = [];
   showCancelled = false;
 
@@ -56,17 +45,14 @@ export class UserdashboardComponent implements OnInit {
     return this.showCancelled ? this.bookings : this.bookings.filter(b => b.status !== BookingStatus.Cancelled);
   }
 
-  selectedRoomId: number = 0;
-  roomNumber: string = '';
-  calculatedAmount: number = 0;
-  bookingSuccess: boolean = false;
+  // Guests cannot change or cancel bookings themselves; they email the hotel.
+  readonly contactEmail = HOTEL_CONTACT_EMAIL;
+  readonly contactLink = hotelMailto('Booking change request');
 
   constructor(
     private appservice: AppserviceService,
     private loaderService: LoaderService,
     private authService: AuthServiceService,
-    private bookingHelperService: BookingHelperService,
-    private dialog: DialogService,
   ) { }
 
   // Exactly one of these states is shown: loading, loadError, the bookings table, or the empty state.
@@ -74,9 +60,7 @@ export class UserdashboardComponent implements OnInit {
   loadError = '';
 
   ngOnInit() {
-    const payload = this.authService.getUserPayload();
-    if (payload) {
-      this.bookingModel.email = payload.email || '';
+    if (this.authService.getUserPayload()) {
       this.loadBookings();
     }
   }
@@ -100,92 +84,5 @@ export class UserdashboardComponent implements OnInit {
         this.loaded = true;
       }
     });
-  }
-
-  showModal = false;
-
-  closeModal() {
-    this.showModal = false;
-  }
-
-  async DeleteMyBooking(bookingIntegerId: number) {
-    const booking = this.bookings.find(b => b.bookingIntegerId === bookingIntegerId);
-    const confirmed = await this.dialog.confirm({
-      title: 'Cancel this booking?',
-      message: booking
-        ? `Room ${booking.roomNumber}, ${new Date(booking.checkInDate).toDateString()} to ${new Date(booking.checkOutDate).toDateString()}. This cannot be undone.`
-        : 'This cannot be undone.',
-      confirmText: 'Cancel booking',
-      cancelText: 'Keep booking',
-    });
-    if (!confirmed) return;
-
-    this.appservice.deleteBooking(bookingIntegerId).subscribe({
-      next: () => {
-        this.bookings = this.bookings.filter(b => b.bookingIntegerId !== bookingIntegerId);
-        this.dialog.notify({ title: 'Booking cancelled', message: 'Your booking has been cancelled.', tone: 'success' });
-      },
-      error: (err: any) => {
-        this.dialog.notify({ title: 'Could not cancel booking', message: apiError(err, 'Please try again.'), tone: 'error' });
-      }
-    });
-  }
-
-  selectedBooking: any = null;
-
-  BookingDetail(id: number) {
-    this.loaderService.show();
-    this.appservice.bookingDetail(id).subscribe({
-      next: (data: any) => {
-        console.log("Booking Detail Data:", data);
-        data.checkInDate = data.checkInDate ? data.checkInDate.substring(0, 10) : '';
-        data.checkOutDate = data.checkOutDate ? data.checkOutDate.substring(0, 10) : '';
-        data.totalAmount = data.totalAmount ? data.totalAmount : 0;
-        data.pricePerNight = data.pricePerNight || 0;
-        this.bookingHelperService.dateError = '';
-        this.selectedBooking = data;
-        this.showModal = true;
-        this.loaderService.hide();
-      },
-      error: (err: any) => {
-        this.loaderService.hide();
-        this.dialog.notify({ title: 'Could not open booking', message: apiError(err, 'Please try again.'), tone: 'error' });
-      }
-    });
-  }
-
-  get editDateError(): string {
-    return this.bookingHelperService.dateError;
-  }
-
-  updateBookingDetail(id: number, model: any) {
-    this.appservice.updateBooking(id, model).subscribe({
-      next: (data: any) => {
-        const idx = this.bookings.findIndex(b => b.bookingIntegerId === id);
-        if (idx !== -1) {
-          this.bookings[idx] = { ...this.bookings[idx], ...data };
-        }
-        this.showModal = false;
-        this.dialog.notify({ title: 'Booking updated', message: 'Your new dates have been saved.', tone: 'success' });
-      },
-      error: (err: any) => {
-        this.dialog.notify({ title: 'Could not update booking', message: apiError(err, 'Please try again.'), tone: 'error' });
-      }
-    });
-  }
-
-  dateError: string = '';
-
-  calculateAmount() {
-    if (this.selectedBooking && this.selectedBooking.checkInDate && this.selectedBooking.checkOutDate) {
-      const checkIn = new Date(this.selectedBooking.checkInDate);
-      const checkOut = new Date(this.selectedBooking.checkOutDate);
-      const price = this.selectedBooking.pricePerNight || 0;
-
-      const totalAmount = this.bookingHelperService.calculateAmount(checkIn, checkOut, price);
-      if (totalAmount !== undefined) {
-        this.selectedBooking.totalAmount = totalAmount;
-      }
-    }
   }
 }

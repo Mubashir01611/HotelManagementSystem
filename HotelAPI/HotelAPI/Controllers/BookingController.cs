@@ -50,6 +50,8 @@ namespace HotelAPI.Controllers
             return Ok(detailbooking);
         }
 
+        // Guests cannot change or cancel bookings themselves; they contact the hotel and staff make the change.
+        [Authorize(Roles = "Admin")]
         [HttpPut("UpdateBooking/{updateBookingId}")]
         public async Task<IActionResult> Update(int updateBookingId, UpdateBookingDto updateBookingDto)
         {
@@ -74,6 +76,7 @@ namespace HotelAPI.Controllers
             return Ok(booking);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("DeleteBooking/{bookingIntegerId}")]
         public async Task<IActionResult> Delete(int bookingIntegerId)
         {

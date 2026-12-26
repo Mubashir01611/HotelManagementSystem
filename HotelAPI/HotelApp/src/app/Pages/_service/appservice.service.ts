@@ -34,18 +34,4 @@ export class AppserviceService {
     return this.http.get<any>(this.apiEndpoint + 'Booking/MyBookings');
   }
 
-  updateBooking(bookingId: number, bookingObject: any) {
-    return this.http.put(this.apiEndpoint + 'Booking/UpdateBooking/' + bookingId, bookingObject);
-  }
-
-  deleteBooking(bookingIntegerId: number) {
-    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking/' + bookingIntegerId, { responseType: 'text' });
-
-//    return this.http.delete(this.apiEndpoint + 'Booking/DeleteBooking?id='+bookingId);
-  }
-
-bookingDetail (bookingID :number){
-return this.http.get<any>(this.apiEndpoint + 'Booking/BookingDetail/'+bookingID);
-}
-
 }
